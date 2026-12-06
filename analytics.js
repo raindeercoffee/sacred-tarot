@@ -117,6 +117,8 @@
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_PUBLIC_MEASUREMENT_ID;
   document.head.append(script);
 
-  // The app calls pageView after resolving its routes. Moonlight and its articles are separate documents.
-  if (standalonePaths.has(landingPath)) pageView();
+  // Queue the landing page view before the Google tag loads. If it waits for the app, the tag
+  // sends its own automatic landing page view first and the landing is counted twice.
+  // The app's later call for the same path is skipped; later SPA routes still count.
+  pageView();
 })();

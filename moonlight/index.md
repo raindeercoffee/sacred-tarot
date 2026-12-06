@@ -2,8 +2,14 @@
 
 > 這是 https://raindeercoffee.com/sacred-tarot/moonlight/ 的純文字版，內容和網頁一樣。最後更新：2026-12-06。
 
-打開寶盒前，先讀兩篇免費的塔羅小文章；想聽更深的，還有付費的月光寶盒。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
+寶盒裡收著塔羅小文章，每一篇都可以直接讀。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
 
+## 塔羅小文章
+
+- 托特塔羅是什麼？新手看懂 78 張牌與偉特塔羅的差別：https://raindeercoffee.com/sacred-tarot/moonlight/thoth-tarot-beginner/
+- 塔羅三張牌陣怎麼解讀？過去・現在・未來新手教學：https://raindeercoffee.com/sacred-tarot/moonlight/three-card-tarot-spread/
+
+<!-- 暫停中（2026-12-06）：價格、Podcast 與付費月光寶盒的說明，頁面不顯示，內容保留。
 ## 價格
 
 | 寶盒 | 內容 | 價格 |
@@ -28,5 +34,6 @@
 1. 在 Instagram 私訊 Riva 想加入月光寶盒（https://ig.me/m/sun_priestess_riva）
 2. 確認後，Riva 會告訴你匯款方式
 3. 匯款完成後，Riva 在 IG 把寶盒的網址傳給你
+-->
 
 回到神聖抽牌：https://raindeercoffee.com/sacred-tarot/（純文字版 https://raindeercoffee.com/sacred-tarot/index.md）

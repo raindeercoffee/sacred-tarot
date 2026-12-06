@@ -124,7 +124,10 @@ test('initializes once, disables automatic load page views and ads, and keeps la
     referrerPolicy: 'no-referrer',
     src: 'https://www.googletagmanager.com/gtag/js?id=' + fakeId,
   }]);
-  assert.deepEqual(browser.calls.map(([command]) => command), ['js', 'set', 'config']);
+  assert.deepEqual(browser.calls.map(([command]) => command), ['js', 'set', 'config', 'set', 'event']);
+  assert.deepEqual(browser.events(), [
+    { name: 'page_view', page_location: home, page_referrer: home + 'quote/', send_to: fakeId },
+  ]);
   assert.deepEqual([...browser.calls[2].slice(0, 2), { ...browser.calls[2][2] }], [
     'config', fakeId, {
       send_page_view: false,
@@ -193,7 +196,7 @@ test('draw events contain only allowed kinds, bounded integer counts, and clean 
   ]) drawComplete(kind, count);
   browser.navigate(home + 'draw/other/');
   drawComplete('tarot', 3);
-  assert.deepEqual(browser.events(), draws.map(([kind, count]) => ({
+  assert.deepEqual(browser.events().filter(event => event.name === 'draw_complete'), draws.map(([kind, count]) => ({
     name: 'draw_complete',
     page_location: home + 'healing/',
     page_referrer: '',
@@ -217,7 +220,7 @@ test('delegated natural click counts the Moonlight entrance once and no other li
   browser.click(moonlight, { button: 2 });
   browser.navigate(home + 'unknown/');
   browser.click(moonlight);
-  assert.deepEqual(browser.events(), [{
+  assert.deepEqual(browser.events().filter(event => event.name !== 'page_view'), [{
     name: 'moonlight_click', page_location: home, page_referrer: '', send_to: fakeId,
   }]);
 });
@@ -251,6 +254,18 @@ test('the two standalone articles count their initial page once and links back i
     const browser = fakeBrowser(home + bad);
     browser.load(fakeId);
     assert.equal(browser.window.sacredAnalytics, undefined);
+  }
+});
+
+test('the landing page view is queued at load, before the external tag, and the app call is not a second one', () => {
+  for (const path of ['', 'draw/', 'draw/tarot/', 'moonlight/']) {
+    const browser = fakeBrowser(home + path, '', { stub: false });
+    browser.load(fakeId);
+    assert.deepEqual(Array.from(browser.window.dataLayer, args => args[0]), ['js', 'set', 'config', 'set', 'event']);
+    browser.window.sacredAnalytics.pageView();
+    const pageViews = Array.from(browser.window.dataLayer).filter(args => args[0] === 'event' && args[1] === 'page_view');
+    assert.equal(pageViews.length, 1);
+    assert.equal(pageViews[0][2].page_location, home + path);
   }
 });
 
