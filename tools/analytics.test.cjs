@@ -64,6 +64,18 @@ function fakeBrowser(href = home, referrer = '', { stub = true } = {}) {
   };
 }
 
+// 月光寶盒裡的文章，要和 analytics.js、tools/build_routes.py 的清單一樣。
+const ARTICLE_SLUGS = [
+  'thoth-tarot-beginner',
+  'three-card-tarot-spread',
+  'i-ching-beginner',
+  'plum-blossom-numerology',
+  'bach-flower-remedies-beginner',
+  'bach-flowers-and-emotions',
+  'yuan-chen-palace-beginner',
+  'seven-chakras-beginner',
+];
+
 test('blank public ID never initializes the tag, even on canonical paths', () => {
   for (const location of [home, moonlight, 'http://localhost:8000/sacred-tarot/']) {
     const browser = fakeBrowser(location);
@@ -78,11 +90,11 @@ test('blank public ID never initializes the tag, even on canonical paths', () =>
   }
 });
 
-test('only the canonical HTTPS origin and nine exact paths can initialize', () => {
+test('only the canonical HTTPS origin and the listed exact paths can initialize', () => {
   const allowed = [
     '', 'quote/', 'healing/', 'draw/', 'draw/tarot/', 'draw/iching/',
     'draw/chakra/', 'draw/cabin/', 'moonlight/',
-    'moonlight/thoth-tarot-beginner/', 'moonlight/three-card-tarot-spread/',
+    ...ARTICLE_SLUGS.map((slug) => 'moonlight/' + slug + '/'),
   ];
   for (const path of allowed) {
     const browser = fakeBrowser(home + path + '?utm_source=private#private');
@@ -237,9 +249,9 @@ test('the standalone Moonlight document counts its initial page once without an 
   }]);
 });
 
-test('the two standalone articles count their initial page once and links back into the box are not new Moonlight clicks', () => {
-  for (const slug of ['thoth-tarot-beginner/', 'three-card-tarot-spread/']) {
-    const article = moonlight + slug;
+test('the standalone articles count their initial page once and links back into the box are not new Moonlight clicks', () => {
+  for (const slug of ARTICLE_SLUGS) {
+    const article = moonlight + slug + '/';
     const browser = fakeBrowser(article + '?utm_source=private#private', moonlight);
     browser.load(fakeId);
     browser.load(fakeId);
@@ -278,4 +290,19 @@ test('the production queue accepts events before the external tag is ready', () 
   ]);
   assert.equal(browser.window.dataLayer[4][1], 'page_view');
   assert.equal(browser.scripts.length, 1);
+});
+
+test('the article list matches the route builder and every article page exists', () => {
+  const pick = (text, start) => {
+    const block = text.slice(text.indexOf(start), text.indexOf(start) + 1000);
+    return [...block.slice(0, block.search(/[\])]/)).matchAll(/['"]([a-z0-9-]+)['"]/g)].map((m) => m[1]);
+  };
+  const builder = readFileSync(join(__dirname, 'build_routes.py'), 'utf8');
+  assert.deepEqual(pick(source, 'const articleSlugs = ['), ARTICLE_SLUGS);
+  assert.deepEqual(pick(builder, 'ARTICLE_SLUGS = ('), ARTICLE_SLUGS);
+  for (const slug of ARTICLE_SLUGS) {
+    const page = readFileSync(join(__dirname, '..', 'moonlight', slug, 'index.html'), 'utf8');
+    assert.match(page, new RegExp(`<link rel="canonical" href="${moonlight}${slug}/">`));
+    assert.match(page, /<script defer src="\.\.\/\.\.\/analytics\.js"><\/script>/);
+  }
 });

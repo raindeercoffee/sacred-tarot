@@ -10,11 +10,17 @@
   const base = '/sacred-tarot';
   const moonlightPath = base + '/moonlight/';
   // Hand-written documents without the app: they count their own first page view.
-  const standalonePaths = new Set([
-    moonlightPath,
-    moonlightPath + 'thoth-tarot-beginner/',
-    moonlightPath + 'three-card-tarot-spread/',
-  ]);
+  const articleSlugs = [
+    'thoth-tarot-beginner',
+    'three-card-tarot-spread',
+    'i-ching-beginner',
+    'plum-blossom-numerology',
+    'bach-flower-remedies-beginner',
+    'bach-flowers-and-emotions',
+    'yuan-chen-palace-beginner',
+    'seven-chakras-beginner',
+  ];
+  const standalonePaths = new Set([moonlightPath, ...articleSlugs.map((slug) => moonlightPath + slug + '/')]);
   const paths = new Set([
     base + '/',
     base + '/quote/',

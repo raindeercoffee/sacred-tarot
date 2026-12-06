@@ -26,14 +26,14 @@ class BuildRoutesTest(unittest.TestCase):
         self.moonlight = self.write(
             "moonlight/index.html",
             f'<link rel="canonical" href="{builder.SITE}/moonlight/"><a href="../">首頁</a>'
-            '<a href="thoth-tarot-beginner/">文章一</a><a href="three-card-tarot-spread/">文章二</a>',
+            + "".join(f'<a href="{slug}/">文章</a>' for slug in builder.ARTICLE_SLUGS),
         )
         self.articles = [
             self.write(
                 f"moonlight/{slug}/index.html",
                 f'<link rel="canonical" href="{builder.SITE}/moonlight/{slug}/"><a href="../">月光寶盒</a>',
             )
-            for slug in ("thoth-tarot-beginner", "three-card-tarot-spread")
+            for slug in builder.ARTICLE_SLUGS
         ]
         self.set_source()
 
@@ -94,9 +94,7 @@ class BuildRoutesTest(unittest.TestCase):
         xml = ElementTree.parse(self.sitemap)
         self.assertEqual([node.text for node in xml.findall(".//{*}loc")], [
             builder.SITE + "/", builder.SITE + "/draw/", builder.SITE + "/moonlight/",
-            builder.SITE + "/moonlight/thoth-tarot-beginner/",
-            builder.SITE + "/moonlight/three-card-tarot-spread/",
-        ])
+        ] + [builder.SITE + f"/moonlight/{slug}/" for slug in builder.ARTICLE_SLUGS])
         self.assertEqual(xml.findall(".//{*}lastmod"), [])
         artifacts = (self.generated, self.manifest, self.sitemap)
         before = {path: (path.read_bytes(), path.stat().st_mtime_ns) for path in artifacts}
@@ -174,9 +172,9 @@ class BuildRoutesTest(unittest.TestCase):
     def test_articles_must_be_reachable_from_the_moonlight_page(self):
         self.moonlight.write_text(
             f'<link rel="canonical" href="{builder.SITE}/moonlight/"><a href="../">首頁</a>'
-            '<a href="thoth-tarot-beginner/">文章一</a>',
+            + "".join(f'<a href="{slug}/">文章</a>' for slug in builder.ARTICLE_SLUGS[:-1]),
             encoding="utf-8",
         )
-        with self.assertRaisesRegex(builder.BuildError, "連不到.*three-card-tarot-spread"):
+        with self.assertRaisesRegex(builder.BuildError, "連不到.*" + builder.ARTICLE_SLUGS[-1]):
             builder.build(check=False)
         self.assertFalse(self.generated.exists())

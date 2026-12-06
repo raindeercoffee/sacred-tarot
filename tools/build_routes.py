@@ -18,11 +18,18 @@ from urllib.parse import urldefrag, urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://raindeercoffee.com/sacred-tarot"
-EXTRA_PAGES = (
-    "/moonlight/",
-    "/moonlight/thoth-tarot-beginner/",
-    "/moonlight/three-card-tarot-spread/",
+# 月光寶盒裡的文章（寶盒頁要連得到每一篇）
+ARTICLE_SLUGS = (
+    "thoth-tarot-beginner",
+    "three-card-tarot-spread",
+    "i-ching-beginner",
+    "plum-blossom-numerology",
+    "bach-flower-remedies-beginner",
+    "bach-flowers-and-emotions",
+    "yuan-chen-palace-beginner",
+    "seven-chakras-beginner",
 )
+EXTRA_PAGES = ("/moonlight/",) + tuple(f"/moonlight/{slug}/" for slug in ARTICLE_SLUGS)
 ROUTE_PATH = re.compile(r"/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+")
 ROUTE_META = re.compile(r'<script type="application/json" id="route-meta">(.*?)</script>', re.S)
 JSON_LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)

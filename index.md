@@ -12,7 +12,7 @@
 | 真人解讀・樹下聊聊 | 40 分鐘 | NT$500 |
 | 真人解讀・林中營火 | 60 分鐘 | NT$1,500 |
 | 真人解讀・森林年輪 | 90 分鐘 | NT$3,000 |
-| 月光寶盒 | 塔羅小文章，每一篇都可以直接讀 | 免費 |
+| 月光寶盒 | 塔羅、易經、花精、脈輪小文章，每一篇都可以直接讀 | 免費 |
 | 請 Riva 喝杯咖啡 | 心意贊助 | NT$60／NT$100／NT$150／隨意 |
 
 ## 免費線上抽牌
@@ -42,9 +42,15 @@
 
 ## 太陽女祭司的月光寶盒
 
-寶盒裡收著塔羅小文章，每一篇都可以直接讀：
+寶盒裡收著塔羅、易經、花精和脈輪的小文章，每一篇都可以直接讀：
 - 托特塔羅是什麼？新手看懂 78 張牌與偉特塔羅的差別：https://raindeercoffee.com/sacred-tarot/moonlight/thoth-tarot-beginner/
 - 塔羅三張牌陣怎麼解讀？過去・現在・未來新手教學：https://raindeercoffee.com/sacred-tarot/moonlight/three-card-tarot-spread/
+- 易經是什麼？新手看懂八卦、六十四卦與人生的變化：https://raindeercoffee.com/sacred-tarot/moonlight/i-ching-beginner/
+- 梅花易數是什麼？看懂數字起卦、本卦、互卦與變卦：https://raindeercoffee.com/sacred-tarot/moonlight/plum-blossom-numerology/
+- 巴哈花精是什麼？認識 38 種花精與七大情緒分類：https://raindeercoffee.com/sacred-tarot/moonlight/bach-flower-remedies-beginner/
+- 花精怎麼選？從焦慮、疲憊與人際關係認識自己的情緒：https://raindeercoffee.com/sacred-tarot/moonlight/bach-flowers-and-emotions/
+- 元辰宮是什麼？認識藏在心中的房子與 12 個生命空間：https://raindeercoffee.com/sacred-tarot/moonlight/yuan-chen-palace-beginner/
+- 七大脈輪是什麼？從海底輪到頂輪，認識七個內在能量中心：https://raindeercoffee.com/sacred-tarot/moonlight/seven-chakras-beginner/
 - 頁面：https://raindeercoffee.com/sacred-tarot/moonlight/
 
 ## 請 Riva 喝杯咖啡
@@ -66,7 +72,7 @@
 在 Instagram 私訊 Riva（@sun_priestess_riva）想聊的方向，約好時間、確認後再告訴你匯款方式。解讀是陪伴與參考，不取代醫療、法律、財務等專業建議。
 
 ### 月光寶盒是什麼？
-月光寶盒收著塔羅小文章，每一篇都可以直接讀，不用註冊、不用登入。現在有兩篇：托特塔羅新手入門、三張牌陣怎麼解讀。
+月光寶盒收著新手小文章，每一篇都可以直接讀，不用註冊、不用登入。現在有八篇：托特塔羅入門、三張牌陣、易經入門、梅花易數、巴哈花精入門、花精怎麼選、元辰宮、七大脈輪。
 
 ### 可以請 Riva 喝杯咖啡嗎？
 可以，用匯款表達心意：林間美式 NT$60、小鹿拿鐵 NT$100、森林手沖 NT$150，或隨你的心意。心意滿 NT$150，7 天內會在私訊送你一幅專屬的「靈魂能量圖」。
