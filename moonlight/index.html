@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0d1a">
   <title>太陽女祭司的月光寶盒 · The Sun Priestess's Moonlight Box</title>
-  <meta name="description" content="兩個寶盒:免費的 Podcast,聊電影、人性與玄學;付費的月光寶盒,藏著更深的玄學與分析。">
+  <meta name="description" content="免費塔羅小文章：托特塔羅新手入門、三張牌陣怎麼解讀；付費的月光寶盒，藏著更深的玄學與分析。">
   <link rel="canonical" href="https://raindeercoffee.com/sacred-tarot/moonlight/">
   <link rel="alternate" type="text/markdown" href="https://raindeercoffee.com/sacred-tarot/moonlight/index.md" title="月光寶盒（純文字版）">
   <meta property="og:type" content="website">
   <meta property="og:title" content="太陽女祭司的月光寶盒 · The Sun Priestess's Moonlight Box">
-  <meta property="og:description" content="兩個寶盒:免費的 Podcast,聊電影、人性與玄學;付費的月光寶盒,藏著更深的玄學與分析。">
+  <meta property="og:description" content="免費塔羅小文章：托特塔羅新手入門、三張牌陣怎麼解讀；付費的月光寶盒，藏著更深的玄學與分析。">
   <meta property="og:url" content="https://raindeercoffee.com/sacred-tarot/moonlight/">
   <meta property="og:image" content="https://raindeercoffee.com/sacred-tarot/icons/icon-512.png">
   <meta name="twitter:card" content="summary">
@@ -24,7 +24,7 @@
         "@id": "https://raindeercoffee.com/sacred-tarot/moonlight/#page",
         "name": "太陽女祭司的月光寶盒 · The Sun Priestess's Moonlight Box",
         "url": "https://raindeercoffee.com/sacred-tarot/moonlight/",
-        "description": "兩個寶盒：免費的 Podcast，聊電影、人性與玄學；付費的月光寶盒，藏著更深的玄學與分析。",
+        "description": "免費塔羅小文章：托特塔羅新手入門、三張牌陣怎麼解讀；付費的月光寶盒，藏著更深的玄學與分析。",
         "inLanguage": "zh-TW",
         "isPartOf": { "@id": "https://raindeercoffee.com/sacred-tarot/#page" },
         "author": {
@@ -35,13 +35,12 @@
         }
       },
       {
-        "@type": "PodcastSeries",
-        "name": "A面B面",
-        "description": "免費的 Podcast，聊電影、人性與玄學。",
-        "url": "https://podcasts.apple.com/tw/podcast/id1863020753",
-        "inLanguage": "zh-TW",
-        "author": { "@id": "https://raindeercoffee.com/sacred-tarot/#riva" },
-        "isAccessibleForFree": true
+        "@type": "ItemList",
+        "name": "塔羅小文章",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "url": "https://raindeercoffee.com/sacred-tarot/moonlight/thoth-tarot-beginner/", "name": "托特塔羅是什麼？新手看懂 78 張牌" },
+          { "@type": "ListItem", "position": 2, "url": "https://raindeercoffee.com/sacred-tarot/moonlight/three-card-tarot-spread/", "name": "塔羅三張牌陣怎麼解讀？過去・現在・未來" }
+        ]
       },
       {
         "@type": "Service",
@@ -131,9 +130,15 @@
     .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: rgba(18,21,43,0.95); border: 1px solid var(--gold-deep);
       color: var(--gold-light); padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; letter-spacing: 0.06em; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 5; white-space: nowrap; }
     .toast.show { opacity: 1; }
+    .article { display: block; text-decoration: none; padding: 14px 16px; margin-top: 12px; border-radius: 14px; border: 1px solid rgba(201,168,106,0.4);
+      background: rgba(10,13,26,0.35); transition: all 0.3s; }
+    .article:hover { border-color: var(--gold-light); background: rgba(216,185,120,0.08); }
+    .article-title { display: block; color: var(--gold-light); letter-spacing: 0.06em; line-height: 1.7; }
+    .article-desc { display: block; color: #cfc4a8; font-size: 0.88rem; font-weight: 300; line-height: 1.8; margin-top: 4px; }
     .back { display: block; width: max-content; margin: 34px auto 0; color: var(--muted); text-decoration: none; letter-spacing: 0.18em; font-size: 0.9rem; }
     .back:hover { color: var(--gold); }
   </style>
+  <script defer src="../analytics.js"></script>
 </head>
 <body>
   <div class="sky glow"></div><div class="sky s1"></div><div class="sky s2"></div><div class="sky s3"></div>
@@ -191,14 +196,21 @@
         <line x1="0" y1="8" x2="100" y2="8" stroke="url(#fadeL)"/><line x1="160" y1="8" x2="260" y2="8" stroke="url(#fadeR)"/>
         <use href="#i-wax" x="104" y="2" width="12" height="12"/><use href="#i-star" x="122" y="0" width="16" height="16"/><use href="#i-wane" x="144" y="2" width="12" height="12"/>
       </svg>
-      <p class="intro">這裡有兩個寶盒。<br>一個免費，隨時都能打開；<br>一個藏著更深的玄學與分析。</p>
+      <p class="intro">打開寶盒前，<br>先讀兩篇塔羅小文章；<br>想聽更深的，下面還有月光寶盒。</p>
     </header>
 
     <section class="card">
       <div class="tag">免費</div>
-      <h2>🎧 免費寶盒</h2>
-      <p class="lead">免費的 Podcast，<br>我們聊電影、人性與玄學。</p>
-      <a class="btn" id="free" href="https://podcasts.apple.com/us/podcast/%E7%AC%AC%E5%9B%9B%E9%9B%86-%E5%89%8D%E4%B8%96%E4%BB%8A%E7%94%9F%E9%9D%88%E9%AD%82%E7%99%82%E7%99%92-ft-%E6%9C%AC%E6%9B%B8%E8%AD%AF%E8%80%85%E4%B8%96%E8%8A%AC/id1863020753?i=1000747547450" rel="noopener noreferrer">到 Apple Podcasts 收聽</a>
+      <h2>📖 塔羅小文章</h2>
+      <p class="lead">寫給第一次接觸托特塔羅的你，<br>讀完再帶著問題去抽牌。</p>
+      <a class="article" href="thoth-tarot-beginner/">
+        <span class="article-title">托特塔羅是什麼？新手看懂 78 張牌</span>
+        <span class="article-desc">牌從哪裡來、怎麼分類、和偉特塔羅差在哪，第一次讀牌從哪裡開始。</span>
+      </a>
+      <a class="article" href="three-card-tarot-spread/">
+        <span class="article-title">塔羅三張牌陣怎麼解讀？過去・現在・未來</span>
+        <span class="article-desc">怎麼問問題、三個位置各代表什麼，附一個完整的解讀範例。</span>
+      </a>
     </section>
 
     <section class="card paid">
@@ -231,7 +243,7 @@
     const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile|Instagram|Barcelona|FBAN|FBAV|Line\//i.test(navigator.userAgent)
       || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
     const join = document.getElementById('join');
-    if (!IS_MOBILE) { join.target = '_blank'; document.getElementById('free').target = '_blank'; }
+    if (!IS_MOBILE) join.target = '_blank';
 
     function copyTextSync(text) {
       const ta = document.createElement('textarea');

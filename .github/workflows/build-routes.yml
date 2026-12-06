@@ -7,7 +7,11 @@ on:
     branches: [main]
     paths:
       - index.html
+      - moonlight/**
       - tools/build_routes.py
+      - tools/test_build_routes.py
+      - tools/generated.txt
+      - .github/workflows/build-routes.yml
   workflow_dispatch:
 
 permissions:
@@ -22,8 +26,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: 測試網址產生器
+        run: python -B -m unittest discover -s tools
       - name: 產生網址頁
         run: python tools/build_routes.py
+      - name: 檢查網址頁與網站地圖
+        run: python tools/build_routes.py --check
       - name: 有變動才存回去
         id: save
         run: |
