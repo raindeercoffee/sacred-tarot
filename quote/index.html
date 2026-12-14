@@ -69,7 +69,7 @@
      改完首頁後 GitHub 上的自動小幫手會跑 tools/build_routes.py，產生各網址頁和網站地圖 -->
 <script type="application/json" id="route-meta">
 {
-  "/":             {"title":"神聖抽牌 · Sacred Thoth Tarot Oracle", "desc":"神聖抽牌：托特塔羅與能量牌線上抽牌。選擇探索內心或分析狀況，抽出本日小語與療癒指引，也能複製結果請 AI 解讀。", "ogDesc":"托特塔羅與能量牌線上抽牌：本日小語、療癒指引，也能複製結果請 AI 解讀。", "heading":"神聖抽牌", "intro":"可以從本日小語或療癒指引開始。心裡有一個想問的問題時，也可以選托特塔羅、易經、脈輪或小木屋能量牌。"},
+  "/":             {"title":"免費線上抽牌｜托特塔羅、易經、脈輪能量牌｜神聖抽牌", "desc":"免費線上抽牌：托特塔羅、易經占卜、脈輪抽牌、小木屋能量牌一次收齊。選「探索內心」或「分析狀況」，抽出本日小語與療癒指引，也能複製結果請 AI 幫你解讀。", "ogDesc":"托特塔羅與能量牌線上抽牌：本日小語、療癒指引，也能複製結果請 AI 解讀。", "heading":"神聖抽牌", "intro":"可以從本日小語或療癒指引開始。心裡有一個想問的問題時，也可以選托特塔羅、易經、脈輪或小木屋能量牌。"},
   "/healing/":     {"title":"療癒指引｜免費抽療癒指引・線上抽牌｜神聖抽牌", "desc":"免費抽療癒指引：深呼吸，按一下就能抽出今天給你的療癒指引。不用登入，手機打開就能抽。", "heading":"療癒指引", "intro":"如果今天有點累，先停一下，留意自己正在感受什麼。抽一則療癒指引，挑一句對此刻的你有幫助的話。"},
   "/quote/":       {"title":"本日小語｜免費抽一句今日療癒小語｜神聖抽牌", "desc":"免費抽本日小語：每天一句溫柔的話陪你。不用登入，手機打開就能抽。", "heading":"本日小語", "intro":"想用一句話開始今天，就來抽一則本日小語。遇到想留著的句子，可以把它存成圖片，晚一點再讀。"},
   "/draw/":        {"title":"線上抽牌｜免費塔羅、易經、脈輪、能量牌｜神聖抽牌", "desc":"免費線上抽牌：托特塔羅、易經、脈輪、小木屋能量牌，選一種方式開始今天的探索。", "heading":"線上抽牌", "intro":"想看一件事的變化，可以選托特塔羅或易經。想看看自己最近的狀態，可以選脈輪，或從小木屋的不同空間開始。"},
@@ -107,6 +107,12 @@
   .route-info nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; }
   .route-info a { padding-block: 4px; text-underline-offset: 3px; }
   .route-info a:focus-visible { outline: 2px solid #f2d99a; outline-offset: 2px; }
+  .home-intro { max-width: 640px; margin: 26px auto 0; text-align: left; border-top: 1px solid rgba(201,168,106,0.3); padding-top: 8px; }
+  .home-intro h2 { margin: 26px 0 8px; color: #f2d99a; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; text-align: center; }
+  .home-intro h3 { margin: 16px 0 4px; color: #d8b978; font-size: 0.95rem; font-weight: 500; }
+  .home-intro p, .home-intro li { font-size: 0.9rem; line-height: 1.95; color: #e8dcc0; }
+  .home-intro ul, .home-intro ol { padding-left: 1.4em; margin: 0 0 14px; }
+  .home-intro strong { color: #f2d99a; font-weight: 500; }
   /* 程式畫面要跟著內容長高，下面的頁面說明才不會被蓋住 */
   html body #dc-root, html body #dc-root > .sc-host { height: auto; min-height: 100%; }
 </style>
@@ -242,7 +248,7 @@
             <dt style="color:#f2d99a;">怎麼預約真人解讀？</dt>
             <dd style="margin:2px 0 14px; color:#e8dcc0;">在 Instagram 私訊 Riva（@sun_priestess_riva）想聊的方向，約好時間、確認後再告訴你匯款方式。解讀是陪伴與參考，不取代醫療、法律、財務等專業建議。</dd>
             <dt style="color:#f2d99a;">月光寶盒是什麼？</dt>
-            <dd style="margin:2px 0 14px; color:#e8dcc0;">月光寶盒收著新手小文章，每一篇都可以直接讀，不用註冊、不用登入。現在有八篇：托特塔羅入門、三張牌陣、易經入門、梅花易數、巴哈花精入門、花精怎麼選、元辰宮、七大脈輪。</dd>
+            <dd style="margin:2px 0 14px; color:#e8dcc0;">月光寶盒收著新手文章，每一篇都可以直接讀，不用註冊、不用登入。現在有 19 篇，從托特塔羅入門、線上抽牌教學、塔羅怎麼問、大牌小牌，到易經起卦、梅花易數、巴哈花精、元辰宮、脈輪和能量卡都有。</dd>
             <dt style="color:#f2d99a;">可以請 Riva 喝杯咖啡嗎？</dt>
             <dd style="margin:2px 0 0; color:#e8dcc0;">可以，用匯款表達心意：林間美式 NT$60、小鹿拿鐵 NT$100、森林手沖 NT$150，或隨你的心意。心意滿 NT$150，7 天內會在私訊送你一幅專屬的「靈魂能量圖」。</dd>
           </dl>
@@ -1119,6 +1125,8 @@ class Component extends DCLogic {
     document.title = m.title;
     document.getElementById('route-heading').textContent = m.heading;
     document.getElementById('route-intro').textContent = m.intro;
+    const homeIntro = document.getElementById('home-intro');
+    if (homeIntro) homeIntro.hidden = path !== '/';
     const canonical = document.querySelector('link[rel="canonical"]');
     canonical.href = new URL('/sacred-tarot' + path, canonical.href).href;
     document.querySelector('meta[name="description"]').content = m.desc;

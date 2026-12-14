@@ -42,15 +42,26 @@
 
 ## 太陽女祭司的月光寶盒
 
-寶盒裡收著塔羅、易經、花精和脈輪的小文章，每一篇都可以直接讀：
+寶盒裡收著塔羅、易經、花精和脈輪的 19 篇文章，每一篇都可以直接讀：
 - 托特塔羅是什麼？新手看懂 78 張牌與偉特塔羅的差別：https://raindeercoffee.com/sacred-tarot/moonlight/thoth-tarot-beginner/
+- 線上抽塔羅牌怎麼抽？免費托特塔羅抽牌一步一步教你：https://raindeercoffee.com/sacred-tarot/moonlight/online-tarot-reading-guide/
+- 塔羅牌問題怎麼問？好問題讓牌說得更清楚：https://raindeercoffee.com/sacred-tarot/moonlight/how-to-ask-tarot-questions/
 - 塔羅三張牌陣怎麼解讀？過去・現在・未來新手教學：https://raindeercoffee.com/sacred-tarot/moonlight/three-card-tarot-spread/
+- 大阿爾克那 22 張牌是什麼？托特塔羅大牌一次看懂：https://raindeercoffee.com/sacred-tarot/moonlight/thoth-major-arcana/
+- 托特塔羅小牌怎麼看？權杖、聖杯、寶劍、圓盤四元素一次懂：https://raindeercoffee.com/sacred-tarot/moonlight/thoth-minor-arcana/
+- 托特塔羅和偉特塔羅怎麼選？兩套牌的差別一次看懂：https://raindeercoffee.com/sacred-tarot/moonlight/thoth-vs-rider-waite/
+- 抽到讓人不安的塔羅牌怎麼辦？死神、塔、惡魔其實在說什麼：https://raindeercoffee.com/sacred-tarot/moonlight/scary-tarot-cards/
+- 用 AI 解讀塔羅牌怎麼問？把抽到的牌交給 ChatGPT、Gemini、Claude 的方法：https://raindeercoffee.com/sacred-tarot/moonlight/ai-tarot-reading/
 - 易經是什麼？新手看懂八卦、六十四卦與人生的變化：https://raindeercoffee.com/sacred-tarot/moonlight/i-ching-beginner/
+- 易經占卜怎麼問？新手第一次起卦的問法與步驟：https://raindeercoffee.com/sacred-tarot/moonlight/how-to-ask-i-ching/
+- 易經六十四卦怎麼讀？卦名、卦辭、爻辭新手一次看懂：https://raindeercoffee.com/sacred-tarot/moonlight/how-to-read-64-hexagrams/
 - 梅花易數是什麼？看懂數字起卦、本卦、互卦與變卦：https://raindeercoffee.com/sacred-tarot/moonlight/plum-blossom-numerology/
 - 巴哈花精是什麼？認識 38 種花精與七大情緒分類：https://raindeercoffee.com/sacred-tarot/moonlight/bach-flower-remedies-beginner/
 - 花精怎麼選？從焦慮、疲憊與人際關係認識自己的情緒：https://raindeercoffee.com/sacred-tarot/moonlight/bach-flowers-and-emotions/
 - 元辰宮是什麼？認識藏在心中的房子與 12 個生命空間：https://raindeercoffee.com/sacred-tarot/moonlight/yuan-chen-palace-beginner/
 - 七大脈輪是什麼？從海底輪到頂輪，認識七個內在能量中心：https://raindeercoffee.com/sacred-tarot/moonlight/seven-chakras-beginner/
+- 脈輪抽牌怎麼用？用七個脈輪看看自己最近哪裡需要照顧：https://raindeercoffee.com/sacred-tarot/moonlight/chakra-card-reading/
+- 能量卡和塔羅牌差在哪？神諭卡、能量卡、塔羅一次看懂怎麼選：https://raindeercoffee.com/sacred-tarot/moonlight/oracle-cards-vs-tarot/
 - 頁面：https://raindeercoffee.com/sacred-tarot/moonlight/
 
 ## 請 Riva 喝杯咖啡
@@ -72,7 +83,7 @@
 在 Instagram 私訊 Riva（@sun_priestess_riva）想聊的方向，約好時間、確認後再告訴你匯款方式。解讀是陪伴與參考，不取代醫療、法律、財務等專業建議。
 
 ### 月光寶盒是什麼？
-月光寶盒收著新手小文章，每一篇都可以直接讀，不用註冊、不用登入。現在有八篇：托特塔羅入門、三張牌陣、易經入門、梅花易數、巴哈花精入門、花精怎麼選、元辰宮、七大脈輪。
+月光寶盒收著新手文章，每一篇都可以直接讀，不用註冊、不用登入。現在有 19 篇，從托特塔羅入門、線上抽牌教學、塔羅怎麼問、大牌小牌，到易經起卦、梅花易數、巴哈花精、元辰宮、脈輪和能量卡都有。
 
 ### 可以請 Riva 喝杯咖啡嗎？
 可以，用匯款表達心意：林間美式 NT$60、小鹿拿鐵 NT$100、森林手沖 NT$150，或隨你的心意。心意滿 NT$150，7 天內會在私訊送你一幅專屬的「靈魂能量圖」。
