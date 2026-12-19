@@ -112,6 +112,19 @@
   .home-intro p, .home-intro li { font-size: 0.9rem; line-height: 1.95; color: #e8dcc0; }
   .home-intro ul, .home-intro ol { padding-left: 1.4em; margin: 0 0 14px; }
   .home-intro strong { color: #f2d99a; font-weight: 500; }
+  /* 2026-12-19：說明改成小圖示按鈕，點了才跳出來 */
+  .home-intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; border-top: none; padding-top: 0; }
+  .home-intro[hidden] { display: none; }
+  .intro-item > summary { list-style: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 4px 12px; border: 1px solid rgba(201,168,106,0.45); border-radius: 4px; background: rgba(10,13,26,0.35); color: #f2d99a; font-size: 0.84rem; letter-spacing: 0.1em; transition: border-color 0.25s, background 0.25s; }
+  .intro-item > summary::-webkit-details-marker { display: none; }
+  .intro-item > summary:hover, .intro-item[open] > summary { border-color: #f2d99a; background: rgba(216,185,120,0.08); }
+  .intro-item > summary:focus-visible { outline: 2px solid #f2d99a; outline-offset: 2px; }
+  .intro-ico { font-size: 1.15rem; color: #d8b978; line-height: 1; }
+  .intro-item[open]::before { content: ''; position: fixed; inset: 0; z-index: 70; background: rgba(5,7,16,0.78); }
+  .intro-pop { position: fixed; z-index: 71; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 32px)); max-height: calc(100vh - 64px); overflow-y: auto; box-sizing: border-box; padding: 26px 22px 18px; text-align: left; border: 1px solid rgba(201,168,106,0.45); border-radius: 4px; background: linear-gradient(180deg, #1a1e3a 0%, #0f1224 100%); box-shadow: 0 18px 60px rgba(0,0,0,0.65); }
+  .intro-pop h2 { margin-top: 0; }
+  .intro-close { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; background: transparent; border: none; color: #a8a08a; font-size: 1.05rem; cursor: pointer; }
+  .intro-close:hover { color: #f2d99a; }
   /* 程式畫面要跟著內容長高，下面的頁面說明才不會被蓋住 */
   html body #dc-root, html body #dc-root > .sc-host { height: auto; min-height: 100%; }
 </style>
@@ -750,7 +763,7 @@
 
   <!-- 真人解讀：與 Riva 相約林間 -->
   <sc-if value="{{ readingOpen }}" hint-placeholder-val="{{ false }}">
-  <div role="dialog" aria-modal="true" aria-label="與 Riva 相約林間" style="position:fixed; inset:0; z-index:60; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;">
+  <div id="reading" role="dialog" aria-modal="true" aria-label="與 Riva 相約林間" style="position:fixed; inset:0; z-index:60; overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;">
     <div onClick="{{ closeReading }}" style="position:fixed; inset:0; background:rgba(5,7,16,0.78); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); animation:fadeUp 0.25s ease;"></div>
     <div style="position:relative; min-height:100%; display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding:calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); pointer-events:none;">
     <div style="position:relative; pointer-events:auto; width:100%; max-width:460px; margin:auto; box-sizing:border-box; padding:30px 22px 22px; border:1px solid rgba(201,168,106,0.45); border-radius:4px; background:radial-gradient(ellipse 90% 45% at 50% 0%, rgba(216,185,120,0.12), transparent 70%), linear-gradient(180deg, #1a1e3a 0%, #0f1224 100%); box-shadow:0 18px 60px rgba(0,0,0,0.65), 0 0 40px rgba(216,185,120,0.12), inset 0 1px 0 rgba(255,240,200,0.1); animation:fadeUp 0.35s ease; font-family:'Noto Serif TC',serif; color:#efe6d0;">
@@ -761,6 +774,15 @@
         <div style="font-family:'Noto Serif TC','Cormorant Garamond',serif; font-size:1.3rem; color:#f2d99a; letter-spacing:0.2em; margin:10px 0 4px;">與 Riva 相約林間</div>
         <div style="font-family:'Cormorant Garamond',serif; font-size:0.62rem; color:#a8a08a; letter-spacing:0.36em; text-transform:uppercase;">A Reading with Riva</div>
         <p style="font-size:0.84rem; line-height:1.95; color:#e8dcc0; letter-spacing:0.06em; margin:16px 0 22px;">有些心事，AI 聽得懂，<br>但你更想找個人，好好說說。<br>在森林裡找個位置坐下吧，<br>我會用心聽，陪你慢慢看清楚<span class="forest-icon xs forest-heart" aria-hidden="true"></span></p>
+      </div>
+
+      <!-- 關於太陽女祭司 Riva（2026-12-19 加） -->
+      <div class="about-riva" style="margin:0 0 22px; padding:16px 16px 6px; border:1px solid rgba(201,168,106,0.3); border-radius:3px; background:rgba(10,13,26,0.5);">
+        <h2 style="margin:0 0 12px; text-align:center; font-family:'Noto Serif TC',serif; font-weight:normal; font-size:0.98rem; color:#f2d99a; letter-spacing:0.16em;">關於太陽女祭司 Riva</h2>
+        <p style="margin:0 0 10px; font-size:0.8rem; line-height:1.95; color:#e8dcc0; letter-spacing:0.04em;">神聖抽牌是一個免費的線上抽牌網站，網站背後是一位塔羅解讀者，她的名字叫做 Riva，在 IG 上大家叫她太陽女祭司。</p>
+        <p style="margin:0 0 10px; font-size:0.8rem; line-height:1.95; color:#e8dcc0; letter-spacing:0.04em;">Riva 從結婚前後就開始學牌卡，到今天已經學了很多年。她學過托特塔羅和偉特塔羅，也學紫微斗數和占星，解牌時還會搭配巴哈花精和易經一起看。</p>
+        <p style="margin:0 0 10px; font-size:0.8rem; line-height:1.95; color:#e8dcc0; letter-spacing:0.04em;">Riva 把神聖抽牌做成免費的，是因為人總有手頭比較緊的時候，這時候如果需要一點指點，也能在這裡找到幫忙。神聖抽牌不用登入就能抽托特塔羅、易經、脈輪和小木屋能量牌，每天也有一句本日小語。月光寶盒裡收了 19 篇寫給新手的文章，第一次接觸塔羅的人可以從那裡開始讀。</p>
+        <p style="margin:0 0 10px; font-size:0.8rem; line-height:1.95; color:#e8dcc0; letter-spacing:0.04em;">「太陽女祭司」這個名字是這樣來的。代表 Riva 這一生的生命牌是女祭司，她的瑪雅印記是太陽，她給人的感覺也像太陽。</p>
       </div>
 
       <div style="text-align:center; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.66rem; color:#a8a08a; letter-spacing:0.3em; margin-bottom:12px;">・ 選一種相遇的方式 ・</div>
@@ -790,7 +812,7 @@
         <div style="font-size:0.66rem; line-height:1.8; color:#a8a08a; letter-spacing:0.04em; margin-top:10px;">✦ 解讀是陪伴與參考，不取代醫療、法律、財務等專業建議</div>
       </div>
 
-      <a href="https://ig.me/m/sun_priestess_riva" target="{{ dmTarget }}" rel="noopener noreferrer" onClick="{{ bookRiva }}" style="display:block; box-sizing:border-box; width:100%; padding:14px 12px; text-align:center; text-decoration:none; background:linear-gradient(135deg, rgba(216,185,120,0.3), rgba(139,105,20,0.2)); border:1px solid #c9a86a; border-radius:2px; color:#f2d99a; font-size:0.88rem; letter-spacing:0.12em; box-shadow:0 0 20px rgba(216,185,120,0.18);">{{ readingBookLabel }}</a>
+      <a href="https://ig.me/m/sun_priestess_riva" target="{{ dmTarget }}" rel="noopener noreferrer" onClick="{{ bookRiva }}" style="display:block; box-sizing:border-box; width:100%; padding:14px 12px; text-align:center; text-decoration:none; background:linear-gradient(135deg, rgba(216,185,120,0.3), rgba(139,105,20,0.2)); border:1px solid #c9a86a; border-radius:2px; color:#f2d99a; font-size:0.88rem; letter-spacing:0.12em; box-shadow:0 0 20px rgba(216,185,120,0.18);">IG 私訊預約</a>
       <div style="text-align:center; font-size:0.66rem; color:#a8a08a; letter-spacing:0.06em; line-height:1.7; margin-top:8px;">會自動複製私訊，停在個人頁就按「發送訊息」貼上<br>需先登入 Instagram，無痕模式無法私訊</div>
       <button onClick="{{ closeReading }}" style="display:block; margin:12px auto 0; padding:8px 18px; background:transparent; border:none; color:#a8a08a; font-family:'Noto Serif TC',serif; font-size:0.76rem; letter-spacing:0.2em; cursor:pointer;" style-hover="color:#d8b978;">下次再聊</button>
     </div>
@@ -816,16 +838,30 @@
   </nav>
   <!-- home-only:start -->
   <div id="home-intro" class="home-intro">
+<details class="intro-item"><summary><span class="intro-ico" aria-hidden="true">✦</span><span>關於本站</span></summary>
+<div class="intro-pop"><button type="button" class="intro-close" aria-label="關閉">✕</button>
 <h2>神聖抽牌是什麼？</h2>
 <p>神聖抽牌是一個免費的線上抽牌小天地。心裡有說不出口的問題、或只是想聽聽今天該往哪裡走的時候，可以在這裡安靜地抽一張牌，看看它想對你說什麼。</p>
 <p>這裡收了好幾種牌：托特塔羅、易經占卜、脈輪抽牌、小木屋能量牌，還有每天一句的本日小語和療癒指引。</p>
+</div></details>
+<details class="intro-item"><summary><span class="intro-ico" aria-hidden="true">☾</span><span>怎麼抽</span></summary>
+<div class="intro-pop"><button type="button" class="intro-close" aria-label="關閉">✕</button>
 <h2>怎麼抽？四個步驟</h2>
 <ol><li>先想好一個問題，或只是靜下來想想今天的自己。</li><li>選一種方式：想往內看，選「探索內心」；想把一件事想清楚，選「分析狀況」。</li><li>選一副牌，托特塔羅可以抽一張或三張。</li><li>看完結果，如果想聽更多，可以按一鍵複製，把結果貼給 ChatGPT、Gemini 或 Claude，請它陪你一起解讀。</li></ol>
+</div></details>
+<details class="intro-item"><summary><span class="intro-ico" aria-hidden="true">✧</span><span>有哪些牌</span></summary>
+<div class="intro-pop"><button type="button" class="intro-close" aria-label="關閉">✕</button>
 <h2>可以抽哪些牌？</h2>
 <ul><li><strong><a href="./draw/tarot/">托特塔羅</a>：</strong> 適合想把一件事看得更清楚的時候。</li><li><strong><a href="./draw/iching/">易經占卜</a>：</strong> 用古老的卦象，看事情正在怎麼變化。</li><li><strong><a href="./draw/chakra/">脈輪抽牌</a>：</strong> 看看身心哪個地方需要多一點照顧。</li><li><strong><a href="./draw/cabin/">小木屋能量牌</a>：</strong> 溫柔、好懂，很適合第一次抽牌的人。</li><li><strong><a href="./quote/">本日小語</a>和<a href="./healing/">療癒指引</a>：</strong> 不用問問題，抽一句陪你過今天。</li></ul>
+</div></details>
+<details class="intro-item"><summary><span class="intro-ico" aria-hidden="true">♡</span><span>適合誰</span></summary>
+<div class="intro-pop"><button type="button" class="intro-close" aria-label="關閉">✕</button>
 <h2>誰適合來抽牌？</h2>
 <ul><li>心裡卡著一件事，想換個角度看看的人</li><li>想每天給自己一句提醒的人</li><li>對塔羅、易經好奇，想先輕鬆試試看的人</li></ul>
 <p>想多認識這些牌，可以先讀<a href="./moonlight/">月光寶盒</a>裡的入門文章，從塔羅、易經、花精到脈輪都有。</p>
+</div></details>
+<details class="intro-item"><summary><span class="intro-ico" aria-hidden="true">？</span><span>Q&amp;A</span></summary>
+<div class="intro-pop"><button type="button" class="intro-close" aria-label="關閉">✕</button>
 <h2>常見問題</h2>
 <h3>線上抽牌要錢嗎？</h3>
 <p>不用，網站上的抽牌全部免費。如果想有人一對一陪你看牌，可以另外預約 Riva 的解牌時間，有 40、60、90 分鐘三種長度。</p>
@@ -833,11 +869,28 @@
 <p>每次抽完都可以一鍵複製結果，貼給 AI 請它幫忙解讀；也可以先讀月光寶盒的入門文章，或預約 Riva 一起看。</p>
 <h3>托特塔羅和一般常見的塔羅有什麼不同？</h3>
 <p>托特塔羅是二十世紀由克勞利（Aleister Crowley）設計、哈里斯夫人（Frieda Harris）繪製的一副塔羅牌，畫面色彩濃、象徵多，很適合想往深處看的時候。</p>
+</div></details>
+<details class="intro-item"><summary><span class="intro-ico" aria-hidden="true">❀</span><span>去走走</span></summary>
+<div class="intro-pop"><button type="button" class="intro-close" aria-label="關閉">✕</button>
 <h2>也可以去這裡走走</h2>
 <ul><li>睡不著的夜裡，可以到<a href="https://raindeercoffee.com/dream-room/">夢的部屋</a>躺在雲上，安靜地被陪伴。</li><li>抽完牌想喝杯咖啡，可以看看<a href="https://blog.raindeercoffee.com">雨鹿焙煎所的部落格</a>。</li></ul>
+</div></details>
   </div>
   <!-- home-only:end -->
 </section>
+<script>
+// 說明小按鈕：一次只開一個；按 ✕、按外面暗處或 Esc 都會關
+(() => {
+  const items = [...document.querySelectorAll('.intro-item')];
+  const closeAll = () => items.forEach(d => d.removeAttribute('open'));
+  items.forEach(d => {
+    d.addEventListener('toggle', () => { if (d.open) items.forEach(o => { if (o !== d) o.removeAttribute('open'); }); });
+    d.querySelector('.intro-close').addEventListener('click', closeAll);
+    d.addEventListener('click', e => { if (d.open && e.target === d) closeAll(); });
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+})();
+</script>
 <script type="text/x-dc" data-dc-script>
 let dataModPromise = null;
 function loadData() {
