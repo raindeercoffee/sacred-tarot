@@ -72,10 +72,10 @@
   "/healing/":     {"title":"療癒指引｜免費抽療癒指引・線上抽牌｜神聖抽牌", "desc":"免費抽療癒指引：深呼吸，按一下就能抽出今天給你的療癒指引。不用登入，手機打開就能抽。", "heading":"療癒指引", "intro":"如果今天有點累，先停一下，留意自己正在感受什麼。抽一則療癒指引，挑一句對此刻的你有幫助的話。"},
   "/quote/":       {"title":"本日小語｜免費抽一句今日療癒小語｜神聖抽牌", "desc":"免費抽本日小語：每天一句溫柔的話陪你。不用登入，手機打開就能抽。", "heading":"本日小語", "intro":"想用一句話開始今天，就來抽一則本日小語。遇到想留著的句子，可以把它存成圖片，晚一點再讀。"},
   "/draw/":        {"title":"線上抽牌｜免費塔羅、易經、脈輪、能量牌｜神聖抽牌", "desc":"免費線上抽牌：托特塔羅、易經、脈輪、小木屋能量牌，選一種方式開始今天的探索。", "heading":"線上抽牌", "intro":"想看一件事的變化，可以選托特塔羅或易經。想看看自己最近的狀態，可以選脈輪，或從小木屋的不同空間開始。"},
-  "/draw/cabin/":  {"title":"小木屋能量牌｜免費線上抽能量牌｜神聖抽牌", "desc":"免費抽小木屋能量牌，選擇探索內心或分析狀況，抽完可以複製結果請 AI 解讀。", "heading":"小木屋能量牌", "intro":"把心裡的感受想成一座小木屋。先選探索內心或分析狀況，再挑想去的空間，每個空間會抽出一張牌。"},
-  "/draw/chakra/": {"title":"脈輪抽牌｜免費線上抽脈輪牌｜神聖抽牌", "desc":"免費線上抽脈輪牌，看看你的七個脈輪今天的能量狀態。", "heading":"脈輪抽牌", "intro":"從七個脈輪裡選出今天想留意的部位。可以只選一個，也可以一次選七個，每個脈輪會抽出一張牌。"},
-  "/draw/tarot/":  {"title":"托特塔羅線上抽牌｜免費抽 1 張或 3 張塔羅｜神聖抽牌", "desc":"免費線上抽托特塔羅，可選 1 張或 3 張牌陣，抽完可以複製結果請 AI 解讀。", "heading":"托特塔羅線上抽牌", "intro":"先在心裡想一個問題。抽一張牌可以聚焦當下，抽三張可以選時間牌陣，看過去、現在和未來，也可以選隨機牌陣。"},
-  "/draw/iching/": {"title":"易經占卜｜免費線上易經卜卦｜神聖抽牌", "desc":"免費線上易經占卜，心中默想問題，按下就能卜一卦。", "heading":"易經占卜", "intro":"帶著一個想釐清的問題來卜卦。按下按鈕會得到三組不同的數字，可以複製結果和解讀指令。"}
+  "/draw/cabin/":  {"title":"小木屋能量牌｜免費線上抽能量牌｜神聖抽牌", "desc":"免費抽小木屋能量牌，選擇探索內心或分析狀況，抽完可以複製結果請 AI 解讀。", "heading":"小木屋能量牌", "intro":"把心裡的感受想成一座小木屋。先選探索內心或分析狀況，再挑想去的空間，每個空間會抽出一張牌。","article":"yuan-chen-palace-beginner","articleLabel":"元辰宮與 12 個生命空間"},
+  "/draw/chakra/": {"title":"脈輪抽牌｜免費線上抽脈輪牌｜神聖抽牌", "desc":"免費線上抽脈輪牌，看看你的七個脈輪今天的能量狀態。", "heading":"脈輪抽牌", "intro":"從七個脈輪裡選出今天想留意的部位。可以只選一個，也可以一次選七個，每個脈輪會抽出一張牌。","article":"chakra-card-reading","articleLabel":"脈輪抽牌怎麼用？"},
+  "/draw/tarot/":  {"title":"托特塔羅線上抽牌｜免費抽 1 張或 3 張塔羅｜神聖抽牌", "desc":"免費線上抽托特塔羅，可選 1 張或 3 張牌陣，抽完可以複製結果請 AI 解讀。", "heading":"托特塔羅線上抽牌", "intro":"先在心裡想一個問題。抽一張牌可以聚焦當下，抽三張可以選時間牌陣，看過去、現在和未來，也可以選隨機牌陣。","article":"thoth-tarot-beginner","articleLabel":"托特塔羅入門"},
+  "/draw/iching/": {"title":"易經占卜｜免費線上易經卜卦｜神聖抽牌", "desc":"免費線上易經占卜，心中默想問題，按下就能卜一卦。", "heading":"易經占卜", "intro":"帶著一個想釐清的問題來卜卦。按下按鈕會得到三組不同的數字，可以複製結果和解讀指令。","article":"i-ching-beginner","articleLabel":"易經入門：八卦與六十四卦"}
 }
 </script>
 
@@ -109,9 +109,10 @@
   .route-info h1 { margin: 0 0 8px; color: #f2d99a; font-size: 1.2rem; font-weight: 500; letter-spacing: 0.08em; }
   .route-info p { margin: 0 0 16px; font-size: 0.9rem; line-height: 1.85; }
   .route-info nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; }
+  .route-info nav[hidden] { display: none; }
   .route-info a { padding-block: 4px; text-underline-offset: 3px; }
   .route-info a:focus-visible { outline: 2px solid #f2d99a; outline-offset: 2px; }
-  .home-intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 0 auto var(--home-section-gap); text-align: left; }
+  .home-intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 0 auto; text-align: left; }
   .home-intro h2 { margin: 26px 0 8px; color: #f2d99a; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; text-align: center; }
   .home-intro h3 { margin: 16px 0 4px; color: #d8b978; font-size: 0.95rem; font-weight: 500; }
   .home-intro p, .home-intro li { font-size: 0.9rem; line-height: 1.95; color: #e8dcc0; }
@@ -287,9 +288,9 @@
           <button type="button" class="home-action" onClick="{{ drawHealing }}">
             <span class="home-action-icon" aria-hidden="true">🌿</span><span>療癒指引</span>
           </button>
-          <button type="button" class="home-action home-action-primary" onClick="{{ enterApp }}">
+          <a class="home-action home-action-primary" href="./draw/" onClick="{{ enterApp }}">
             <span class="home-action-icon" aria-hidden="true">🔮</span><span>開始抽牌</span>
-          </button>
+          </a>
           <a class="home-action" href="moonlight/">
             <span class="home-action-icon" aria-hidden="true">🗝️</span><span>月光寶盒</span>
           </a>
@@ -842,7 +843,8 @@
 <section class="route-info" aria-labelledby="route-heading">
   <h1 id="route-heading">小木屋能量牌</h1>
   <p id="route-intro">把心裡的感受想成一座小木屋。先選探索內心或分析狀況，再挑想去的空間，每個空間會抽出一張牌。</p>
-  <nav aria-label="神聖抽牌頁面">
+  <p id="route-reading">延伸閱讀：<a href="./moonlight/yuan-chen-palace-beginner/">元辰宮與 12 個生命空間</a></p>
+  <nav id="route-nav" aria-label="神聖抽牌頁面">
     <a href="./">首頁</a>
     <a href="./healing/">療癒指引</a>
     <a href="./quote/">本日小語</a>
@@ -1114,8 +1116,19 @@ class Component extends DCLogic {
   }
 
   setTab(tab) { this.setState({ activeTab: tab }); }
-  enterApp() { this.setState({ stage: 'app', activeTab: null, ycgSystem: null, chakraSystem: null }); }
-  backHome() { this.setState({ stage: 'home' }); }
+  enterApp(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    this.setState({ stage: 'app', activeTab: null, ycgSystem: null, chakraSystem: null });
+    window.scrollTo(0, 0);
+  }
+  backHome() {
+    if (!document.getElementById('home-intro')) {
+      location.assign('/sacred-tarot/');
+      return;
+    }
+    this.setState({ stage: 'home' });
+  }
 
   /* ═════════ 網址管理員 ═════════
      畫面一換（開始抽牌、選分頁、本日小語、療癒指引），網址就跟著換；小視窗加 #guide/#coffee/#reading。
@@ -1178,6 +1191,13 @@ class Component extends DCLogic {
     document.getElementById('route-intro').textContent = m.intro;
     const homeIntro = document.getElementById('home-intro');
     if (homeIntro) homeIntro.hidden = path !== '/';
+    document.getElementById('route-nav').hidden = path === '/';
+    const reading = document.getElementById('route-reading');
+    const article = reading.querySelector('a');
+    reading.hidden = !m.article;
+    article.textContent = m.articleLabel || '';
+    if (m.article) article.setAttribute('href', './moonlight/' + m.article + '/');
+    else article.removeAttribute('href');
     const canonical = document.querySelector('link[rel="canonical"]');
     canonical.href = new URL('/sacred-tarot' + path, canonical.href).href;
     document.querySelector('meta[name="description"]').content = m.desc;
@@ -1675,7 +1695,7 @@ class Component extends DCLogic {
       return {
         tabs: [], zones: [], chakras: [],
         isHome: true, isApp: false, showShare: true,
-        enterApp: () => this.enterApp(), backHome: () => this.backHome(),
+        enterApp: event => this.enterApp(event), backHome: () => this.backHome(),
         drawOneLiner: () => this.drawOneLiner(), drawHealing: () => this.drawHealing(),
         reroll: () => this.reroll(), reloadHome: () => { location.href = '/sacred-tarot/'; },
         homeQuote: '', homeHealing: '', hasQuote: false, hasHealing: false, hasAnyHome: false,
@@ -1827,7 +1847,7 @@ class Component extends DCLogic {
       isHome: s.stage === 'home',
       isApp:  s.stage === 'app',
       showShare: s.stage === 'home' || s.activeTab === 'tarot' || s.activeTab === 'iching' || (s.activeTab === 'ycg' && !!s.ycgSystem) || (s.activeTab === 'chakra' && !!s.chakraSystem),
-      enterApp:     () => this.enterApp(),
+      enterApp:     event => this.enterApp(event),
       backHome:     () => this.backHome(),
       drawOneLiner: () => this.drawOneLiner(),
       drawHealing:  () => this.drawHealing(),

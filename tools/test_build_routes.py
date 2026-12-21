@@ -58,6 +58,8 @@ class BuildRoutesTest(unittest.TestCase):
 </head><body>
 <h1 id="route-heading">{home['heading']}</h1>
 <p id="route-intro">{home['intro']}</p>
+<p id="route-reading" hidden>延伸閱讀：<a></a></p>
+<nav id="route-nav" aria-label="神聖抽牌頁面" hidden></nav>
 {navigation}
 <a href="moonlight/">月光寶盒</a>
 {artwork}
@@ -85,6 +87,8 @@ class BuildRoutesTest(unittest.TestCase):
         self.assertIn(f'<h1 id="route-heading">{html.escape(meta["heading"])}</h1>', text)
         self.assertIn(f'<p id="route-intro">{html.escape(meta["intro"])}</p>', text)
         self.assertIn('<a href="moonlight/">月光寶盒</a>', text)
+        self.assertIn('<nav id="route-nav" aria-label="神聖抽牌頁面">', text)
+        self.assertIn('id="route-reading" hidden', text)
         schemas = [json.loads(payload) for payload in builder.JSON_LD.findall(text)]
         self.assertEqual(schemas, [{
             "@type": "WebPage", "@id": builder.SITE + "/draw/#page", "about": {"name": "首頁"},
@@ -106,6 +110,22 @@ class BuildRoutesTest(unittest.TestCase):
         with self.assertRaisesRegex(builder.BuildError, "draw/index.html"):
             builder.build(check=True)
         self.assertTrue(self.generated.read_text(encoding="utf-8").endswith("<!-- drift -->"))
+
+    def test_generates_route_specific_article_link(self):
+        slug = builder.ARTICLE_SLUGS[0]
+        self.routes["/draw/"].update(article=slug, articleLabel="塔羅 <入門> & 教學")
+        self.set_source()
+        builder.build(check=False)
+        self.assertIn(
+            f'<p id="route-reading">延伸閱讀：<a href="./moonlight/{slug}/">塔羅 &lt;入門&gt; &amp; 教學</a></p>',
+            self.generated.read_text(encoding="utf-8"),
+        )
+        self.assertIn('id="route-reading" hidden', self.source.read_text(encoding="utf-8"))
+
+        self.routes["/draw/"]["article"] = "missing"
+        self.set_source()
+        with self.assertRaisesRegex(builder.BuildError, "有效的延伸閱讀"):
+            builder.build(check=False)
 
     def test_only_manifest_owned_stale_page_is_removed(self):
         builder.build(check=False)
