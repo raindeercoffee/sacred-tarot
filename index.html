@@ -110,7 +110,7 @@
   .route-info nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 16px; font-size: 0.85rem; }
   .route-info a { padding-block: 4px; text-underline-offset: 3px; }
   .route-info a:focus-visible { outline: 2px solid #f2d99a; outline-offset: 2px; }
-  .home-intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: var(--home-section-gap) auto 0; text-align: left; }
+  .home-intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 0 auto var(--home-section-gap); text-align: left; }
   .home-intro h2 { margin: 26px 0 8px; color: #f2d99a; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; text-align: center; }
   .home-intro h3 { margin: 16px 0 4px; color: #d8b978; font-size: 0.95rem; font-weight: 500; }
   .home-intro p, .home-intro li { font-size: 0.9rem; line-height: 1.95; color: #e8dcc0; }
@@ -841,17 +841,6 @@
 <section class="route-info" aria-labelledby="route-heading">
   <h1 id="route-heading">神聖抽牌</h1>
   <p id="route-intro">可以從本日小語或療癒指引開始。心裡有一個想問的問題時，也可以選托特塔羅、易經、脈輪或小木屋能量牌。</p>
-  <nav aria-label="神聖抽牌頁面">
-    <a href="./">首頁</a>
-    <a href="./healing/">療癒指引</a>
-    <a href="./quote/">本日小語</a>
-    <a href="./draw/">線上抽牌</a>
-    <a href="./draw/cabin/">小木屋能量牌</a>
-    <a href="./draw/chakra/">脈輪抽牌</a>
-    <a href="./draw/tarot/">托特塔羅</a>
-    <a href="./draw/iching/">易經占卜</a>
-    <a href="./moonlight/">月光寶盒</a>
-  </nav>
   <!-- home-only:start -->
   <div id="home-intro" class="home-intro">
 <details class="intro-item"><summary><span class="intro-ico" aria-hidden="true">✦</span><span>關於本站</span></summary>
@@ -904,6 +893,17 @@
 </div></details>
   </div>
   <!-- home-only:end -->
+  <nav aria-label="神聖抽牌頁面">
+    <a href="./">首頁</a>
+    <a href="./healing/">療癒指引</a>
+    <a href="./quote/">本日小語</a>
+    <a href="./draw/">線上抽牌</a>
+    <a href="./draw/cabin/">小木屋能量牌</a>
+    <a href="./draw/chakra/">脈輪抽牌</a>
+    <a href="./draw/tarot/">托特塔羅</a>
+    <a href="./draw/iching/">易經占卜</a>
+    <a href="./moonlight/">月光寶盒</a>
+  </nav>
 </section>
 <script>
 // 說明小按鈕：一次只開一個；按 ✕、按外面暗處或 Esc 都會關
