@@ -146,6 +146,46 @@
     @keyframes pulseGlow { 0%,100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0.95; transform: scale(1.1); } }
     @keyframes hueDrift { 0%,100% { filter: hue-rotate(0deg); } 50% { filter: hue-rotate(15deg); } }
     .reading-tab:focus-visible { outline: 2px solid #f2d99a; outline-offset: 2px; }
+    .home-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 420px;
+      margin: 8px auto 12px;
+    }
+    .home-actions .home-action {
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 22px 6px;
+      border: 1px solid #c9a86a;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(120,128,210,0.22), rgba(40,44,96,0.3));
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1);
+      color: #f2d99a;
+      font: 400 1.1rem/1.5 'Cormorant Garamond', 'Noto Serif TC', serif;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    .home-action-icon { flex: none; letter-spacing: 0; }
+    .home-actions .home-action:hover {
+      border-color: #f2d99a;
+      background: linear-gradient(135deg, rgba(140,148,230,0.32), rgba(50,54,110,0.4));
+      box-shadow: 0 0 32px rgba(160,170,240,0.28);
+    }
+    .home-action:focus-visible { outline: 2px solid #f2d99a; outline-offset: 2px; }
+    .home-actions .home-action-primary {
+      background: linear-gradient(135deg, rgba(216,185,120,0.22), rgba(139,105,20,0.14));
+    }
+    .home-actions .home-action-primary:hover {
+      background: linear-gradient(135deg, rgba(216,185,120,0.34), rgba(139,105,20,0.22));
+      box-shadow: 0 0 32px rgba(216,185,120,0.3);
+    }
     .ycg-results-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 12px; }
     .share-actions { display: flex; }
     .youtube-link:hover { border-color: #d8b978 !important; }
@@ -235,15 +275,19 @@
           </div>
         </sc-if>
 
-        <div style="width:100%; max-width:420px; margin:8px auto 12px; display:flex; flex-direction:column; gap:12px;">
-          <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;">
-            <button onClick="{{ drawOneLiner }}" style="box-sizing:border-box; padding:14px 4px 12px; display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none; background:rgba(10,13,26,0.35); border:1px solid rgba(201,168,106,0.45); color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.9rem; letter-spacing:0.14em; padding-left:calc(4px + 0.14em); cursor:pointer; border-radius:14px; transition:all 0.3s; white-space:nowrap;" style-hover="background:rgba(216,185,120,0.1); border-color:#f2d99a;"><span style="font-size:1.25rem; line-height:1; letter-spacing:0;">✦</span>本日小語</button>
-            <button onClick="{{ drawHealing }}" style="box-sizing:border-box; padding:14px 4px 12px; display:flex; flex-direction:column; align-items:center; gap:4px; text-decoration:none; background:rgba(10,13,26,0.35); border:1px solid rgba(201,168,106,0.45); color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.9rem; letter-spacing:0.14em; padding-left:calc(4px + 0.14em); cursor:pointer; border-radius:14px; transition:all 0.3s; white-space:nowrap;" style-hover="background:rgba(216,185,120,0.1); border-color:#f2d99a;"><span style="font-size:1.25rem; line-height:1; letter-spacing:0;">🌿</span>療癒指引</button>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;">
-            <button onClick="{{ enterApp }}" style="box-sizing:border-box; padding:22px 6px; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.18em; cursor:pointer; border-radius:18px; transition:all 0.35s; white-space:nowrap; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); background:linear-gradient(135deg, rgba(216,185,120,0.22), rgba(139,105,20,0.14)); border:1px solid #c9a86a;" style-hover="background:linear-gradient(135deg, rgba(216,185,120,0.34), rgba(139,105,20,0.22)); border-color:#f2d99a; box-shadow:0 0 32px rgba(216,185,120,0.3);">開始抽牌 🔮</button>
-            <a href="moonlight/" style="box-sizing:border-box; padding:22px 6px; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.18em; cursor:pointer; border-radius:18px; transition:all 0.35s; white-space:nowrap; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); background:linear-gradient(135deg, rgba(120,128,210,0.22), rgba(40,44,96,0.3)); border:1px solid #c9a86a;" style-hover="background:linear-gradient(135deg, rgba(140,148,230,0.32), rgba(50,54,110,0.4)); border-color:#f2d99a; box-shadow:0 0 32px rgba(160,170,240,0.28);">月光寶盒 🗝️</a>
-          </div>
+        <div class="home-actions">
+          <button type="button" class="home-action" onClick="{{ drawOneLiner }}">
+            <span class="home-action-icon" aria-hidden="true">✦</span><span>本日小語</span>
+          </button>
+          <button type="button" class="home-action" onClick="{{ drawHealing }}">
+            <span class="home-action-icon" aria-hidden="true">🌿</span><span>療癒指引</span>
+          </button>
+          <button type="button" class="home-action home-action-primary" onClick="{{ enterApp }}">
+            <span class="home-action-icon" aria-hidden="true">🔮</span><span>開始抽牌</span>
+          </button>
+          <a class="home-action" href="moonlight/">
+            <span class="home-action-icon" aria-hidden="true">🗝️</span><span>月光寶盒</span>
+          </a>
         </div>
       </div>
     </sc-if>
