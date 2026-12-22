@@ -139,7 +139,8 @@ for (const [mode, name] of [['探索內心', 'cabin-flower'], ['分析狀況', '
   test(`小木屋（${mode}）：12 張牌排整齊`, async ({ page }, testInfo) => {
     await open(page, 'draw/cabin/');
     await clickText(page, mode);
-    await clickText(page, '全選');
+    // 選完探索內心／分析狀況就直接抽：不能再有「全選」或選空間的格子
+    await expect(page.locator('button', { hasText: '全選' })).toHaveCount(0);
     await clickText(page, '抽取能量牌');
     const cardSel = '.ycg-results-grid .draw-card';
     await expect(page.locator(cardSel)).toHaveCount(12, { timeout: 15_000 });
@@ -166,8 +167,16 @@ for (const [mode, name] of [['探索內心', 'cabin-flower'], ['分析狀況', '
   });
 }
 
-test('首頁：畫面不會左右撐開', async ({ page }) => {
+test('首頁：畫面不會左右撐開，按鈕圖示是金色線條小圖', async ({ page }) => {
   await open(page, '');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+  const icons = await page.locator('.home-action-icon').evaluateAll(els => els.map(e => ({
+    svg: !!e.querySelector('svg'), text: e.textContent.trim(), w: Math.round(e.getBoundingClientRect().width),
+  })));
+  expect(icons.length).toBe(4);
+  const emoji = /[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2700-\u27BF]/u;
+  for (const i of icons) expect(emoji.test(i.text.replace('✦', '')), `首頁按鈕不能有表情符號：${i.text}`).toBe(false);
+  expect(icons.filter(i => i.svg).length, '療癒指引、開始抽牌、月光寶盒是線條小圖').toBe(3);
+  for (const i of icons.filter(i => i.svg)) expect(i.w).toBeGreaterThan(12);
 });
