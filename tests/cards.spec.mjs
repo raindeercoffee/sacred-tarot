@@ -82,6 +82,20 @@ test('易經：起卦後出現本卦、互卦、變卦三張牌', async ({ page 
   await page.locator('.iching-cards').screenshot({ path: `${HERE}shots/${save(testInfo, 'iching', { ...m, text })}.png` });
 });
 
+test('易經：瀏覽器拿到舊版資料也照樣能占卜', async ({ page }) => {
+  // 模擬客人瀏覽器還記著舊的 tarot-data.js（沒有起卦功能）
+  await page.route(/tarot-data\.js/, async route => {
+    const res = await route.fetch();
+    const body = (await res.text()).replace('export function castMeihua', 'function castMeihua');
+    await route.fulfill({ response: res, body });
+  });
+  await open(page, 'draw/iching/');
+  await clickText(page, '占卜');
+  const text = await page.locator('pre').first().innerText();
+  expect(text).toMatch(/第一組：\d{3}\n第二組：\d{3}\n第三組：\d{3}/);
+  await expect(page.locator('.iching-card')).toHaveCount(0);
+});
+
 test('易經：梅花易數起卦算得對、64 張卦牌都在', async ({ page }) => {
   await open(page, 'draw/iching/');
   const r = await page.evaluate(async () => {

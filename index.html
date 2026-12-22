@@ -946,7 +946,7 @@
 <script type="text/x-dc" data-dc-script>
 let dataModPromise = null;
 function loadData() {
-  if (!dataModPromise) dataModPromise = import('./tarot-data.js');
+  if (!dataModPromise) dataModPromise = import('./tarot-data.js?v=20261222');  // 改了 tarot-data.js 就換這個日期，客人的瀏覽器才會抓新的
   return dataModPromise;
 }
 
@@ -1619,16 +1619,19 @@ class Component extends DCLogic {
     const groups = [...picked].map(n => String(n).padStart(3, '0'));
     const labels = ['第一組', '第二組', '第三組'];
     const g = groups.map((n, i) => ({ label: labels[i], number: n }));
-    const cast = this.data.castMeihua(...[...picked]);
-    const movingZh = ['初', '二', '三', '四', '五', '上'][cast.moving - 1] + '爻';
-    const cards = [['本卦', cast.ben], ['互卦', cast.hu], ['變卦', cast.bian]].map(([role, h], i) => ({
+    // 保險：萬一瀏覽器還拿著舊版資料（沒有起卦功能），就只顯示三組數字，照樣能占卜
+    const cast = this.data.castMeihua ? this.data.castMeihua(...[...picked]) : null;
+    const cards = cast ? [['本卦', cast.ben], ['互卦', cast.hu], ['變卦', cast.bian]].map(([role, h], i) => ({
       role, zh: h.zh, no: h.no, card: h.card, delay: `${0.15 + i * 0.18}s`,
-    }));
+    })) : [];
+    const movingZh = cast ? ['初', '二', '三', '四', '五', '上'][cast.moving - 1] + '爻' : '';
     const lines = [
       ...g.map(x => `${x.label}：${x.number}`),
-      `本卦：${cast.ben.zh}（上卦${cast.upper}、下卦${cast.lower}，動爻：${movingZh}）`,
-      `互卦：${cast.hu.zh}`,
-      `變卦：${cast.bian.zh}`,
+      ...(cast ? [
+        `本卦：${cast.ben.zh}（上卦${cast.upper}、下卦${cast.lower}，動爻：${movingZh}）`,
+        `互卦：${cast.hu.zh}`,
+        `變卦：${cast.bian.zh}`,
+      ] : []),
     ].join('\n');
     this.setState({ ichingGroups: g, ichingCards: cards, ichingSummaryText: lines, ichingCopied: false }, () => {
       window.sacredAnalytics?.drawComplete('iching', g.length);
