@@ -1,0 +1,159 @@
+// 小考：抽出來的牌有沒有好好顯示？手機、平板、電腦都要排整齊，蘋果和 Windows 要長一樣。
+// 每一題都會把量到的版面存進 layout/，截圖存進 shots/，最後由 compare-layout.mjs 把兩台電腦的結果對照。
+import { test, expect } from '@playwright/test';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+mkdirSync(HERE + 'layout', { recursive: true });
+mkdirSync(HERE + 'shots', { recursive: true });
+
+test.beforeEach(async ({ page }) => {
+  // 固定亂數：兩台電腦抽到一模一樣的牌，才能對照
+  await page.addInitScript(() => {
+    let a = 20261222;
+    Math.random = () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  });
+  // 只連小考網站、字型和畫面引擎（unpkg），不送任何統計資料出去
+  const ALLOW = new Set(['127.0.0.1', 'fonts.googleapis.com', 'fonts.gstatic.com', 'unpkg.com']);
+  await page.route('**/*', route => ALLOW.has(new URL(route.request().url()).hostname) ? route.continue() : route.abort());
+});
+
+async function open(page, path) {
+  await page.goto(path, { waitUntil: 'load' });
+  await page.waitForResponse(r => r.url().includes('tarot-data.js'), { timeout: 15_000 }).catch(() => {});
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+}
+const clickText = (page, text) => page.locator('button', { hasText: text }).first().click();
+
+// 等牌圖都載入、翻牌動畫跑完
+async function settle(page, selector, count) {
+  await expect(page.locator(selector)).toHaveCount(count, { timeout: 15_000 });
+  await page.waitForFunction(sel => [...document.querySelectorAll(sel)].every(i => i.complete && i.naturalWidth > 0), selector);
+  await page.waitForTimeout(2600);
+}
+
+// 量版面：每張牌的位置、大小、一排幾張、有沒有超出螢幕
+async function measure(page, cardSelector) {
+  return page.evaluate(sel => {
+    const r = el => { const b = el.getBoundingClientRect(); return { x: +b.left.toFixed(1), y: +(b.top + scrollY).toFixed(1), w: +b.width.toFixed(1), h: +b.height.toFixed(1) }; };
+    const cards = [...document.querySelectorAll(sel)].filter(e => e.getBoundingClientRect().width > 0).map(r);
+    const rows = [];
+    for (const c of [...cards].sort((a, b) => a.y - b.y || a.x - b.x)) {
+      const row = rows.find(rw => Math.abs(rw.y - c.y) < 3);
+      row ? row.items.push(c) : rows.push({ y: c.y, items: [c] });
+    }
+    return {
+      viewport: innerWidth,
+      overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+      columns: rows.map(rw => rw.items.length),
+      cards: cards.map(({ x, w, h }) => ({ x, w, h })),
+      offscreen: cards.filter(c => c.x < -1 || c.x + c.w > innerWidth + 1).length,
+    };
+  }, cardSelector);
+}
+
+function save(testInfo, name, data) {
+  const file = `${testInfo.project.name}__${name}`;
+  writeFileSync(`${HERE}layout/${file}.json`, JSON.stringify({ test: name, project: testInfo.project.name, ...data }, null, 1));
+  return file;
+}
+
+const expectTidy = m => {
+  expect(m.overflow, '畫面左右不能被撐開').toBe(0);
+  expect(m.offscreen, '每張牌都要在螢幕裡').toBe(0);
+  const widths = new Set(m.cards.map(c => Math.round(c.w)));
+  expect(widths.size, '同一次抽出的牌要一樣寬').toBe(1);
+};
+
+test('易經：起卦後出現本卦、互卦、變卦三張牌', async ({ page }, testInfo) => {
+  await open(page, 'draw/iching/');
+  await clickText(page, '占卜');
+  await settle(page, '.iching-card img', 3);
+  const m = await measure(page, '.iching-card img');
+  expectTidy(m);
+  expect(m.columns, '三張卦牌排在同一排').toEqual([3]);
+  for (const c of m.cards) expect(Math.abs(c.h / c.w - 1.5), '卦牌是 2:3 的直式牌').toBeLessThan(0.02);
+  const alts = await page.locator('.iching-card img').evaluateAll(els => els.map(e => e.alt));
+  const text = await page.locator('pre').first().innerText();
+  ['本卦', '互卦', '變卦'].forEach((role, i) => expect(text).toContain(`${role}：${alts[i].split(' ')[1]}`));
+  await page.locator('.iching-cards').screenshot({ path: `${HERE}shots/${save(testInfo, 'iching', { ...m, text })}.png` });
+});
+
+test('易經：梅花易數起卦算得對、64 張卦牌都在', async ({ page }) => {
+  await open(page, 'draw/iching/');
+  const r = await page.evaluate(async () => {
+    const m = await import('./tarot-data.js');
+    const pick = x => [x.ben.zh, x.hu.zh, x.bian.zh, x.moving];
+    const missing = [];
+    for (const h of m.HEXAGRAMS) if (!(await fetch(h.card)).ok) missing.push(h.card);
+    for (const c of m.DECK.filter(c => c.card)) if (!(await fetch(c.card)).ok) missing.push(c.card);
+    return { a: pick(m.castMeihua(327, 485, 532)), b: pick(m.castMeihua(1, 1, 1)), c: pick(m.castMeihua(6, 4, 3)),
+             count: m.HEXAGRAMS.length, tarotArt: m.DECK.filter(c => c.card).length, missing };
+  });
+  expect(r.a).toEqual(['山風蠱', '雷澤歸妹', '火風鼎', 4]);
+  expect(r.b).toEqual(['乾為天', '乾為天', '天風姤', 1]);
+  expect(r.c).toEqual(['水雷屯', '山地剝', '水火既濟', 3]);
+  expect(r.count).toBe(64);
+  expect(r.tarotArt).toBe(21);
+  expect(r.missing, '找不到的牌圖').toEqual([]);
+});
+
+test('塔羅：畫好的大牌整張顯示', async ({ page }, testInfo) => {
+  await open(page, 'draw/tarot/');
+  await clickText(page, '3 張');
+  const art = page.locator('img[src*="tarot-cards"]');
+  for (let i = 0; i < 40 && !(await art.count()); i++) await clickText(page, '抽取塔羅牌');
+  await expect(art.first()).toBeVisible();
+  await page.waitForTimeout(2600);
+  const fill = await art.first().evaluate(img => {
+    // 牌面外圈有 1 像素金邊，牌圖要剛好蓋滿金邊裡面
+    const a = img.getBoundingClientRect(), face = img.parentElement;
+    return { dw: Math.abs(a.width - face.clientWidth), dh: Math.abs(a.height - face.clientHeight), loaded: img.naturalWidth };
+  });
+  expect(fill.loaded).toBe(600);
+  expect(fill.dw + fill.dh, '牌圖要剛好蓋滿整個牌面').toBeLessThan(2);
+  const m = await measure(page, '.draw-card');
+  expectTidy(m);
+  const text = await page.locator('pre').first().innerText();
+  await page.screenshot({ path: `${HERE}shots/${save(testInfo, 'tarot', { ...m, text })}.png`, fullPage: true });
+});
+
+for (const [mode, name] of [['探索內心', 'cabin-flower'], ['分析狀況', 'cabin-thoth']]) {
+  test(`小木屋（${mode}）：12 張牌排整齊`, async ({ page }, testInfo) => {
+    await open(page, 'draw/cabin/');
+    await clickText(page, mode);
+    await clickText(page, '全選');
+    await clickText(page, '抽取能量牌');
+    const cardSel = '.ycg-results-grid .draw-card';
+    await expect(page.locator(cardSel)).toHaveCount(12, { timeout: 15_000 });
+    if (mode === '探索內心') await settle(page, '.ycg-results-grid img[src*="flower-cards"]', 12);
+    else await page.waitForTimeout(3200);
+    const m = await measure(page, cardSel);
+    expectTidy(m);
+    // 翻完牌：每張都要看到正面，背面要藏起來（不能露出反過來的背面）
+    const faces = await page.locator(cardSel).evaluateAll(cs => cs.map(c => {
+      const [face, back] = c.firstElementChild.children;
+      return getComputedStyle(face).opacity + '/' + getComputedStyle(back).opacity;
+    }));
+    expect(faces.every(f => f === '1/0'), '翻完牌只看得到正面').toBe(true);
+    const perRow = m.columns[0];
+    expect(m.columns.every(n => n === perRow), '每一排張數一樣（排得整齊，沒有高低不齊）').toBe(true);
+    expect(perRow).toBe(testInfo.project.name.endsWith('phone') ? 2 : 4);
+    const headLines = await page.locator('.ycg-results-grid h3').evaluateAll(hs => hs.map(h => {
+      const r = document.createRange(); r.selectNodeContents(h);
+      return new Set([...r.getClientRects()].filter(b => b.width > 0).map(b => Math.round(b.top))).size;
+    }));
+    expect(Math.max(...headLines), '空間名稱只佔一行').toBeLessThanOrEqual(1);
+    const text = await page.locator('.ycg-results-grid').innerText();
+    await page.locator('.ycg-results-grid').screenshot({ path: `${HERE}shots/${save(testInfo, name, { ...m, text: text.replace(/\s+/g, ' ') })}.png` });
+  });
+}
+
+test('首頁：畫面不會左右撐開', async ({ page }) => {
+  await open(page, '');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});

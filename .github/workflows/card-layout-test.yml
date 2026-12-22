@@ -1,0 +1,64 @@
+# 小考：抽出來的牌在手機、平板、電腦都排整齊，而且蘋果電腦和 Windows 電腦長得一樣。
+# 1. 在蘋果（macOS）和 Windows 各開一台電腦，用 Chrome 核心和 Safari 核心，各考手機、平板、電腦三種大小。
+# 2. 兩台都把量到的版面交出來，最後一關把兩邊對照，有一點不一樣就不及格。
+name: 小考：牌卡版面（蘋果和 Windows）
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - draw/**
+      - tarot-data.js
+      - icons/**
+      - tests/**
+      - .github/workflows/card-layout-test.yml
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  layout:
+    name: 考版面（${{ matrix.os }}）
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 安裝小考工具
+        run: npm ci
+      - name: 安裝瀏覽器（Chrome 核心、Safari 核心）
+        run: npx playwright install --with-deps chromium webkit
+      - name: 考試
+        run: npx playwright test
+      - name: 交出量到的版面和截圖
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-${{ matrix.os }}
+          path: |
+            tests/layout/
+            tests/shots/
+          retention-days: 14
+
+  compare:
+    name: 對照蘋果和 Windows
+    needs: layout
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: results
+      - name: 兩台電腦的版面要一樣
+        run: node tests/compare-layout.mjs results/layout-macos-latest results/layout-windows-latest

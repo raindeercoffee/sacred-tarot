@@ -1,0 +1,13 @@
+{
+  "name": "sacred-tarot-card-tests",
+  "private": true,
+  "type": "module",
+  "description": "小考：抽出來的牌在手機、平板、電腦，蘋果和 Windows 都要長一樣",
+  "scripts": {
+    "test": "playwright test",
+    "compare": "node compare-layout.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}
