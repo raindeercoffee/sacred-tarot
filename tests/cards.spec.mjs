@@ -180,3 +180,88 @@ test('首頁：畫面不會左右撐開，按鈕圖示是金色線條小圖', as
   expect(icons.filter(i => i.svg).length, '療癒指引、開始抽牌、月光寶盒是線條小圖').toBe(3);
   for (const i of icons.filter(i => i.svg)) expect(i.w).toBeGreaterThan(12);
 });
+
+// ── 金色小圖：畫面上不能有彩色表情符號（每台裝置畫得不一樣），一律用 icons/gold-icons.css ──
+const COLOR_EMOJI = /[\u{1F000}-\u{1FAFF}\u2600\u2601\u2615\u262F\u26A1\u26F0\u270D\u2728]/u;
+async function expectGoldIcons(page, scope = 'body') {
+  const r = await page.evaluate(sel => {
+    const root = document.querySelector(sel);
+    const icons = [...root.querySelectorAll('.gi')].filter(e => e.checkVisibility());
+    return { text: root.innerText, bad: icons.filter(e => {
+      const cs = getComputedStyle(e), b = e.getBoundingClientRect();
+      return !cs.backgroundImage.startsWith('url("data:image/svg+xml') || b.width < 8 || Math.abs(b.width - b.height) > 0.6;
+    }).map(e => e.className), count: icons.length };
+  }, scope);
+  expect(r.text.match(COLOR_EMOJI)?.[0], '畫面上不能有彩色表情符號').toBeUndefined();
+  expect(r.bad, '每個金色小圖都要畫得出來').toEqual([]);
+  expect(r.count).toBeGreaterThan(0);
+}
+
+test('金色小圖：首頁歡迎詞，手機上也不會有字孤單掉到下一行', async ({ page }, testInfo) => {
+  await open(page, '');
+  await expectGoldIcons(page);
+  const welcome = page.locator('p', { hasText: '你來啦' });
+  for (const width of [320, 360, 375, 390, 430, page.viewportSize().width]) {
+    await page.setViewportSize({ width, height: 812 });
+    await page.waitForTimeout(150);
+    const lines = await welcome.evaluate(p => {
+      const r = document.createRange(); r.selectNodeContents(p);
+      return Math.round(r.getBoundingClientRect().height / parseFloat(getComputedStyle(p).lineHeight));
+    });
+    expect(lines, `螢幕寬 ${width}：歡迎詞剛好五行`).toBe(5);
+  }
+  await welcome.screenshot({ path: `${HERE}shots/${testInfo.project.name}__welcome.png` });
+});
+
+test('金色小圖：22 句療癒指引、重抽和存成圖片', async ({ page }, testInfo) => {
+  await open(page, 'healing/');
+  const seen = new Set();
+  for (let i = 0; i < 400 && seen.size < 22; i++) {
+    const cls = await page.locator('.gi[class*="gi-"]').evaluateAll(els => els.map(e => e.className));
+    if (!seen.size || !seen.has(cls[1])) await expectGoldIcons(page);
+    seen.add(cls[1]);
+    await clickText(page, '重抽');
+  }
+  expect(seen.size, '22 句各有自己的小圖').toBe(22);
+  await page.screenshot({ path: `${HERE}shots/${testInfo.project.name}__healing.png` });
+});
+
+test('金色小圖：盛一杯、AI 解讀小繪本、月光寶盒', async ({ page }, testInfo) => {
+  await open(page, 'draw/tarot/');
+  await clickText(page, '抽取塔羅牌');
+  await clickText(page, '為 Riva 盛一杯');
+  const dialog = page.locator('[role="dialog"]');
+  await page.waitForTimeout(500);
+  await expectGoldIcons(page, '[role="dialog"]');
+  await dialog.screenshot({ path: `${HERE}shots/${testInfo.project.name}__coffee.png` });
+  await dialog.locator('button[aria-label="關閉"]').click();
+  await clickText(page, '看看怎麼做');
+  for (let i = 0; i < 4; i++) {
+    await page.waitForTimeout(400);
+    await expectGoldIcons(page, '[role="dialog"]');
+    await dialog.locator('button').last().click();
+  }
+  await open(page, 'moonlight/');
+  await expectGoldIcons(page);
+  await page.screenshot({ path: `${HERE}shots/${testInfo.project.name}__moonlight.png`, fullPage: true });
+});
+
+test('複製文字：成功才說已複製，失敗要說失敗', async ({ page }) => {
+  await open(page, 'draw/tarot/');
+  await clickText(page, '抽取塔羅牌');
+  const button = page.locator('button', { hasText: /^(複製文字|已複製！)$/ });
+  // 像 IG、LINE 內建瀏覽器：新的複製功能壞掉，還有舊方法可用
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
+    document.execCommand = () => { window.copied = document.activeElement.value; return true; };
+  });
+  await button.click();
+  await expect(button).toHaveText('已複製！');
+  expect(await page.evaluate(() => window.copied)).toMatch(/^抽牌：/);
+  await expect(button).toHaveText('複製文字', { timeout: 5_000 });
+  // 兩種方法都壞掉：不能騙人說已複製
+  await page.evaluate(() => { document.execCommand = () => false; });
+  await button.click();
+  await expect(page.locator('#share-toast')).toContainText('複製失敗');
+  await expect(button).toHaveText('複製文字');
+});

@@ -94,6 +94,7 @@
 <!-- Add to Home Screen (Android / PWA) -->
 <link rel="manifest" href="manifest.json?v=3">
 <meta name="theme-color" content="#0a0d1a">
+<link rel="stylesheet" href="icons/gold-icons.css">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root { --home-section-gap: 44px; --home-button-radius: 18px; }
@@ -258,12 +259,12 @@
     <!-- 首頁 -->
     <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
       <div style="animation:fadeUp 0.6s ease;">
-        <p style="text-align:center; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.05rem; line-height:2.3; color:#e8dcc0; letter-spacing:0.08em; margin:4px auto 34px; max-width:520px;">
+        <p style="text-align:center; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:clamp(0.75rem, calc((100vw - 48px) / 21), 1.05rem); line-height:2.3; color:#e8dcc0; letter-spacing:0.08em; margin:4px auto 34px; max-width:520px;">
           嗨，你來啦 <svg viewBox="0 0 24 24" fill="#f2d99a" aria-hidden="true" style="display:inline-block; width:1.3em; height:1.3em; vertical-align:-0.24em;"><ellipse cx="5.2" cy="11.2" rx="1.7" ry="2.3" transform="rotate(-24 5.2 11.2)"/><ellipse cx="9.3" cy="6.6" rx="1.8" ry="2.6" transform="rotate(-8 9.3 6.6)"/><ellipse cx="14.7" cy="6.6" rx="1.8" ry="2.6" transform="rotate(8 14.7 6.6)"/><ellipse cx="18.8" cy="11.2" rx="1.7" ry="2.3" transform="rotate(24 18.8 11.2)"/><path d="M12 11.8c-2.6 0-5.2 3-5.2 5.4 0 1.7 1.2 2.6 2.6 2.6 1 0 1.7-.5 2.6-.5s1.6.5 2.6.5c1.4 0 2.6-.9 2.6-2.6 0-2.4-2.6-5.4-5.2-5.4z"/></svg><br>
-          先深呼吸一下，把外面的匆忙，輕輕放下。<br>
+          先深呼吸一下，把外面的匆忙，<span style="display:inline-block;">輕輕放下。</span><br>
           不管今天累不累、開不開心，<br>
-          這裡都像一個暖暖的小窩，會好好接住你。<br>
-          準備好了，我們就慢慢開始吧🌙
+          這裡都像一個暖暖的小窩，<span style="display:inline-block;">會好好接住你。</span><br>
+          準備好了，我們就慢慢開始吧 <span class="gi gi-moon" aria-hidden="true"></span>
         </p>
 
         <sc-if value="{{ hasAnyHome }}" hint-placeholder-val="{{ false }}">
@@ -277,13 +278,13 @@
             <sc-if value="{{ hasHealing }}" hint-placeholder-val="{{ false }}">
               <div style="margin-top:20px;">
                 <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.64rem; color:#a8a08a; letter-spacing:0.3em; text-transform:uppercase; margin-bottom:12px;">・ 療癒指引 ・</div>
-                <div style="font-family:'Noto Serif TC',serif; font-size:1.1rem; line-height:1.95; color:#f2d99a; letter-spacing:0.06em;">{{ homeHealing }}</div>
+                <div style="font-family:'Noto Serif TC',serif; font-size:1.1rem; line-height:1.95; color:#f2d99a; letter-spacing:0.06em;"><span class="{{ homeHealingIcon }}" aria-hidden="true"></span> {{ homeHealing }}</div>
               </div>
             </sc-if>
           </div>
           <div style="display:flex; justify-content:center; gap:12px; margin-bottom:26px;">
-            <button onClick="{{ reroll }}" style="padding:11px 26px; background:transparent; border:1px solid rgba(201,168,106,0.5); color:#d8b978; font-family:'Noto Serif TC',serif; font-size:0.82rem; letter-spacing:0.16em; cursor:pointer; border-radius:2px; transition:all 0.25s;" style-hover="border-color:#f2d99a; color:#f2d99a;">🔄 重抽</button>
-            <button onClick="{{ saveImage }}" style="padding:11px 26px; background:transparent; border:1px solid rgba(201,168,106,0.5); color:#d8b978; font-family:'Noto Serif TC',serif; font-size:0.82rem; letter-spacing:0.16em; cursor:pointer; border-radius:2px; transition:all 0.25s;" style-hover="border-color:#f2d99a; color:#f2d99a;">📷 存成圖片</button>
+            <button onClick="{{ reroll }}" style="padding:11px 26px; background:transparent; border:1px solid rgba(201,168,106,0.5); color:#d8b978; font-family:'Noto Serif TC',serif; font-size:0.82rem; letter-spacing:0.16em; cursor:pointer; border-radius:2px; transition:all 0.25s;" style-hover="border-color:#f2d99a; color:#f2d99a;"><span class="gi gi-reroll" aria-hidden="true"></span> 重抽</button>
+            <button onClick="{{ saveImage }}" style="padding:11px 26px; background:transparent; border:1px solid rgba(201,168,106,0.5); color:#d8b978; font-family:'Noto Serif TC',serif; font-size:0.82rem; letter-spacing:0.16em; cursor:pointer; border-radius:2px; transition:all 0.25s;" style-hover="border-color:#f2d99a; color:#f2d99a;"><span class="gi gi-camera" aria-hidden="true"></span> 存成圖片</button>
           </div>
         </sc-if>
 
@@ -664,14 +665,14 @@
         <div style="color:#d8b978; font-size:0.9rem; letter-spacing:0.6em; padding-left:0.6em; opacity:0.75;">✧ ☾ ✧</div>
         <div style="font-family:'Noto Serif TC','Cormorant Garamond',serif; font-size:1.3rem; color:#f2d99a; letter-spacing:0.2em; margin:10px 0 4px;">為 Riva 盛一杯</div>
         <div style="font-family:'Cormorant Garamond',serif; font-size:0.62rem; color:#a8a08a; letter-spacing:0.36em; text-transform:uppercase;">A Cup of Gratitude</div>
-        <p style="font-size:clamp(0.64rem, 3.1vw, 0.74rem); line-height:1.8; color:#e8dcc0; letter-spacing:0.03em; white-space:nowrap; margin:14px 0 20px;">若這次的指引為你帶來一點光，歡迎回贈一杯溫暖 🌙</p>
+        <p style="font-size:clamp(0.64rem, 3.1vw, 0.74rem); line-height:1.8; color:#e8dcc0; letter-spacing:0.03em; white-space:nowrap; margin:14px 0 20px;">若這次的指引為你帶來一點光，歡迎回贈一杯溫暖 <span class="gi gi-moon" aria-hidden="true"></span></p>
       </div>
 
       <div style="text-align:center; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.66rem; color:#a8a08a; letter-spacing:0.3em; margin-bottom:12px;">・ 選一杯心意 ・</div>
       <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;">
         <sc-for list="{{ coffeeTiers }}" as="tier" hint-placeholder-count="4">
           <button onClick="{{ tier.onClick }}" aria-pressed="{{ tier.selected }}" style="min-width:0; padding:14px 8px 12px; background:{{ tier.bg }}; border:1px solid {{ tier.border }}; border-radius:3px; box-shadow:{{ tier.shadow }}; cursor:pointer; text-align:center; font-family:'Noto Serif TC',serif; transition:all 0.25s;" style-hover="border-color:#d8b978;">
-            <span style="display:block; font-size:1.5rem; line-height:1;">{{ tier.emoji }}</span>
+            <span style="display:block; font-size:1.5rem; line-height:1;"><span class="{{ tier.iconClass }}" aria-hidden="true"></span></span>
             <span style="display:block; margin-top:8px; font-size:0.92rem; color:{{ tier.color }}; letter-spacing:0.14em;">{{ tier.name }}</span>
             <span style="display:block; margin-top:4px; font-size:0.66rem; color:#a8a08a; letter-spacing:0.08em;">{{ tier.desc }}</span>
             <span style="display:block; margin-top:7px; font-family:'Noto Serif TC','Cormorant Garamond',serif; font-size:0.95rem; color:{{ tier.color }}; letter-spacing:0.1em;">{{ tier.priceLabel }}</span>
@@ -720,13 +721,13 @@
       </div>
 
       <div style="margin:22px 0 16px; padding:16px 16px 14px; border:1px solid rgba(216,185,120,0.5); border-radius:3px; background:linear-gradient(135deg, rgba(216,185,120,0.14), rgba(107,88,180,0.1)); box-shadow:0 0 22px rgba(216,185,120,0.1);">
-        <div style="font-size:0.9rem; color:#f2d99a; letter-spacing:0.16em; margin-bottom:8px;">🎁 給你的小回禮</div>
-        <div style="font-size:0.8rem; line-height:1.95; color:#e8dcc0; letter-spacing:0.05em;">心意滿 NT$150，送你一幅專屬的「靈魂能量圖」🌌<br><span style="color:#f2d99a;">7 天內送到你的私訊</span></div>
+        <div style="font-size:0.9rem; color:#f2d99a; letter-spacing:0.16em; margin-bottom:8px;"><span class="gi gi-gift" aria-hidden="true"></span> 給你的小回禮</div>
+        <div style="font-size:0.8rem; line-height:1.95; color:#e8dcc0; letter-spacing:0.05em;">心意滿 NT$150，送你一幅專屬的「靈魂能量圖」<span class="gi gi-galaxy" aria-hidden="true"></span><br><span style="color:#f2d99a;">7 天內送到你的私訊</span></div>
         <div style="font-size:0.68rem; color:#a8a08a; letter-spacing:0.08em; margin-top:8px;">✦ 由 Riva 以直覺與 AI 協作繪製</div>
       </div>
 
-      <a href="https://ig.me/m/sun_priestess_riva" target="{{ dmTarget }}" rel="noopener noreferrer" onClick="{{ dmRiva }}" style="display:block; box-sizing:border-box; width:100%; padding:14px 12px; text-align:center; text-decoration:none; background:linear-gradient(135deg, rgba(216,185,120,0.3), rgba(139,105,20,0.2)); border:1px solid #c9a86a; border-radius:2px; color:#f2d99a; font-size:0.9rem; letter-spacing:0.14em; box-shadow:0 0 20px rgba(216,185,120,0.18);">{{ dmLabel }}</a>
-      <div style="text-align:center; font-size:0.66rem; color:#a8a08a; letter-spacing:0.06em; line-height:1.7; margin-top:8px;">會自動複製私訊，停在個人頁就按「發送訊息」貼上<br>🔒 需先登入 Instagram，無痕模式無法私訊</div>
+      <a href="https://ig.me/m/sun_priestess_riva" target="{{ dmTarget }}" rel="noopener noreferrer" onClick="{{ dmRiva }}" style="display:block; box-sizing:border-box; width:100%; padding:14px 12px; text-align:center; text-decoration:none; background:linear-gradient(135deg, rgba(216,185,120,0.3), rgba(139,105,20,0.2)); border:1px solid #c9a86a; border-radius:2px; color:#f2d99a; font-size:0.9rem; letter-spacing:0.14em; box-shadow:0 0 20px rgba(216,185,120,0.18);"><span class="gi gi-letter" aria-hidden="true"></span> {{ dmLabel }}</a>
+      <div style="text-align:center; font-size:0.66rem; color:#a8a08a; letter-spacing:0.06em; line-height:1.7; margin-top:8px;">會自動複製私訊，停在個人頁就按「發送訊息」貼上<br><span class="gi gi-lock" aria-hidden="true"></span> 需先登入 Instagram，無痕模式無法私訊</div>
     </div>
     </div>
   </div>
@@ -744,21 +745,21 @@
           <div style="text-align:center; animation:fadeUp 0.35s ease;">
             <div style="display:flex; justify-content:center; min-height:120px; align-items:center;"><svg width="140" height="120" viewBox="0 0 140 120" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(216,185,120,0.35)); max-width:100%;"><path d="M70 26 Q76.1 53.9 104 60 Q76.1 66.1 70 94 Q63.9 66.1 36 60 Q63.9 53.9 70 26Z" fill="#d8b978" opacity="0.85"/><path d="M30 23 Q31.4 28.6 37 30 Q31.4 31.4 30 37 Q28.6 31.4 23 30 Q28.6 28.6 30 23Z" fill="#d8b978" opacity="0.55"/><path d="M112 82 Q113.2 86.8 118 88 Q113.2 89.2 112 94 Q110.8 89.2 106 88 Q110.8 86.8 112 82Z" fill="#d8b978" opacity="0.5"/></svg></div>
             <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.15rem; color:#f2d99a; letter-spacing:0.16em; margin:14px 0 12px;">① 複製你的牌</div>
-            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">按下「複製文字＋指令」，<br>你抽到的牌，和解讀的方式，<br>會一起輕輕裝進剪貼簿 📋</p>
+            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">按下「複製文字＋指令」，<br>你抽到的牌，和解讀的方式，<br>會一起輕輕裝進剪貼簿 <span class="gi gi-clipboard" aria-hidden="true"></span></p>
           </div>
         </sc-if>
         <sc-if value="{{ guideP1 }}" hint-placeholder-val="{{ false }}">
           <div style="text-align:center; animation:fadeUp 0.35s ease;">
             <div style="display:flex; justify-content:center; min-height:120px; align-items:center;"><svg width="140" height="120" viewBox="0 0 140 120" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(216,185,120,0.35)); max-width:100%;"><circle cx="70" cy="60" r="18" fill="none" stroke="#d8b978" stroke-width="2.4" opacity=".9"/><line x1="96.0" y1="60.0" x2="110.0" y2="60.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="92.5" y1="73.0" x2="99.4" y2="77.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="83.0" y1="82.5" x2="90.0" y2="94.6" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="70.0" y1="86.0" x2="70.0" y2="94.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="57.0" y1="82.5" x2="50.0" y2="94.6" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="47.5" y1="73.0" x2="40.6" y2="77.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="44.0" y1="60.0" x2="30.0" y2="60.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="47.5" y1="47.0" x2="40.6" y2="43.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="57.0" y1="37.5" x2="50.0" y2="25.4" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="70.0" y1="34.0" x2="70.0" y2="26.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="83.0" y1="37.5" x2="90.0" y2="25.4" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><line x1="92.5" y1="47.0" x2="99.4" y2="43.0" stroke="#d8b978" stroke-width="2.2" stroke-linecap="round" opacity=".85"/></svg></div>
             <div style="font-family:'Noto Serif TC','Cormorant Garamond',serif; font-size:1.15rem; color:#f2d99a; letter-spacing:0.16em; margin:14px 0 12px;">② 打開你習慣的 AI</div>
-            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">ChatGPT、Gemini、Claude 都可以 ✨<br>如果 App 很久沒更新，<br>可以先到 App Store／Google Play 更新一下，<br>解讀會更細膩、更貼近你 🌿</p>
+            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">ChatGPT、Gemini、Claude 都可以 <span class="gi gi-sparkles" aria-hidden="true"></span><br>如果 App 很久沒更新，<br>可以先到 App Store／Google Play 更新一下，<br>解讀會更細膩、更貼近你 <span class="gi gi-herb" aria-hidden="true"></span></p>
           </div>
         </sc-if>
         <sc-if value="{{ guideP2 }}" hint-placeholder-val="{{ false }}">
           <div style="text-align:center; animation:fadeUp 0.35s ease;">
             <div style="display:flex; justify-content:center; min-height:120px; align-items:center;"><svg width="140" height="120" viewBox="0 0 140 120" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(216,185,120,0.35)); max-width:100%;"><path d="M97.2 75.8 A36 36 0 1 1 65.6 26.0 A30 30 0 0 0 97.2 75.8Z" fill="none" stroke="#d8b978" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/><path d="M108 28 Q109.2 32.8 114 34 Q109.2 35.2 108 40 Q106.8 35.2 102 34 Q106.8 32.8 108 28Z" fill="#d8b978" opacity="0.6"/><path d="M100 88 Q100.8 91.2 104 92 Q100.8 92.8 100 96 Q99.2 92.8 96 92 Q99.2 91.2 100 88Z" fill="#d8b978" opacity="0.45"/></svg></div>
             <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.15rem; color:#f2d99a; letter-spacing:0.16em; margin:14px 0 12px;">③ 想保有一點隱私？</div>
-            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">可以開「臨時對話」🕊️<br>這段對話不會留在你的聊天紀錄裡，<br>也不會被 AI 記住。</p>
+            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">可以開「臨時對話」<span class="gi gi-dove" aria-hidden="true"></span><br>這段對話不會留在你的聊天紀錄裡，<br>也不會被 AI 記住。</p>
             <div style="margin:14px 0 0; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:rgba(10,13,26,0.5); overflow:hidden;"><div style="display:grid; grid-template-columns:4.6em 5.2em 1fr; gap:6px; align-items:center; padding:9px 10px; border-top:none; font-size:0.76rem; text-align:left;"><span style="color:#f2d99a; font-family:'Cormorant Garamond',serif; font-size:0.9rem; letter-spacing:0.04em;">ChatGPT</span><span style="color:#efe6d0;">臨時聊天</span><span style="color:#a8a08a; line-height:1.5;">開新對話時，畫面右上角</span></div><div style="display:grid; grid-template-columns:4.6em 5.2em 1fr; gap:6px; align-items:center; padding:9px 10px; border-top:1px solid rgba(201,168,106,0.14); font-size:0.76rem; text-align:left;"><span style="color:#f2d99a; font-family:'Cormorant Garamond',serif; font-size:0.9rem; letter-spacing:0.04em;">Gemini</span><span style="color:#efe6d0;">臨時對話</span><span style="color:#a8a08a; line-height:1.5;">「新對話」旁邊</span></div><div style="display:grid; grid-template-columns:4.6em 5.2em 1fr; gap:6px; align-items:center; padding:9px 10px; border-top:1px solid rgba(201,168,106,0.14); font-size:0.76rem; text-align:left;"><span style="color:#f2d99a; font-family:'Cormorant Garamond',serif; font-size:0.9rem; letter-spacing:0.04em;">Claude</span><span style="color:#efe6d0;">無痕對話</span><span style="color:#a8a08a; line-height:1.5;">新對話時，右上角的小幽靈圖示</span></div></div>
             <div style="font-size:0.66rem; color:#a8a08a; letter-spacing:0.04em; line-height:1.7; margin-top:8px;">不同版本的按鈕名稱可能有一點點不一樣，找相似的字就好</div>
           </div>
@@ -767,7 +768,7 @@
           <div style="text-align:center; animation:fadeUp 0.35s ease;">
             <div style="display:flex; justify-content:center; min-height:120px; align-items:center;"><svg width="220" height="110" viewBox="0 0 220 110" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(216,185,120,0.35)); max-width:100%;"><line x1="8" y1="55" x2="56" y2="55" stroke="#d8b978" stroke-width="1.6" opacity=".6"/><line x1="164" y1="55" x2="212" y2="55" stroke="#d8b978" stroke-width="1.6" opacity=".6"/><path d="M75.3 45.0 A10 10 0 1 1 67.0 59.3 A8.4 8.4 0 0 0 75.3 45.0Z" fill="none" stroke="#d8b978" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/><path d="M110 36 Q113.4 51.6 129 55 Q113.4 58.4 110 74 Q106.6 58.4 91 55 Q106.6 51.6 110 36Z" fill="#d8b978" opacity=".9"/><path d="M153.0 59.3 A10 10 0 1 1 144.7 45.0 A8.4 8.4 0 0 0 153.0 59.3Z" fill="none" stroke="#d8b978" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/></svg></div>
             <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.15rem; color:#f2d99a; letter-spacing:0.16em; margin:14px 0 12px;">④ 貼上，送出，慢慢讀</div>
-            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">在 AI 的輸入框長按「貼上」，按送出。<br>給自己幾分鐘，<br>靜靜讀完屬於你的解讀 ✨</p>
+            <p style="font-size:0.86rem; line-height:2; color:#e8dcc0; letter-spacing:0.05em; margin:0;">在 AI 的輸入框長按「貼上」，按送出。<br>給自己幾分鐘，<br>靜靜讀完屬於你的解讀 <span class="gi gi-sparkles" aria-hidden="true"></span></p>
           </div>
         </sc-if>
 
@@ -778,7 +779,7 @@
             <span style="width:7px; height:7px; border-radius:50%; background:{{ dot.bg }}; box-shadow:{{ dot.glow }}; transition:all 0.3s;"></span>
           </sc-for>
         </div>
-        <button onClick="{{ guideNext }}" style="flex:0 0 auto; min-width:84px; padding:9px 12px; background:linear-gradient(135deg, rgba(216,185,120,0.26), rgba(139,105,20,0.16)); border:1px solid #c9a86a; border-radius:2px; color:#f2d99a; font-family:'Noto Serif TC',serif; font-size:0.78rem; letter-spacing:0.1em; cursor:pointer;" style-hover="border-color:#f2d99a;">{{ guideNextLabel }}</button>
+        <button onClick="{{ guideNext }}" style="flex:0 0 auto; min-width:84px; padding:9px 12px; background:linear-gradient(135deg, rgba(216,185,120,0.26), rgba(139,105,20,0.16)); border:1px solid #c9a86a; border-radius:2px; color:#f2d99a; font-family:'Noto Serif TC',serif; font-size:0.78rem; letter-spacing:0.1em; cursor:pointer;" style-hover="border-color:#f2d99a;">{{ guideNextLabel }}<span class="{{ guideNextIcon }}" aria-hidden="true"></span></button>
       </div>
     </div>
     </div>
@@ -915,10 +916,10 @@ function copyTextSync(text) {
 
 // 為 Riva 盛一杯：杯子選項與匯款帳戶（帳戶同雨鹿焙煎所官網 remit.html）
 const COFFEE_TIERS = [
-  { emoji: '🍂', name: '林間美式', desc: '一口清醒的晨光',   amount: 60 },
-  { emoji: '🦌', name: '小鹿拿鐵', desc: '被溫柔接住的時光', amount: 100 },
-  { emoji: '🌲', name: '森林手沖', desc: '慢慢靜下來的午後', amount: 150 },
-  { emoji: '🍄', name: '隨心一杯', desc: '心意不論大小',     amount: 0 },
+  { iconClass: 'gi gi-leaf', name: '林間美式', desc: '一口清醒的晨光',   amount: 60 },
+  { iconClass: 'gi gi-deer', name: '小鹿拿鐵', desc: '被溫柔接住的時光', amount: 100 },
+  { iconClass: 'gi gi-tree', name: '森林手沖', desc: '慢慢靜下來的午後', amount: 150 },
+  { iconClass: 'gi gi-mushroom', name: '隨心一杯', desc: '心意不論大小',     amount: 0 },
 ];
 const GUIDE_PAGES = 4;
 // 真人解讀：流年看「接下來的一整年」，9 月起看明年
@@ -1040,28 +1041,28 @@ const ONELINERS = [
 
 // 療癒指引（明確的療癒行為）
 const HEALING = [
-  '🌬️ 打開窗戶，深深吸一口新鮮空氣，讓風輕輕帶走一點疲憊。',
-  '🍵 為自己泡一杯花草茶，雙手捧著溫度，慢慢喝完它。',
-  '🌿 赤腳踩在地板或草地上，感受大地穩穩地接住你。',
-  '🕯️ 點一盞小燈或一支香氛蠟燭，給自己一段柔軟的光。',
-  '🎵 播一首讓你安心的音樂，閉上眼睛，把整首聽完。',
-  '🧘 伸一個大大的懶腰，把緊繃的肩膀輕輕放下來。',
-  '💧 喝一大杯溫水，想像它溫柔地滋潤了每一個細胞。',
-  '☁️ 走到戶外抬頭看看天空，什麼都不做，只是看著。',
-  '📝 寫下三件今天讓你微微一笑的小事。',
-  '💌 給一個你在乎的人，傳一句溫暖的話。',
-  '🤍 把手放在胸口，做三次緩慢而深長的呼吸。',
-  '🧹 整理一個小角落，讓空間，也讓心，鬆一口氣。',
-  '🛁 泡個腳或洗個熱水澡，讓溫度慢慢融化緊繃。',
-  '🪴 找一株植物，替它澆點水，也和它說說話。',
-  '👀 關掉螢幕十分鐘，讓眼睛和心一起好好休息。',
-  '🍰 為自己準備一份喜歡的小點心，專心地品嚐。',
-  '🫂 抱抱自己，或身邊的人、寵物、抱枕，停留久一點。',
-  '🌞 到窗邊曬曬太陽，讓陽光輕輕落在皮膚上。',
-  '✍️ 拿出紙筆，把心裡的話不加修飾地寫出來。',
-  '☕ 慢慢喝一杯咖啡，什麼都不想，只感受香氣。',
-  '🚶 出門散步十分鐘，用平常一半的速度慢慢走。',
-  '🌙 睡前對自己說一句：「今天，我已經做得很好了。」',
+  { icon: 'wind', text: '打開窗戶，深深吸一口新鮮空氣，讓風輕輕帶走一點疲憊。' },
+  { icon: 'tea', text: '為自己泡一杯花草茶，雙手捧著溫度，慢慢喝完它。' },
+  { icon: 'herb', text: '赤腳踩在地板或草地上，感受大地穩穩地接住你。' },
+  { icon: 'candle', text: '點一盞小燈或一支香氛蠟燭，給自己一段柔軟的光。' },
+  { icon: 'music', text: '播一首讓你安心的音樂，閉上眼睛，把整首聽完。' },
+  { icon: 'stretch', text: '伸一個大大的懶腰，把緊繃的肩膀輕輕放下來。' },
+  { icon: 'drop', text: '喝一大杯溫水，想像它溫柔地滋潤了每一個細胞。' },
+  { icon: 'cloud', text: '走到戶外抬頭看看天空，什麼都不做，只是看著。' },
+  { icon: 'memo', text: '寫下三件今天讓你微微一笑的小事。' },
+  { icon: 'letter', text: '給一個你在乎的人，傳一句溫暖的話。' },
+  { icon: 'heart', text: '把手放在胸口，做三次緩慢而深長的呼吸。' },
+  { icon: 'broom', text: '整理一個小角落，讓空間，也讓心，鬆一口氣。' },
+  { icon: 'bath', text: '泡個腳或洗個熱水澡，讓溫度慢慢融化緊繃。' },
+  { icon: 'plant', text: '找一株植物，替它澆點水，也和它說說話。' },
+  { icon: 'eye', text: '關掉螢幕十分鐘，讓眼睛和心一起好好休息。' },
+  { icon: 'cake', text: '為自己準備一份喜歡的小點心，專心地品嚐。' },
+  { icon: 'hug', text: '抱抱自己，或身邊的人、寵物、抱枕，停留久一點。' },
+  { icon: 'sun', text: '到窗邊曬曬太陽，讓陽光輕輕落在皮膚上。' },
+  { icon: 'pen', text: '拿出紙筆，把心裡的話不加修飾地寫出來。' },
+  { icon: 'coffee', text: '慢慢喝一杯咖啡，什麼都不想，只感受香氣。' },
+  { icon: 'walk', text: '出門散步十分鐘，用平常一半的速度慢慢走。' },
+  { icon: 'moon', text: '睡前對自己說一句：「今天，我已經做得很好了。」' },
 ];
 
 // 分頁在程式裡的名字 ↔ 網址上的名字
@@ -1307,7 +1308,7 @@ class Component extends DCLogic {
     var now = new Date();
     var dateStr = now.getFullYear() + '.' + pad(now.getMonth() + 1) + '.' + pad(now.getDate());
     var stripEmoji = function (t) { return t ? t.replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '').trim() : ''; };
-    var quote = stripEmoji(this.state.homeQuote), healing = stripEmoji(this.state.homeHealing);
+    var quote = stripEmoji(this.state.homeQuote), healing = stripEmoji(this.state.homeHealing && this.state.homeHealing.text);
     var qr = new Image();
     qr.onload = function () { render(qr); };
     qr.onerror = function () { render(null); };
@@ -1479,6 +1480,16 @@ class Component extends DCLogic {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
     return Promise.reject(new Error('copy unsupported'));
   }
+  // 「複製文字」：真的複製成功才說「已複製！」，失敗就請客人手動選取
+  copySummary(kind) {
+    const flag = `${kind}Copied`;
+    this.shareClipboard(this.state[`${kind}SummaryText`])
+      .then(() => {
+        this.setState({ [flag]: true });
+        setTimeout(() => this.setState({ [flag]: false }), 2000);
+      })
+      .catch(() => this.shareToast('複製失敗，請長按文字手動選取 ✦'));
+  }
   shareCopy() {
     const url = this.shareUrl();
     if (navigator.share) {
@@ -1492,11 +1503,7 @@ class Component extends DCLogic {
                               .catch(() => this.shareToast('請長按網址列手動複製 ✦'));
     }
   }
-  copyTarot() {
-    navigator.clipboard.writeText(this.state.tarotSummaryText);
-    this.setState({ tarotCopied: true });
-    setTimeout(() => this.setState({ tarotCopied: false }), 2000);
-  }
+  copyTarot() { this.copySummary('tarot'); }
 
   scrollToResults(id) {
     requestAnimationFrame(() => {
@@ -1538,11 +1545,7 @@ class Component extends DCLogic {
     });
   }
   resetYCG() { this.setState({ ycgResults: null, ycgSummaryText: '' }); }
-  copyYcg() {
-    navigator.clipboard.writeText(this.state.ycgSummaryText);
-    this.setState({ ycgCopied: true });
-    setTimeout(() => this.setState({ ycgCopied: false }), 2000);
-  }
+  copyYcg() { this.copySummary('ycg'); }
 
   divineIChing() {
     // 三組數字 001–999，每個數字機率相等，且三組互不重複
@@ -1570,11 +1573,7 @@ class Component extends DCLogic {
     });
   }
   resetIChing() { this.setState({ ichingGroups: null, ichingCards: null, ichingSummaryText: '' }); }
-  copyIching() {
-    navigator.clipboard.writeText(this.state.ichingSummaryText);
-    this.setState({ ichingCopied: true });
-    setTimeout(() => this.setState({ ichingCopied: false }), 2000);
-  }
+  copyIching() { this.copySummary('iching'); }
 
   drawChakra() {
     const { CHAKRAS } = this.data;
@@ -1599,11 +1598,7 @@ class Component extends DCLogic {
     });
   }
   resetChakra() { this.setState({ chakraResults: null, chakraSummaryText: '' }); }
-  copyChakra() {
-    navigator.clipboard.writeText(this.state.chakraSummaryText);
-    this.setState({ chakraCopied: true });
-    setTimeout(() => this.setState({ chakraCopied: false }), 2000);
-  }
+  copyChakra() { this.copySummary('chakra'); }
 
   // ── CTA：複製文字＋指令、為 Riva 盛一杯 ──
   openCoffee() {
@@ -1720,7 +1715,7 @@ class Component extends DCLogic {
         enterApp: event => this.enterApp(event), backHome: () => this.backHome(),
         drawOneLiner: () => this.drawOneLiner(), drawHealing: () => this.drawHealing(),
         reroll: () => this.reroll(), reloadHome: () => { location.href = '/sacred-tarot/'; },
-        homeQuote: '', homeHealing: '', hasQuote: false, hasHealing: false, hasAnyHome: false,
+        homeQuote: '', homeHealing: '', homeHealingIcon: '', hasQuote: false, hasHealing: false, hasAnyHome: false,
         saveImage: () => this.saveImage(),
         isYCG: false, isIChing: false, isChakra: false, isTarot: false,
         hasYcgSystem: false, hasChakraSystem: false,
@@ -1741,7 +1736,7 @@ class Component extends DCLogic {
         coffeeOpen: false, coffeeTiers: [], coffeeAmountLabel: '', coffeeHasAmount: false,
         coffeeBankValue: '0', coffeeAcctLabel: '', coffeeBankCopyLabel: '複製', pickBank: () => {}, copyBankAcct: () => {},
         closeCoffee: () => this.closeCoffee(), copyCoffeeAmount: () => this.copyCoffeeAmount(), dmRiva: () => this.dmRiva(),
-        dmTarget: IS_MOBILE ? '_self' : '_blank', dmLabel: '💌 私訊 Riva',
+        dmTarget: IS_MOBILE ? '_self' : '_blank', dmLabel: '私訊 Riva',
         coffeeLast5: '', setLast5: e => this.setLast5(e),
         guideOpen: false, openGuide: () => this.openGuide(),
         readingOpen: false, readingServices: [], readingBookLabel: '', openReading: () => this.openReading(),
@@ -1859,13 +1854,14 @@ class Component extends DCLogic {
       })),
       guidePageLabel: `第 ${s.guidePage + 1} 頁，共 ${GUIDE_PAGES} 頁`,
       guidePrevVis: s.guidePage === 0 ? 'hidden' : 'visible',
-      guideNextLabel: s.guidePage === GUIDE_PAGES - 1 ? '開始吧 🌙' : '下一頁 →',
+      guideNextLabel: s.guidePage === GUIDE_PAGES - 1 ? '開始吧 ' : '下一頁 →',
+      guideNextIcon: s.guidePage === GUIDE_PAGES - 1 ? 'gi gi-moon' : '',
       openGuide:  () => this.openGuide(),
       closeGuide: () => this.closeGuide(),
       guideNext:  () => this.guideNext(),
       guidePrev:  () => this.guidePrev(),
       setLast5:         e => this.setLast5(e),
-      dmLabel: coffeeTier.amount >= GIFT_MIN ? '💌 私訊 Riva，領取靈魂能量圖' : '💌 私訊 Riva，告訴我你的心意',
+      dmLabel: coffeeTier.amount >= GIFT_MIN ? '私訊 Riva，領取靈魂能量圖' : '私訊 Riva，告訴我你的心意',
       isHome: s.stage === 'home',
       isApp:  s.stage === 'app',
       showShare: s.stage === 'home' || s.activeTab === 'tarot' || s.activeTab === 'iching' || (s.activeTab === 'ycg' && !!s.ycgSystem) || (s.activeTab === 'chakra' && !!s.chakraSystem),
@@ -1874,7 +1870,8 @@ class Component extends DCLogic {
       drawOneLiner: () => this.drawOneLiner(),
       drawHealing:  () => this.drawHealing(),
       homeQuote: s.homeQuote,
-      homeHealing: s.homeHealing,
+      homeHealing: s.homeHealing ? s.homeHealing.text : '',
+      homeHealingIcon: s.homeHealing ? `gi gi-${s.homeHealing.icon}` : '',
       hasQuote: !!s.homeQuote,
       hasHealing: !!s.homeHealing,
       hasAnyHome: !!(s.homeQuote || s.homeHealing),
