@@ -214,12 +214,13 @@ test('金色小圖：首頁歡迎詞，手機上也不會有字孤單掉到下�
 });
 
 test('金色小圖：22 句療癒指引、重抽和存成圖片', async ({ page }, testInfo) => {
+  test.setTimeout(180_000); // 要抽 22 次，Windows 上的 Safari 核心比較慢，多給一點時間
   await open(page, 'healing/');
   const icon = () => page.locator('.gi').evaluateAll(els => els[1].className);
   // 照順序抽，不靠運氣：排除現在這句之後，剩下 21 句裡的第 i 個就是下一句
   const draw = async i => {
     await page.evaluate(v => { Math.random = () => v; }, (i + 0.5) / 21);
-    await clickText(page, '重抽');
+    await page.locator('button', { hasText: '重抽' }).first().evaluate(b => b.click()); // 直接按，不等動畫停
     await expectGoldIcons(page);
     seen.add(await icon());
   };
