@@ -19,6 +19,11 @@ on:
 permissions:
   contents: read
 
+# 排隊規則：送出新版時，同一條線上還沒考完的舊版先讓位，不跟新版搶蘋果電腦。
+concurrency:
+  group: card-layout-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   layout:
     name: 考版面（${{ matrix.os }}）

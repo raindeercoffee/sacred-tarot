@@ -215,13 +215,18 @@ test('金色小圖：首頁歡迎詞，手機上也不會有字孤單掉到下�
 
 test('金色小圖：22 句療癒指引、重抽和存成圖片', async ({ page }, testInfo) => {
   await open(page, 'healing/');
-  const seen = new Set();
-  for (let i = 0; i < 400 && seen.size < 22; i++) {
-    const cls = await page.locator('.gi[class*="gi-"]').evaluateAll(els => els.map(e => e.className));
-    if (!seen.size || !seen.has(cls[1])) await expectGoldIcons(page);
-    seen.add(cls[1]);
+  const icon = () => page.locator('.gi').evaluateAll(els => els[1].className);
+  // 照順序抽，不靠運氣：排除現在這句之後，剩下 21 句裡的第 i 個就是下一句
+  const draw = async i => {
+    await page.evaluate(v => { Math.random = () => v; }, (i + 0.5) / 21);
     await clickText(page, '重抽');
-  }
+    await expectGoldIcons(page);
+    seen.add(await icon());
+  };
+  await expectGoldIcons(page);
+  const seen = new Set([await icon()]);
+  await draw(0);
+  for (let i = (await icon()) === 'gi gi-wind' ? 0 : 1; i < 21; i++) await draw(i);
   expect(seen.size, '22 句各有自己的小圖').toBe(22);
   await page.screenshot({ path: `${HERE}shots/${testInfo.project.name}__healing.png` });
 });
