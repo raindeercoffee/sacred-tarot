@@ -2,7 +2,7 @@
 
 > 這是 https://raindeercoffee.com/sacred-tarot/moonlight/ 的純文字版，內容和網頁一樣。最後更新：2026-12-25。
 
-寶盒裡收著塔羅、易經、花精和脈輪的 21 篇文章，每一篇都可以直接讀。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
+寶盒裡收著塔羅、易經、花精和脈輪的 22 篇文章，每一篇都可以直接讀。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
 
 ## 塔羅
 
@@ -32,6 +32,7 @@
 
 ## 小木屋、脈輪與能量卡
 
+- 2026 年末的最後一份功課是什麼？用元辰宮小木屋和花精整理這一年：https://raindeercoffee.com/sacred-tarot/moonlight/year-end-cabin-flower-2026/
 - 元辰宮是什麼？認識藏在心中的房子與 12 個生命空間：https://raindeercoffee.com/sacred-tarot/moonlight/yuan-chen-palace-beginner/
 - 七大脈輪是什麼？從海底輪到頂輪，認識七個內在能量中心：https://raindeercoffee.com/sacred-tarot/moonlight/seven-chakras-beginner/
 - 脈輪抽牌怎麼用？用七個脈輪看看自己最近哪裡需要照顧：https://raindeercoffee.com/sacred-tarot/moonlight/chakra-card-reading/
