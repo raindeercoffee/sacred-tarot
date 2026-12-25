@@ -251,6 +251,39 @@ for (const [name, path, clicks] of [
   });
 }
 
+for (const [name, path, clicks, art, line] of [
+  ['塔羅', 'draw/tarot/', ['抽取塔羅牌'], 'tarot-cards', false],
+  ['易經', 'draw/iching/', ['占卜'], 'iching-cards', true],
+  ['脈輪花精', 'draw/chakra/', ['探索內心', '抽取脈輪能量牌'], 'flower-cards', true],
+  ['脈輪塔羅', 'draw/chakra/', ['分析狀況', '抽取脈輪能量牌'], 'tarot-cards', false],
+  ['小木屋花精', 'draw/cabin/', ['探索內心', '抽取能量牌'], 'flower-cards', true],
+  ['小木屋塔羅', 'draw/cabin/', ['分析狀況', '抽取能量牌'], 'tarot-cards', false],
+]) {
+  test(`${name}：牌的邊邊只有一條乾淨的細金線`, async ({ page }) => {
+    await open(page, path);
+    for (const c of clicks) await clickText(page, c);
+    const img = page.locator(`img[src*="${art}"]`).first();
+    await expect(img).toBeVisible();
+    const r = await img.evaluate(i => {
+      const face = i.parentElement, l = i.parentElement.querySelector('.card-line');
+      return { border: getComputedStyle(face).borderTopWidth, clip: getComputedStyle(face).overflow, ratio: face.clientHeight / face.clientWidth,
+               line: getComputedStyle(l).display === 'block', zoom: i.getBoundingClientRect().width / face.getBoundingClientRect().width > 1.05 };
+    });
+    expect(r.border, '外面不能再多包一層框').toBe('0px');
+    expect(r.clip, '毛邊要藏在外面').toBe('hidden');
+    expect(Math.abs(r.ratio - 1.5), '牌面不能被切到').toBeLessThan(0.02);
+    expect([r.line, r.zoom], '毛邊金框的牌圖要換成細金線').toEqual([line, line]);
+    // 真的把線畫出來看：上下左右四邊都要有
+    if (line) expect(await img.evaluate(async i => {
+      const src = getComputedStyle(i.parentElement.querySelector('.card-line')).backgroundImage.slice(5, -2).replace(/\\"/g, '"');
+      const pic = new Image(); pic.src = src; await pic.decode();
+      const c = document.createElement('canvas'); c.width = 600; c.height = 900;
+      const g = c.getContext('2d'); g.drawImage(pic, 0, 0, 600, 900);
+      return [[9, 450], [590, 450], [300, 7], [300, 892]].map(([x, y]) => g.getImageData(x, y, 1, 1).data[3] > 150);
+    }), '左右上下四邊都要有金線').toEqual([true, true, true, true]);
+  });
+}
+
 test('時間留在最上面，往下滑不會跟著跑', async ({ page }) => {
   await open(page, 'draw/iching/');
   const top = () => page.locator('#live-clock').evaluate(e => e.getBoundingClientRect().top);
