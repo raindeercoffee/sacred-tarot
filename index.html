@@ -72,7 +72,7 @@
   "/quote/":       {"title":"本日小語｜免費抽一句今日療癒小語｜神聖抽牌", "desc":"免費抽本日小語：每天一句溫柔的話陪你。不用登入，手機打開就能抽。", "heading":"本日小語", "intro":"想用一句話開始今天，就來抽一則本日小語。遇到想留著的句子，可以把它存成圖片，晚一點再讀。"},
   "/draw/":        {"title":"線上抽牌｜免費塔羅、易經、脈輪、能量牌｜神聖抽牌", "desc":"免費線上抽牌：托特塔羅、易經、脈輪、小木屋能量牌，選一種方式開始今天的探索。", "heading":"線上抽牌", "intro":"想看一件事的變化，可以選托特塔羅或易經。想看看自己最近的狀態，可以選脈輪，或從小木屋的不同空間開始。"},
   "/draw/cabin/":  {"title":"小木屋能量牌｜免費線上抽能量牌｜神聖抽牌", "desc":"免費抽小木屋能量牌，選擇探索內心或分析狀況，抽完可以複製結果請 AI 解讀。", "heading":"小木屋能量牌", "intro":"把心裡的感受想成一座小木屋。先選探索內心或分析狀況，按下抽牌，12 個空間會各抽出一張牌。","article":"yuan-chen-palace-beginner","articleLabel":"元辰宮與 12 個生命空間"},
-  "/draw/chakra/": {"title":"脈輪抽牌｜免費線上抽脈輪牌｜神聖抽牌", "desc":"免費線上抽脈輪牌，看看你的七個脈輪今天的能量狀態。", "heading":"脈輪抽牌", "intro":"從七個脈輪裡選出今天想留意的部位。可以只選一個，也可以一次選七個，每個脈輪會抽出一張牌。","article":"chakra-card-reading","articleLabel":"脈輪抽牌怎麼用？"},
+  "/draw/chakra/": {"title":"脈輪抽牌｜免費線上抽脈輪牌｜神聖抽牌", "desc":"免費線上抽脈輪牌，看看你的七個脈輪今天的能量狀態。", "heading":"脈輪抽牌", "intro":"按一下，七個脈輪會各抽出一張牌。可以整體一起看，也可以先看今天想留意的部位。","article":"chakra-card-reading","articleLabel":"脈輪抽牌怎麼用？"},
   "/draw/tarot/":  {"title":"托特塔羅線上抽牌｜免費抽 1 張或 3 張塔羅｜神聖抽牌", "desc":"免費線上抽托特塔羅，可選 1 張或 3 張牌陣，抽完可以複製結果請 AI 解讀。", "heading":"托特塔羅線上抽牌", "intro":"先在心裡想一個問題。抽一張牌可以聚焦當下，抽三張可以選時間牌陣，看過去、現在和未來，也可以選隨機牌陣。","article":"thoth-tarot-beginner","articleLabel":"托特塔羅入門"},
   "/draw/iching/": {"title":"易經占卜｜免費線上易經卜卦｜神聖抽牌", "desc":"免費線上易經占卜，心中默想問題，按下就能卜一卦。", "heading":"易經占卜", "intro":"帶著一個想釐清的問題來卜卦。按下按鈕會得到三組不同的數字，可以複製結果和解讀指令。","article":"i-ching-beginner","articleLabel":"易經入門：八卦與六十四卦"}
 }
@@ -581,28 +581,9 @@
         </div>
 
         <sc-if value="{{ hasChakraSystem }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ toggleAllChakras }}" style="background:transparent; border:1px solid rgba(201,168,106,0.28); color:#a8a08a; padding:9px 22px; cursor:pointer; font-family:'Noto Serif TC',serif; font-size:0.76rem; letter-spacing:0.15em; border-radius:2px; margin-bottom:18px; transition:all 0.25s;" style-hover="border-color:#d8b978; color:#f2d99a;">全選 / 全清</button>
-
-        <div style="display:flex; flex-direction:column; gap:11px; margin-bottom:36px;">
-          <sc-for list="{{ chakras }}" as="ch" hint-placeholder-count="7">
-            <div
-              onClick="{{ ch.onClick }}"
-              style="display:grid; grid-template-columns:38px 1fr; align-items:center; gap:14px; padding:14px 20px; border:1px solid {{ ch.borderColor }}; border-radius:3px; background:{{ ch.bg }}; cursor:pointer; transition:all 0.3s; box-shadow:{{ ch.shadow }};"
-              style-hover="border-color:#d8b978;"
-            >
-              <div style="width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.78rem; color:#fff; font-weight:500; background:radial-gradient(circle at 30% 30%, {{ ch.colorLight }}, {{ ch.color }} 70%); box-shadow:0 0 14px {{ ch.glow }};">{{ ch.index }}</div>
-              <div>
-                <div style="font-family:'Noto Serif TC',serif; font-size:0.92rem; color:#efe6d0; letter-spacing:0.08em;">{{ ch.zh }}</div>
-                <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.62rem; color:#a8a08a; letter-spacing:0.18em; text-transform:uppercase; margin-top:2px;">{{ ch.en }}</div>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-
         <button
           onClick="{{ drawChakra }}"
-          disabled="{{ chakraDrawDisabled }}"
-          style="width:100%; padding:18px; background:linear-gradient(135deg, rgba(216,185,120,0.18), rgba(139,105,20,0.12)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.28em; cursor:pointer; border-radius:2px; transition:all 0.35s; margin-bottom:40px; opacity:{{ chakraDrawOpacity }}; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); text-transform:uppercase;"
+          style="width:100%; padding:18px; background:linear-gradient(135deg, rgba(216,185,120,0.18), rgba(139,105,20,0.12)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.28em; cursor:pointer; border-radius:2px; transition:all 0.35s; margin-bottom:40px; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); text-transform:uppercase;"
           style-hover="background:linear-gradient(135deg, rgba(216,185,120,0.32), rgba(139,105,20,0.2)); border-color:#f2d99a; box-shadow:0 0 32px rgba(216,185,120,0.3), inset 0 1px 0 rgba(255,240,200,0.15);"
         >
           抽取脈輪能量牌
@@ -1166,7 +1147,6 @@ class Component extends DCLogic {
     homeHealing: '',
     activeTab: null,
     selectedZones: [],
-    selectedChakras: [],
     tarotMode: 1,
     tarotSpread: 'time',
     tarotResults: null,
@@ -1198,7 +1178,7 @@ class Component extends DCLogic {
   componentDidMount() {
     loadData().then(mod => {
       this.data = mod;
-      this.setState({ ready: true, selectedChakras: mod.CHAKRAS.map((_, i) => i) });
+      this.setState({ ready: true });
     });
     this._onCoffeeKey = e => {
       if (e.key === 'Escape' && this.state.coffeeOpen) this.closeCoffee();
@@ -1514,17 +1494,6 @@ class Component extends DCLogic {
     this.setState(s => ({ selectedZones: s.selectedZones.length === total ? [] : this.data.ZONES.map((_, i) => i) }));
   }
 
-  toggleChakra(i) {
-    this.setState(s => {
-      const has = s.selectedChakras.includes(i);
-      return { selectedChakras: has ? s.selectedChakras.filter(x => x !== i) : [...s.selectedChakras, i] };
-    });
-  }
-  toggleAllChakras() {
-    const total = this.data ? this.data.CHAKRAS.length : 0;
-    this.setState(s => ({ selectedChakras: s.selectedChakras.length === total ? [] : this.data.CHAKRAS.map((_, i) => i) }));
-  }
-
   drawTarot() {
     const { drawRandom } = this.data;
     const mode = this.state.tarotMode;
@@ -1667,7 +1636,7 @@ class Component extends DCLogic {
   drawChakra() {
     const { CHAKRAS } = this.data;
     const draw = this.state.chakraSystem === 'flower' ? this.data.drawFlowers : this.data.drawRandom;
-    const indices = [...this.state.selectedChakras].sort((a, b) => a - b);
+    const indices = CHAKRAS.map((_, i) => i);  // 每次七個脈輪全部抽
     const cards = draw(indices.length);
     const results = indices.map((idx, i) => ({
       ...CHAKRAS[idx],
@@ -1801,7 +1770,7 @@ class Component extends DCLogic {
     const s = this.state;
     if (!s.ready || !this.data) {
       return {
-        tabs: [], zones: [], chakras: [],
+        tabs: [], zones: [],
         isHome: true, isApp: false, showShare: true,
         enterApp: event => this.enterApp(event), backHome: () => this.backHome(),
         drawOneLiner: () => this.drawOneLiner(), drawHealing: () => this.drawHealing(),
@@ -1811,7 +1780,6 @@ class Component extends DCLogic {
         isYCG: false, isIChing: false, isChakra: false, isTarot: false,
         hasYcgSystem: false, hasChakraSystem: false,
         ycgDrawDisabled: true, ycgDrawOpacity: 0.35,
-        chakraDrawDisabled: true, chakraDrawOpacity: 0.35,
         ycgFlowerAttr: 'no',
         hasYcgResults: false, hasIchingResults: false, hasChakraResults: false, hasTarotResults: false,
         ycgResults: [], ichingGroups: [], ichingCards: [], chakraResults: [], tarotResults: [],
@@ -1840,7 +1808,7 @@ class Component extends DCLogic {
         chakraSysFlowerBg: 'transparent', chakraSysFlowerBorder: 'rgba(201,168,106,0.3)', chakraSysFlowerColor: '#a8a08a',
       };
     }
-    const { ZONES, CHAKRAS } = this.data;
+    const { ZONES } = this.data;
 
     const tabDefs = [
       { key: 'ycg',    label: '小木屋', labelEn: 'Cabin' },
@@ -1873,20 +1841,6 @@ class Component extends DCLogic {
       };
     });
 
-    const chakras = CHAKRAS.map((c, i) => {
-      const sel = s.selectedChakras.includes(i);
-      return {
-        ...c,
-        index: i + 1,
-        colorLight: lighten(c.color, 0.4),
-        glow: c.color + '80',
-        borderColor: sel ? '#d8b978' : 'rgba(201,168,106,0.25)',
-        bg: sel ? 'linear-gradient(180deg, rgba(216,185,120,0.12), rgba(216,185,120,0.05))' : 'linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55))',
-        shadow: sel ? '0 0 18px rgba(216,185,120,0.15)' : '0 4px 12px rgba(0,0,0,0.3)',
-        onClick: () => this.toggleChakra(i),
-      };
-    });
-
     const coffeeTiers = COFFEE_TIERS.map((t, i) => {
       const selected = s.coffeeTier === i;
       return {
@@ -1903,7 +1857,7 @@ class Component extends DCLogic {
     const coffeeTier = COFFEE_TIERS[s.coffeeTier];
 
     return {
-      tabs, zones, chakras,
+      tabs, zones,
       coffeeOpen: s.coffeeOpen,
       coffeeTiers,
       coffeeBankValue: String(s.coffeeBank),
@@ -2003,11 +1957,8 @@ class Component extends DCLogic {
       tarotSummaryText: s.tarotSummaryText,
       tarotCopyLabel: s.tarotCopied ? '已複製！' : '複製文字',
       toggleAllZones:   () => this.toggleAllZones(),
-      toggleAllChakras: () => this.toggleAllChakras(),
       ycgDrawDisabled: false,
       ycgDrawOpacity:  1,
-      chakraDrawDisabled: s.selectedChakras.length === 0,
-      chakraDrawOpacity:  s.selectedChakras.length === 0 ? 0.35 : 1,
       drawYCG:      () => this.drawYCG(),
       resetYcg:     () => this.resetYCG(),
       copyYcg:      () => this.copyYcg(),

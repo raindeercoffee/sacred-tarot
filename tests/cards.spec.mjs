@@ -180,6 +180,9 @@ for (const [mode, name] of [['探索內心', 'cabin-flower'], ['分析狀況', '
 test('脈輪（探索內心）：7 張花精牌整張顯示', async ({ page }, testInfo) => {
   await open(page, 'draw/chakra/');
   await clickText(page, '探索內心');
+  // 選完就直接抽：不能再有「全選」或選脈輪的格子
+  await expect(page.locator('button', { hasText: '全選' })).toHaveCount(0);
+  await expect(page.getByText('Muladhara')).toHaveCount(0);
   await clickText(page, '抽取脈輪能量牌');
   await settle(page, '.chakra-cards img[src*="flower-cards"]', 7);
   const m = await measure(page, '.chakra-cards .draw-card');
