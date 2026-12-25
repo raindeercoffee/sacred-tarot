@@ -194,12 +194,48 @@ test('脈輪（探索內心）：7 張花精牌整張顯示', async ({ page }, t
   await page.locator('.chakra-cards').screenshot({ path: `${HERE}shots/${save(testInfo, 'chakra-flower', { ...m, text })}.png` });
 });
 
-test('脈輪（分析狀況）：照樣列出 7 個結果', async ({ page }) => {
+test('脈輪（分析狀況）：7 張塔羅牌整張顯示，下面有中文牌名', async ({ page }, testInfo) => {
   await open(page, 'draw/chakra/');
   await clickText(page, '分析狀況');
   await clickText(page, '抽取脈輪能量牌');
-  await expect(page.locator('#chakra-results')).toContainText('頂輪');
-  await expect(page.locator('.chakra-cards')).toHaveCount(0);
+  await settle(page, '.chakra-cards img[src*="tarot-cards"]', 7);
+  const m = await measure(page, '.chakra-cards .draw-card');
+  expectTidy(m);
+  expect(m.columns, '最後一排置中').toEqual(testInfo.project.name.endsWith('phone') ? [2, 2, 2, 1] : [4, 3]);
+  const names = await page.locator('.chakra-cards img').evaluateAll(els => els.map(e => e.alt));
+  for (const [i, n] of names.entries()) await expect(page.locator('.chakra-card').nth(i)).toContainText(n);
+  await page.locator('.chakra-cards').screenshot({ path: `${HERE}shots/${save(testInfo, 'chakra-thoth', m)}.png` });
+});
+
+test('塔羅：抽一張放到最大；牌陣位置在牌上面、中文牌名在牌下面', async ({ page }, testInfo) => {
+  const phone = testInfo.project.name.endsWith('phone');
+  await open(page, 'draw/tarot/');
+  await clickText(page, '抽取塔羅牌');
+  await settle(page, '.tarot-card img', 1);
+  expect((await measure(page, '.tarot-card .draw-card')).cards[0].w, '一張牌要夠大').toBeGreaterThan(300);
+  await clickText(page, '3 張');
+  await clickText(page, '抽取塔羅牌');
+  await settle(page, '.tarot-card img', 3);
+  const m = await measure(page, '.tarot-card .draw-card');
+  expectTidy(m);
+  expect(m.columns, '手機由上往下排，平板和電腦一排').toEqual(phone ? [1, 1, 1] : [3]);
+  const order = await page.locator('.tarot-card').evaluateAll(cs => cs.map(c => {
+    const card = c.querySelector('.draw-card').getBoundingClientRect(), kids = [...c.querySelectorAll('div')];
+    const at = t => kids.filter(e => !e.closest('.draw-card') && e.textContent.trim() === t).at(-1)?.getBoundingClientRect();
+    const zh = c.querySelector('img').alt;
+    const pos = ['過去', '現在', '未來'].map(at).find(Boolean);
+    return { above: pos?.bottom <= card.top, below: at(zh)?.top >= card.bottom };
+  }));
+  expect(order).toEqual(Array(3).fill({ above: true, below: true }));
+});
+
+test('時間留在最上面，往下滑不會跟著跑', async ({ page }) => {
+  await open(page, 'draw/iching/');
+  const top = () => page.locator('#live-clock').evaluate(e => e.getBoundingClientRect().top);
+  const before = await top();
+  await page.evaluate(() => scrollTo(0, 300));
+  await page.waitForTimeout(200);
+  expect(Math.round(before - await top())).toBe(await page.evaluate(() => Math.round(scrollY)));
 });
 
 test('首頁：畫面不會左右撐開，按鈕圖示是金色線條小圖', async ({ page }) => {

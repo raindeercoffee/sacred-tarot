@@ -218,10 +218,14 @@
     .ycg-flower-list { display: none; flex-direction: column; gap: 14px; }
     .iching-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 0 0 30px; }
     .iching-card { min-width: 0; }
-    /* 脈輪抽到花精：整張牌面排出來；張數不固定，最後一排置中 */
-    .chakra-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 24px; margin-bottom: 30px; }
+    /* 脈輪：七張牌面整張排出來，最後一排置中 */
+    .chakra-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 24px; margin-bottom: 30px; }
+    /* 塔羅：一張就放到最大；三張在手機由上往下排，平板和電腦三張一排 */
+    .tarot-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 36px 20px; margin-bottom: 30px; }
+    .tarot-card { flex: 0 0 auto; width: 320px; max-width: 100%; }
+    @media (min-width: 601px) { .tarot-cards[data-count="3"] .tarot-card { width: calc((100% - 40px) / 3); } }
     .chakra-card { flex: 0 0 auto; width: calc((100% - 72px) / 4); }
-    @media (max-width: 720px) { .chakra-cards { gap: 28px 16px; } .chakra-card { width: calc((100% - 16px) / 2); } }
+    @media (max-width: 720px) { .chakra-cards { gap: 36px 16px; } .chakra-card { width: calc((100% - 16px) / 2); } }
     /* 手機：卦牌放大，由上往下一張一張排，牌面才看得清楚 */
     @media (max-width: 600px) { .iching-cards { grid-template-columns: minmax(0, 320px); justify-content: center; gap: 36px; } }
     @media (max-width: 720px) {
@@ -384,7 +388,7 @@
                             </div>
                             <div style="position:absolute; bottom:18px; left:0; right:0; text-align:center; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.6rem; color:#a8a08a; letter-spacing:0.22em; padding-left:0.22em; text-transform:uppercase;">{{ c.en }}</div>
                             <!-- 有畫好的牌面（花精、托特大牌）：整張蓋在上面 -->
-                            <sc-if value="{{ c.hasCard }}" hint-placeholder-val="{{ false }}"><img data-sc-src="{{ c.card }}" alt="{{ c.zh }} {{ c.en }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; z-index:3;"></sc-if>
+                            <sc-if value="{{ c.hasCard }}" hint-placeholder-val="{{ false }}"><img data-sc-src="{{ c.card }}" alt="{{ c.zh }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; z-index:3;"></sc-if>
                           </div>
                           <!-- BACK -->
                           <div style="animation:cardBackOut 0.9s linear {{ c.delay }} both; position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateY(180deg); border-radius:6px; overflow:hidden; background:linear-gradient(140deg, #14172a 0%, #0e1020 60%, #1a1c34 100%); border:1px solid rgba(216,185,120,0.4); box-shadow:0 12px 30px rgba(0,0,0,0.6), inset 0 0 40px rgba(216,185,120,0.05);">
@@ -400,6 +404,7 @@
                         </div>
                       </div>
                       <div style="text-align:center;">
+                        <sc-if value="{{ c.notFlower }}" hint-placeholder-val="{{ false }}"><div style="font-family:'Noto Serif TC',serif; font-size:0.9rem; color:#f2d99a; letter-spacing:0.1em; padding-left:0.1em; margin-bottom:4px;">{{ c.zh }}</div></sc-if>
                         <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.62rem; color:#a8a08a; letter-spacing:0.2em; padding-left:0.2em; text-transform:uppercase;">{{ c.suitLabel }}</div>
                         <sc-if value="{{ c.showPosition }}" hint-placeholder-val="{{ false }}">
                           <div style="font-family:'Cormorant Garamond',serif; font-size:0.78rem; color:#d8b978; letter-spacing:0.14em; padding-left:0.14em; margin-top:4px;">{{ c.position }}</div>
@@ -467,10 +472,13 @@
 
         <sc-if value="{{ hasTarotResults }}" hint-placeholder-val="{{ false }}">
           <div style="animation:fadeUp 0.5s ease;">
-            <div style="display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-bottom:8px;">
+            <div class="tarot-cards" data-count="{{ tarotCount }}">
               <sc-for list="{{ tarotResults }}" as="c" hint-placeholder-count="1">
-                <div style="width:172px;">
-                  <div class="draw-card" style="perspective:1200px; width:172px; height:264px; margin-bottom:12px;">
+                <div class="tarot-card">
+                  <sc-if value="{{ c.showPosition }}" hint-placeholder-val="{{ false }}">
+                    <div style="font-family:'Noto Serif TC',serif; font-size:0.9rem; color:#d8b978; letter-spacing:0.3em; padding-left:0.3em; text-align:center; margin-bottom:10px;">{{ c.position }}</div>
+                  </sc-if>
+                  <div class="draw-card" style="perspective:1200px; width:100%; aspect-ratio:2 / 3; margin-bottom:12px;">
                     <div style="position:relative; width:100%; height:100%; transform-style:preserve-3d; animation:flipIn 0.9s cubic-bezier(0.4,0.1,0.3,1.1) {{ c.delay }} both;">
                       <div style="animation:cardFaceIn 0.9s linear {{ c.delay }} both; position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:6px; overflow:hidden; background:linear-gradient(160deg, #1c2038 0%, #12142a 100%); border:1px solid rgba(216,185,120,0.35); box-shadow:0 12px 30px rgba(0,0,0,0.6), 0 0 24px rgba(216,185,120,0.12);">
                         <div style="position:absolute; inset:9px; border:1px solid rgba(216,185,120,0.5); border-radius:3px; pointer-events:none;"></div>
@@ -480,7 +488,7 @@
                           <div style="font-family:'Noto Serif TC','Cormorant Garamond',serif; font-size:1.02rem; color:#f2d99a; letter-spacing:0.08em; padding-left:0.08em; line-height:1.3; text-align:center;">{{ c.zh }}</div>
                         </div>
                         <div style="position:absolute; bottom:18px; left:0; right:0; text-align:center; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.6rem; color:#a8a08a; letter-spacing:0.22em; padding-left:0.22em; text-transform:uppercase;">{{ c.en }}</div>
-                        <sc-if value="{{ c.hasCard }}" hint-placeholder-val="{{ false }}"><img data-sc-src="{{ c.card }}" alt="{{ c.zh }} {{ c.en }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; z-index:3;"></sc-if>
+                        <sc-if value="{{ c.hasCard }}" hint-placeholder-val="{{ false }}"><img data-sc-src="{{ c.card }}" alt="{{ c.zh }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; z-index:3;"></sc-if>
                       </div>
                       <div style="animation:cardBackOut 0.9s linear {{ c.delay }} both; position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateY(180deg); border-radius:6px; overflow:hidden; background:linear-gradient(140deg, #14172a 0%, #0e1020 60%, #1a1c34 100%); border:1px solid rgba(216,185,120,0.4); box-shadow:0 12px 30px rgba(0,0,0,0.6), inset 0 0 40px rgba(216,185,120,0.05);">
                         <div style="position:absolute; inset:8px; border:1px solid rgba(216,185,120,0.55); border-radius:3px;"></div>
@@ -495,10 +503,8 @@
                     </div>
                   </div>
                   <div style="text-align:center;">
+                    <div style="font-family:'Noto Serif TC',serif; font-size:0.95rem; color:#f2d99a; letter-spacing:0.1em; padding-left:0.1em; margin-bottom:4px;">{{ c.zh }}</div>
                     <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.62rem; color:#a8a08a; letter-spacing:0.2em; padding-left:0.2em; text-transform:uppercase;">{{ c.suitLabel }}</div>
-                    <sc-if value="{{ c.showPosition }}" hint-placeholder-val="{{ false }}">
-                      <div style="font-family:'Cormorant Garamond',serif; font-size:0.78rem; color:#d8b978; letter-spacing:0.14em; padding-left:0.14em; margin-top:4px;">{{ c.position }}</div>
-                    </sc-if>
                   </div>
                 </div>
               </sc-for>
@@ -592,8 +598,7 @@
 
         <sc-if value="{{ hasChakraResults }}" hint-placeholder-val="{{ false }}">
           <div id="chakra-results" style="scroll-margin-top:48px;">
-          <!-- 花精：把畫好的牌面整張秀出來 -->
-          <sc-if value="{{ isChakraFlower }}" hint-placeholder-val="{{ false }}">
+          <!-- 花精、塔羅都把畫好的牌面整張秀出來；塔羅牌面只有英文，下面補中文牌名 -->
           <div class="chakra-cards">
             <sc-for list="{{ chakraResults }}" as="cr" hint-placeholder-count="0">
               <div class="chakra-card">
@@ -615,26 +620,15 @@
                     </div>
                   </div>
                 </div>
+                <sc-if value="{{ cr.notFlower }}" hint-placeholder-val="{{ false }}">
+                  <div style="text-align:center; margin-top:12px;">
+                    <div style="font-family:'Noto Serif TC',serif; font-size:0.9rem; color:#f2d99a; letter-spacing:0.1em; padding-left:0.1em; margin-bottom:4px;">{{ cr.cardZh }}</div>
+                    <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.62rem; color:#a8a08a; letter-spacing:0.2em; padding-left:0.2em; text-transform:uppercase;">{{ cr.suitLabel }}</div>
+                  </div>
+                </sc-if>
               </div>
             </sc-for>
           </div>
-          </sc-if>
-          <sc-if value="{{ isChakraThoth }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex; flex-direction:column; gap:14px; animation:fadeUp 0.5s ease; margin-bottom:8px;">
-            <sc-for list="{{ chakraResults }}" as="cr" hint-placeholder-count="0">
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; padding:16px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:0 6px 20px rgba(0,0,0,0.3);">
-                <div style="display:flex; align-items:center; gap:12px;">
-                  <div style="width:12px; height:12px; border-radius:50%; background:radial-gradient(circle at 30% 30%, {{ cr.colorLight }}, {{ cr.color }} 70%); box-shadow:0 0 10px {{ cr.glow }};"></div>
-                  <div style="font-family:'Noto Serif TC',serif; font-size:0.9rem; color:#efe6d0;">{{ cr.zh }}</div>
-                </div>
-                <div>
-                  <div style="display:flex; align-items:center; gap:8px; font-family:'Noto Serif TC','Cormorant Garamond',serif; font-size:1.05rem; color:#f2d99a; letter-spacing:0.08em;"><span>{{ cr.cardZh }}</span></div>
-                  <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.62rem; color:#a8a08a; letter-spacing:0.16em; text-transform:uppercase; margin-top:3px;">{{ cr.suitLabel }}</div>
-                </div>
-              </div>
-            </sc-for>
-          </div>
-          </sc-if>
           </div>
           <div style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08);">
             <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.02rem; color:#f2d99a; letter-spacing:0.22em; margin-bottom:16px; text-transform:uppercase;">✦ 脈輪能量總覽</div>
@@ -1929,8 +1923,6 @@ class Component extends DCLogic {
       isTarot:  s.activeTab === 'tarot',
       hasYcgSystem: !!s.ycgSystem,
       hasChakraSystem: !!s.chakraSystem,
-      isChakraFlower: s.chakraSystem === 'flower',
-      isChakraThoth: s.chakraSystem === 'thoth',
       setTarotMode1: () => this.setTarotMode(1),
       setTarotMode3: () => this.setTarotMode(3),
       tarotMode1Bg:     s.tarotMode === 1 ? 'rgba(216,185,120,0.2)'  : 'transparent',
@@ -1953,6 +1945,7 @@ class Component extends DCLogic {
       copyTarot:  () => this.copyTarot(),
       shareCopy:    () => this.shareCopy(),
       hasTarotResults: !!s.tarotResults,
+      tarotCount: (s.tarotResults || []).length,
       tarotResults: s.tarotResults || [],
       tarotSummaryText: s.tarotSummaryText,
       tarotCopyLabel: s.tarotCopied ? '已複製！' : '複製文字',
@@ -2006,7 +1999,7 @@ class Component extends DCLogic {
 </script>
 
 <!-- 右上角即時時鐘（依使用者裝置時間） -->
-<div id="live-clock" aria-hidden="true" style="position:fixed; top:14px; right:16px; z-index:50; text-align:right; font-family:'Cormorant Garamond','Noto Serif TC',serif; color:#d8b978; pointer-events:none; text-shadow:0 0 18px rgba(216,185,120,0.35); line-height:1.25;">
+<div id="live-clock" aria-hidden="true" style="position:absolute; top:14px; right:16px; z-index:50; text-align:right; font-family:'Cormorant Garamond','Noto Serif TC',serif; color:#d8b978; pointer-events:none; text-shadow:0 0 18px rgba(216,185,120,0.35); line-height:1.25;">
   <div id="live-clock-time" style="font-size:1.15rem; letter-spacing:0.12em; font-variant-numeric:tabular-nums;">--:--</div>
   <div id="live-clock-date" style="font-size:0.66rem; letter-spacing:0.18em; opacity:0.72;">----</div>
 </div>
