@@ -68,7 +68,7 @@
      改完首頁後 GitHub 上的自動小幫手會跑 tools/build_routes.py，產生各網址頁和網站地圖 -->
 <script type="application/json" id="route-meta">
 {
-  "/":             {"title":"免費線上抽牌｜托特塔羅、易經、脈輪能量牌｜神聖抽牌", "desc":"免費線上抽牌：托特塔羅、易經占卜、脈輪抽牌、小木屋能量牌一次收齊。選「探索內心」或「分析狀況」，抽出本日小語與療癒指引，也能複製結果請 AI 幫你解讀。", "ogDesc":"托特塔羅與能量牌線上抽牌：本日小語、療癒指引，也能複製結果請 AI 解讀。", "heading":"神聖抽牌", "intro":"可以從本日小語或療癒指引開始。心裡有一個想問的問題時，也可以選托特塔羅、易經、脈輪或小木屋能量牌。"},
+  "/":             {"title":"免費線上抽牌｜托特塔羅、易經、脈輪能量牌｜神聖抽牌", "desc":"免費線上抽牌：托特塔羅、易經占卜、脈輪抽牌、小木屋能量牌一次收齊。選「探索內心」或「分析狀況」，抽出本日小語與療癒指引，也能複製結果請 AI 幫你解讀。", "ogDesc":"托特塔羅與能量牌線上抽牌：本日小語、療癒指引，也能複製結果請 AI 解讀。", "heading":"神聖抽牌", "intro":"可以從本日小語或療癒指引開始。\n心裡有一個想問的問題時，也可以選托特塔羅、易經、脈輪或小木屋能量牌。"},
   "/healing/":     {"title":"療癒指引｜免費抽療癒指引・線上抽牌｜神聖抽牌", "desc":"免費抽療癒指引：深呼吸，按一下就能抽出今天給你的療癒指引。不用登入，手機打開就能抽。", "heading":"療癒指引", "intro":"如果今天有點累，先停一下，留意自己正在感受什麼。抽一則療癒指引，挑一句對此刻的你有幫助的話。"},
   "/quote/":       {"title":"本日小語｜免費抽一句今日療癒小語｜神聖抽牌", "desc":"免費抽本日小語：每天一句溫柔的話陪你。不用登入，手機打開就能抽。", "heading":"本日小語", "intro":"想用一句話開始今天，就來抽一則本日小語。遇到想留著的句子，可以把它存成圖片，晚一點再讀。"},
   "/draw/":        {"title":"線上抽牌｜免費塔羅、易經、脈輪、能量牌｜神聖抽牌", "desc":"免費線上抽牌：托特塔羅、易經、脈輪、小木屋能量牌，選一種方式開始今天的探索。", "heading":"線上抽牌", "intro":"想看一件事的變化，可以選托特塔羅或易經。想看看自己最近的狀態，可以選脈輪，或從小木屋的不同空間開始。"},
@@ -113,6 +113,7 @@
   .route-info nav[hidden] { display: none; }
   .route-info a { padding-block: 4px; text-underline-offset: 3px; }
   .route-info a:focus-visible { outline: 2px solid #f2d99a; outline-offset: 2px; }
+  #route-intro { white-space: pre-line; } /* 說明文字裡的換行要照樣顯示 */
   .home-intro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 420px; margin: 0 auto; text-align: left; }
   .home-intro h2 { margin: 26px 0 8px; color: #f2d99a; font-size: 1.05rem; font-weight: 500; letter-spacing: 0.08em; text-align: center; }
   .home-intro h3 { margin: 16px 0 4px; color: #d8b978; font-size: 0.95rem; font-weight: 500; }
