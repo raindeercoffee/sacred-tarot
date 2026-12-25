@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { existsSync, readdirSync, readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { test } = require('node:test');
 const { createContext, runInContext } = require('node:vm');
@@ -64,17 +64,11 @@ function fakeBrowser(href = home, referrer = '', { stub = true } = {}) {
   };
 }
 
-// 月光寶盒裡的文章，要和 analytics.js、tools/build_routes.py 的清單一樣。
-const ARTICLE_SLUGS = [
-  'thoth-tarot-beginner',
-  'three-card-tarot-spread',
-  'i-ching-beginner',
-  'plum-blossom-numerology',
-  'bach-flower-remedies-beginner',
-  'bach-flowers-and-emotions',
-  'yuan-chen-palace-beginner',
-  'seven-chakras-beginner',
-];
+// 月光寶盒裡真的有的文章：直接看資料夾，新增文章時這裡不用改。
+const articlesDir = join(__dirname, '..', 'moonlight');
+const ARTICLE_SLUGS = readdirSync(articlesDir)
+  .filter((name) => existsSync(join(articlesDir, name, 'index.html')))
+  .sort();
 
 test('blank public ID never initializes the tag, even on canonical paths', () => {
   for (const location of [home, moonlight, 'http://localhost:8000/sacred-tarot/']) {
@@ -294,12 +288,16 @@ test('the production queue accepts events before the external tag is ready', () 
 
 test('the article list matches the route builder and every article page exists', () => {
   const pick = (text, start) => {
-    const block = text.slice(text.indexOf(start), text.indexOf(start) + 1000);
+    assert.ok(text.includes(start), start);
+    const block = text.slice(text.indexOf(start) + start.length);
     return [...block.slice(0, block.search(/[\])]/)).matchAll(/['"]([a-z0-9-]+)['"]/g)].map((m) => m[1]);
   };
   const builder = readFileSync(join(__dirname, 'build_routes.py'), 'utf8');
-  assert.deepEqual(pick(source, 'const articleSlugs = ['), ARTICLE_SLUGS);
-  assert.deepEqual(pick(builder, 'ARTICLE_SLUGS = ('), ARTICLE_SLUGS);
+  const counted = pick(source, 'const articleSlugs = [');
+  const built = pick(builder, 'ARTICLE_SLUGS = (');
+  assert.ok(ARTICLE_SLUGS.length > 0);
+  assert.deepEqual(counted, built);              // 數訪客的清單和做網址的清單，內容和順序都要一樣
+  assert.deepEqual([...built].sort(), ARTICLE_SLUGS);  // 也要跟真的有的文章一樣
   for (const slug of ARTICLE_SLUGS) {
     const page = readFileSync(join(__dirname, '..', 'moonlight', slug, 'index.html'), 'utf8');
     assert.match(page, new RegExp(`<link rel="canonical" href="${moonlight}${slug}/">`));

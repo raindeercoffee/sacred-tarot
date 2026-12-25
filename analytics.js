@@ -12,13 +12,28 @@
   // Hand-written documents without the app: they count their own first page view.
   const articleSlugs = [
     'thoth-tarot-beginner',
+    'online-tarot-reading-guide',
+    'how-to-ask-tarot-questions',
     'three-card-tarot-spread',
+    'thoth-major-arcana',
+    'thoth-minor-arcana',
+    'thoth-vs-rider-waite',
+    'scary-tarot-cards',
+    'ai-tarot-reading',
     'i-ching-beginner',
+    'how-to-ask-i-ching',
+    'how-to-read-64-hexagrams',
     'plum-blossom-numerology',
     'bach-flower-remedies-beginner',
     'bach-flowers-and-emotions',
     'yuan-chen-palace-beginner',
     'seven-chakras-beginner',
+    'chakra-card-reading',
+    'oracle-cards-vs-tarot',
+    'new-year-tarot-2027',
+    'christmas-gift-tarot-2026',
+    'year-end-cabin-flower-2026',
+    'challenge-tarot-iching-2027',
   ];
   const standalonePaths = new Set([moonlightPath, ...articleSlugs.map((slug) => moonlightPath + slug + '/')]);
   const paths = new Set([
