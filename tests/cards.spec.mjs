@@ -133,12 +133,15 @@ test('塔羅：畫好的大牌整張顯示', async ({ page }, testInfo) => {
   await expect(art.first()).toBeVisible();
   await page.waitForTimeout(2600);
   const fill = await art.first().evaluate(img => {
-    // 牌面外圈有 1 像素金邊，牌圖要剛好蓋滿金邊裡面
+    // 牌圖故意放大一點點，讓金框貼齊牌的邊緣：要蓋滿牌面，但不能大到切掉內容
     const a = img.getBoundingClientRect(), face = img.parentElement;
-    return { dw: Math.abs(a.width - face.clientWidth), dh: Math.abs(a.height - face.clientHeight), loaded: img.naturalWidth };
+    return { w: a.width / face.clientWidth, h: a.height / face.clientHeight, loaded: img.naturalWidth };
   });
   expect(fill.loaded).toBe(600);
-  expect(fill.dw + fill.dh, '牌圖要剛好蓋滿整個牌面').toBeLessThan(2);
+  for (const k of ['w', 'h']) {
+    expect(fill[k], '牌圖要蓋滿整個牌面').toBeGreaterThanOrEqual(0.995);
+    expect(fill[k], '牌圖不能放太大、切到內容').toBeLessThan(1.03);
+  }
   const m = await measure(page, '.draw-card');
   expectTidy(m);
   const text = await page.locator('pre').first().innerText();
@@ -251,36 +254,38 @@ for (const [name, path, clicks] of [
   });
 }
 
-for (const [name, path, clicks, art, line] of [
-  ['塔羅', 'draw/tarot/', ['抽取塔羅牌'], 'tarot-cards', false],
-  ['易經', 'draw/iching/', ['占卜'], 'iching-cards', true],
-  ['脈輪花精', 'draw/chakra/', ['探索內心', '抽取脈輪能量牌'], 'flower-cards', true],
-  ['脈輪塔羅', 'draw/chakra/', ['分析狀況', '抽取脈輪能量牌'], 'tarot-cards', false],
-  ['小木屋花精', 'draw/cabin/', ['探索內心', '抽取能量牌'], 'flower-cards', true],
-  ['小木屋塔羅', 'draw/cabin/', ['分析狀況', '抽取能量牌'], 'tarot-cards', false],
+for (const [name, path, clicks, art, overlay] of [
+  ['塔羅', 'draw/tarot/', ['抽取塔羅牌'], 'tarot-cards', true],
+  ['易經', 'draw/iching/', ['占卜'], 'iching-cards', false],
+  ['脈輪花精', 'draw/chakra/', ['探索內心', '抽取脈輪能量牌'], 'flower-cards', false],
+  ['脈輪塔羅', 'draw/chakra/', ['分析狀況', '抽取脈輪能量牌'], 'tarot-cards', true],
+  ['小木屋花精', 'draw/cabin/', ['探索內心', '抽取能量牌'], 'flower-cards', false],
+  ['小木屋塔羅', 'draw/cabin/', ['分析狀況', '抽取能量牌'], 'tarot-cards', true],
 ]) {
-  test(`${name}：牌的邊邊只有一條乾淨的細金線`, async ({ page }) => {
+  test(`${name}：牌的邊邊是同一條手繪金框`, async ({ page }) => {
     await open(page, path);
     for (const c of clicks) await clickText(page, c);
     const img = page.locator(`img[src*="${art}"]`).first();
     await expect(img).toBeVisible();
-    const r = await img.evaluate(i => {
-      const face = i.parentElement, l = i.parentElement.querySelector('.card-line');
-      return { border: getComputedStyle(face).borderTopWidth, clip: getComputedStyle(face).overflow, ratio: face.clientHeight / face.clientWidth,
-               line: getComputedStyle(l).display === 'block', zoom: i.getBoundingClientRect().width / face.getBoundingClientRect().width > 1.05 };
-    });
-    expect(r.border, '外面不能再多包一層框').toBe('0px');
-    expect(r.clip, '毛邊要藏在外面').toBe('hidden');
-    expect(Math.abs(r.ratio - 1.5), '牌面不能被切到').toBeLessThan(0.02);
-    expect([r.line, r.zoom], '毛邊金框的牌圖要換成細金線').toEqual([line, line]);
-    // 真的把線畫出來看：上下左右四邊都要有
-    if (line) expect(await img.evaluate(async i => {
-      const src = getComputedStyle(i.parentElement.querySelector('.card-line')).backgroundImage.slice(5, -2).replace(/\\"/g, '"');
-      const pic = new Image(); pic.src = src; await pic.decode();
+    const r = await img.evaluate(async i => {
+      const face = i.parentElement, l = face.querySelector('.card-line');
+      const shown = !!l && getComputedStyle(l).display === 'block';
+      // 真的把金框畫出來看：上下左右四邊都要有金色
+      const pic = new Image();
+      pic.src = shown ? getComputedStyle(l).backgroundImage.slice(5, -2) : i.src;
+      await pic.decode();
       const c = document.createElement('canvas'); c.width = 600; c.height = 900;
       const g = c.getContext('2d'); g.drawImage(pic, 0, 0, 600, 900);
-      return [[9, 450], [590, 450], [300, 7], [300, 892]].map(([x, y]) => g.getImageData(x, y, 1, 1).data[3] > 150);
-    }), '左右上下四邊都要有金線').toEqual([true, true, true, true]);
+      const gold = [[13, 450], [585, 450], [300, 14], [300, 884]].map(([x, y]) => {
+        const [r, , b, a] = g.getImageData(x, y, 1, 1).data; return a > 150 && r - b > 45;
+      });
+      return { shown, gold, border: getComputedStyle(face).borderTopWidth, clip: getComputedStyle(face).overflow, ratio: face.clientHeight / face.clientWidth };
+    });
+    expect(r.border, '外面不能再多包一層框').toBe('0px');
+    expect(r.clip, '黑邊要藏在外面').toBe('hidden');
+    expect(Math.abs(r.ratio - 1.5), '牌面不能被切到').toBeLessThan(0.02);
+    expect(r.shown, '只有塔羅牌圖要疊手繪金框').toBe(overlay);
+    expect(r.gold, '左右上下四邊都要有金框').toEqual([true, true, true, true]);
   });
 }
 
