@@ -52,8 +52,7 @@ for (const s of SUITS) {
   }
 }
 
-// 已畫好的托特大牌牌面（I–XXI；0 愚者還沒畫，沿用網頁畫的牌）
-MAJOR.forEach((c, i) => { if (i >= 1 && i <= 21) c.card = 'icons/tarot-cards/' + String(i).padStart(2, '0') + '.webp'; });
+MAJOR.forEach((c, i) => { c.card = 'icons/tarot-cards/' + String(i).padStart(2, '0') + '.webp'; });
 
 export const DECK = [...MAJOR, ...MINOR];
 
