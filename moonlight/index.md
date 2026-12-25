@@ -2,13 +2,14 @@
 
 > 這是 https://raindeercoffee.com/sacred-tarot/moonlight/ 的純文字版，內容和網頁一樣。最後更新：2026-12-25。
 
-寶盒裡收著塔羅、易經、花精和脈輪的 23 篇文章，每一篇都可以直接讀。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
+寶盒裡收著塔羅、易經、花精和脈輪的 24 篇文章，每一篇都可以直接讀。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
 
 ## 塔羅
 
 - 2026 宇宙給你的聖誕禮物是什麼？用托特塔羅回顧這一年的收穫：https://raindeercoffee.com/sacred-tarot/moonlight/christmas-gift-tarot-2026/
 - 2027 新年運勢怎麼抽？用托特塔羅替新的一年抽一張牌：https://raindeercoffee.com/sacred-tarot/moonlight/new-year-tarot-2027/
 - 2027 今年的挑戰是什麼？用托特塔羅加易經看難題、優勢與破局：https://raindeercoffee.com/sacred-tarot/moonlight/challenge-tarot-iching-2027/
+- 2026 的年度牌是哪一張？用托特塔羅好好送走這一年：https://raindeercoffee.com/sacred-tarot/moonlight/goodbye-2026-tarot/
 - 托特塔羅是什麼？新手看懂 78 張牌與偉特塔羅的差別：https://raindeercoffee.com/sacred-tarot/moonlight/thoth-tarot-beginner/
 - 線上抽塔羅牌怎麼抽？免費托特塔羅抽牌一步一步教你：https://raindeercoffee.com/sacred-tarot/moonlight/online-tarot-reading-guide/
 - 塔羅牌問題怎麼問？好問題讓牌說得更清楚：https://raindeercoffee.com/sacred-tarot/moonlight/how-to-ask-tarot-questions/

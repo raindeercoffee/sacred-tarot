@@ -34,6 +34,7 @@
     'christmas-gift-tarot-2026',
     'year-end-cabin-flower-2026',
     'challenge-tarot-iching-2027',
+    'goodbye-2026-tarot',
   ];
   const standalonePaths = new Set([moonlightPath, ...articleSlugs.map((slug) => moonlightPath + slug + '/')]);
   const paths = new Set([

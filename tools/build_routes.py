@@ -43,6 +43,7 @@ ARTICLE_SLUGS = (
     "christmas-gift-tarot-2026",
     "year-end-cabin-flower-2026",
     "challenge-tarot-iching-2027",
+    "goodbye-2026-tarot",
 )
 EXTRA_PAGES = ("/moonlight/",) + tuple(f"/moonlight/{slug}/" for slug in ARTICLE_SLUGS)
 ROUTE_PATH = re.compile(r"/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+")
