@@ -76,7 +76,10 @@ test('易經：起卦後出現本卦、互卦、變卦三張牌', async ({ page 
   await settle(page, '.iching-card img', 3);
   const m = await measure(page, '.iching-card img');
   expectTidy(m);
-  expect(m.columns, '三張卦牌排在同一排').toEqual([3]);
+  const phone = testInfo.project.name.endsWith('phone');
+  expect(m.columns, '手機由上往下一張一張排，平板和電腦排在同一排').toEqual(phone ? [1, 1, 1] : [3]);
+  for (const c of m.cards) expect(c.w, '卦牌要夠大張').toBeGreaterThan(phone ? 280 : 200);
+  await expect(page.getByText('第一組'), '三組數字只在下面的文字框出現一次').toHaveCount(1);
   for (const c of m.cards) expect(Math.abs(c.h / c.w - 1.5), '卦牌是 2:3 的直式牌').toBeLessThan(0.02);
   const alts = await page.locator('.iching-card img').evaluateAll(els => els.map(e => e.alt));
   const text = await page.locator('pre').first().innerText();
@@ -173,6 +176,28 @@ for (const [mode, name] of [['探索內心', 'cabin-flower'], ['分析狀況', '
     await page.locator('.ycg-results-grid').screenshot({ path: `${HERE}shots/${save(testInfo, name, { ...m, text: text.replace(/\s+/g, ' ') })}.png` });
   });
 }
+
+test('脈輪（探索內心）：7 張花精牌整張顯示', async ({ page }, testInfo) => {
+  await open(page, 'draw/chakra/');
+  await clickText(page, '探索內心');
+  await clickText(page, '抽取脈輪能量牌');
+  await settle(page, '.chakra-cards img[src*="flower-cards"]', 7);
+  const m = await measure(page, '.chakra-cards .draw-card');
+  expectTidy(m);
+  expect(m.columns, '最後一排置中').toEqual(testInfo.project.name.endsWith('phone') ? [2, 2, 2, 1] : [4, 3]);
+  const names = await page.locator('.chakra-cards img').evaluateAll(els => els.map(e => e.alt));
+  const text = await page.locator('pre').first().innerText();
+  for (const n of names) expect(text, '牌面和下面的文字要一樣').toContain(`：${n}`);
+  await page.locator('.chakra-cards').screenshot({ path: `${HERE}shots/${save(testInfo, 'chakra-flower', { ...m, text })}.png` });
+});
+
+test('脈輪（分析狀況）：照樣列出 7 個結果', async ({ page }) => {
+  await open(page, 'draw/chakra/');
+  await clickText(page, '分析狀況');
+  await clickText(page, '抽取脈輪能量牌');
+  await expect(page.locator('#chakra-results')).toContainText('頂輪');
+  await expect(page.locator('.chakra-cards')).toHaveCount(0);
+});
 
 test('首頁：畫面不會左右撐開，按鈕圖示是金色線條小圖', async ({ page }) => {
   await open(page, '');
