@@ -52,9 +52,10 @@ for (const s of SUITS) {
   }
 }
 
-MAJOR.forEach((c, i) => { c.card = 'icons/tarot-cards/' + String(i).padStart(2, '0') + '.webp'; });
+const CARD_ART = '.webp?v=20261225c';  // 換了牌圖就換這個日期，客人才不會看到舊圖
+MAJOR.forEach((c, i) => { c.card = 'icons/tarot-cards/' + String(i).padStart(2, '0') + CARD_ART; });
 // 小牌牌面：每組 14 張，01–10 數字牌，11–14 騎士、王后、王子、公主
-MINOR.forEach((c, i) => { c.card = 'icons/tarot-cards/' + c.suitEn.toLowerCase() + '-' + String(i % 14 + 1).padStart(2, '0') + '.webp'; });
+MINOR.forEach((c, i) => { c.card = 'icons/tarot-cards/' + c.suitEn.toLowerCase() + '-' + String(i % 14 + 1).padStart(2, '0') + CARD_ART; });
 
 export const DECK = [...MAJOR, ...MINOR];
 

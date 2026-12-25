@@ -107,8 +107,8 @@ test('易經：梅花易數起卦算得對、64 張卦牌都在', async ({ page 
     for (const h of m.HEXAGRAMS) if (!(await fetch(h.card)).ok) missing.push(h.card);
     for (const c of m.DECK.filter(c => c.card)) if (!(await fetch(c.card)).ok) missing.push(c.card);
     return { a: pick(m.castMeihua(327, 485, 532)), b: pick(m.castMeihua(1, 1, 1)), c: pick(m.castMeihua(6, 4, 3)),
-             count: m.HEXAGRAMS.length, tarotArt: m.DECK.filter(c => c.card).length, fool: m.DECK[0].zh + ' ' + m.DECK[0].card,
-             minor: ['Ace of Wands', '10 of Cups', 'Knight of Swords', 'Princess of Disks'].map(en => m.DECK.find(c => c.en === en).card.split('/').pop()),
+             count: m.HEXAGRAMS.length, tarotArt: m.DECK.filter(c => c.card).length, fool: m.DECK[0].zh + ' ' + m.DECK[0].card.split('?')[0],
+             minor: ['Ace of Wands', '10 of Cups', 'Knight of Swords', 'Princess of Disks'].map(en => m.DECK.find(c => c.en === en).card.split('/').pop().split('?')[0]),
              unique: new Set(m.DECK.map(c => c.card)).size, missing };
   });
   expect(r.a).toEqual(['山風蠱', '雷澤歸妹', '火風鼎', 4]);
