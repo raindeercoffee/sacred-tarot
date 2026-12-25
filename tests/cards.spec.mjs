@@ -229,6 +229,28 @@ test('塔羅：抽一張放到最大；牌陣位置在牌上面、中文牌名�
   expect(order).toEqual(Array(3).fill({ above: true, below: true }));
 });
 
+for (const [name, path, clicks] of [
+  ['塔羅', 'draw/tarot/', ['抽取塔羅牌']],
+  ['易經', 'draw/iching/', ['占卜']],
+  ['脈輪', 'draw/chakra/', ['探索內心', '抽取脈輪能量牌']],
+  ['小木屋', 'draw/cabin/', ['探索內心', '抽取能量牌']],
+]) {
+  test(`${name}：抽完牌，第一眼就看到整張牌，文字細節在牌下面`, async ({ page }) => {
+    await open(page, path);
+    for (const c of clicks) await clickText(page, c);
+    const first = page.locator('.draw-card, .iching-card img').first();
+    await expect(first).toBeVisible();
+    await page.waitForTimeout(2600);
+    const r = await first.evaluate(e => {
+      const b = e.getBoundingClientRect();
+      return { top: b.top, bottom: b.bottom, text: document.querySelector('pre').getBoundingClientRect().top, screen: innerHeight };
+    });
+    expect(r.top, '牌的上緣要在螢幕裡').toBeGreaterThanOrEqual(0);
+    expect(r.bottom, '整張牌要在螢幕裡').toBeLessThanOrEqual(r.screen);
+    expect(r.text, '文字在牌下面').toBeGreaterThan(r.bottom);
+  });
+}
+
 test('時間留在最上面，往下滑不會跟著跑', async ({ page }) => {
   await open(page, 'draw/iching/');
   const top = () => page.locator('#live-clock').evaluate(e => e.getBoundingClientRect().top);
