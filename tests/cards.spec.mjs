@@ -21,8 +21,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function open(page, path) {
+  // 開網頁之前就先等牌的資料；開完才等會錯過它，每次白等 15 秒
+  const data = page.waitForResponse(r => r.url().includes('tarot-data.js'), { timeout: 15_000 }).catch(() => {});
   await page.goto(path, { waitUntil: 'load' });
-  await page.waitForResponse(r => r.url().includes('tarot-data.js'), { timeout: 15_000 }).catch(() => {});
+  await data;
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
 }
@@ -105,13 +107,17 @@ test('易經：梅花易數起卦算得對、64 張卦牌都在', async ({ page 
     for (const h of m.HEXAGRAMS) if (!(await fetch(h.card)).ok) missing.push(h.card);
     for (const c of m.DECK.filter(c => c.card)) if (!(await fetch(c.card)).ok) missing.push(c.card);
     return { a: pick(m.castMeihua(327, 485, 532)), b: pick(m.castMeihua(1, 1, 1)), c: pick(m.castMeihua(6, 4, 3)),
-             count: m.HEXAGRAMS.length, tarotArt: m.DECK.filter(c => c.card).length, fool: m.DECK[0].zh + ' ' + m.DECK[0].card, missing };
+             count: m.HEXAGRAMS.length, tarotArt: m.DECK.filter(c => c.card).length, fool: m.DECK[0].zh + ' ' + m.DECK[0].card,
+             minor: ['Ace of Wands', '10 of Cups', 'Knight of Swords', 'Princess of Disks'].map(en => m.DECK.find(c => c.en === en).card.split('/').pop()),
+             unique: new Set(m.DECK.map(c => c.card)).size, missing };
   });
   expect(r.a).toEqual(['山風蠱', '雷澤歸妹', '火風鼎', 4]);
   expect(r.b).toEqual(['乾為天', '乾為天', '天風姤', 1]);
   expect(r.c).toEqual(['水雷屯', '山地剝', '水火既濟', 3]);
   expect(r.count).toBe(64);
-  expect(r.tarotArt, '大牌 0 到 XXI 全部有牌圖').toBe(22);
+  expect(r.tarotArt, '78 張牌全部有牌圖').toBe(78);
+  expect(r.unique, '每張牌的圖都不一樣').toBe(78);
+  expect(r.minor, '小牌要對到自己的圖').toEqual(['wands-01.webp', 'cups-10.webp', 'swords-11.webp', 'disks-14.webp']);
   expect(r.fool).toBe('愚者 icons/tarot-cards/00.webp');
   expect(r.missing, '找不到的牌圖').toEqual([]);
 });

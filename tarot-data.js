@@ -53,6 +53,8 @@ for (const s of SUITS) {
 }
 
 MAJOR.forEach((c, i) => { c.card = 'icons/tarot-cards/' + String(i).padStart(2, '0') + '.webp'; });
+// 小牌牌面：每組 14 張，01–10 數字牌，11–14 騎士、王后、王子、公主
+MINOR.forEach((c, i) => { c.card = 'icons/tarot-cards/' + c.suitEn.toLowerCase() + '-' + String(i % 14 + 1).padStart(2, '0') + '.webp'; });
 
 export const DECK = [...MAJOR, ...MINOR];
 
