@@ -1,0 +1,21 @@
+# 文章瀏覽檢查：每次更新網站就自動跑，確認月光寶盒的每篇文章都有算到瀏覽次數。
+# 沒過的話，通常是新增了文章，但 analytics.js 的 articleSlugs 忘了補。
+# 這個檢查只會提醒，不會擋住網站更新。
+name: 文章瀏覽檢查
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  article-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 每篇文章都有算到瀏覽次數嗎
+        run: node --test tools/analytics.test.cjs
