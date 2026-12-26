@@ -354,6 +354,7 @@ for (const [name, path, clicks] of [
         if (!/[A-Za-z0-9]/.test(t.data) || e.closest('script,style,noscript,template') || !e.checkVisibility()) continue;
         count++;
         if (!/^["']?En Italic/.test(getComputedStyle(e).fontFamily)) miss.push(t.data.trim().slice(0, 30));
+        if (/[0-9]/.test(t.data) && !getComputedStyle(e).fontVariantNumeric.includes('lining-nums')) miss.push('數字忽高忽低：' + t.data.trim().slice(0, 30));
       }
       return { count, miss, loaded: document.fonts.check("20px 'En Italic'", 'A1') && document.fonts.check("20px 'En Italic Mix'", 'A1'), overflow: document.documentElement.scrollWidth - innerWidth };
     });
