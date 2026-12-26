@@ -374,19 +374,17 @@ test('時間留在最上面，往下滑不會跟著跑', async ({ page }) => {
   expect(Math.round(before - await top())).toBe(await page.evaluate(() => Math.round(scrollY)));
 });
 
-test('首頁：畫面不會左右撐開，按鈕圖示是金色線條小圖', async ({ page }) => {
+test('首頁：畫面不會左右撐開，四顆按鈕都是手繪金圖', async ({ page }) => {
   await open(page, '');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const icons = await page.locator('.home-action-icon').evaluateAll(els => els.map(e => ({
-    svg: !!e.querySelector('svg'), img: !!e.querySelector('img')?.naturalWidth, text: e.textContent.trim(), w: Math.round(e.getBoundingClientRect().width),
+    img: !!e.querySelector('img')?.naturalWidth, text: e.textContent.trim(), w: Math.round(e.getBoundingClientRect().width),
   })));
   expect(icons.length).toBe(4);
-  const emoji = /[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2700-\u27BF]/u;
-  for (const i of icons) expect(emoji.test(i.text.replace('✦', '')), `首頁按鈕不能有表情符號：${i.text}`).toBe(false);
-  expect(icons.filter(i => i.svg).length, '療癒指引、月光寶盒是線條小圖').toBe(2);
-  expect(icons.filter(i => i.img).length, '開始抽牌是手繪水晶球，圖有載入').toBe(1);
-  for (const i of icons.filter(i => i.svg || i.img)) expect(i.w).toBeGreaterThan(12);
+  for (const i of icons) expect(i.text, '首頁按鈕的圖示不能用文字符號或表情符號').toBe('');
+  expect(icons.filter(i => i.img).length, '星星、嫩芽、水晶球、鑰匙都有載入').toBe(4);
+  for (const i of icons) expect(i.w).toBeGreaterThan(12);
 });
 
 test('標題上下的手繪金色裝飾：圖有載入、在正中間、沒有變形', async ({ page }) => {
@@ -421,8 +419,9 @@ async function expectGoldIcons(page, scope = 'body') {
 
 test('金色小圖：首頁歡迎詞，手機上也不會有字孤單掉到下一行', async ({ page }, testInfo) => {
   await open(page, '');
-  await expectGoldIcons(page);
   const welcome = page.locator('p', { hasText: '你來啦' });
+  expect((await welcome.innerText()).match(COLOR_EMOJI)?.[0], '歡迎詞不能有彩色表情符號').toBeUndefined();
+  expect(await welcome.locator('img[src$="deco-moon.webp"]').evaluate(e => e.naturalWidth), '手繪月亮有載入').toBeGreaterThan(0);
   for (const width of [320, 360, 375, 390, 430, page.viewportSize().width]) {
     await page.setViewportSize({ width, height: 812 });
     await page.waitForTimeout(150);
@@ -438,7 +437,7 @@ test('金色小圖：首頁歡迎詞，手機上也不會有字孤單掉到下�
 test('金色小圖：22 句療癒指引、重抽和存成圖片', async ({ page }, testInfo) => {
   test.setTimeout(180_000); // 要抽 22 次，Windows 上的 Safari 核心比較慢，多給一點時間
   await open(page, 'healing/');
-  const icon = () => page.locator('.gi').evaluateAll(els => els[1].className);
+  const icon = () => page.locator('.gi').first().evaluate(e => e.className); // 畫面上第一顆線條小圖，就是這句療癒指引的
   // 照順序抽，不靠運氣：排除現在這句之後，剩下 21 句裡的第 i 個就是下一句
   const draw = async i => {
     await page.evaluate(v => { Math.random = () => v; }, (i + 0.5) / 21);

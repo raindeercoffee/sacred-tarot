@@ -187,8 +187,7 @@
       transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
     }
     .home-action-icon { flex: none; letter-spacing: 0; }
-    .home-action-icon svg { display: block; width: 1.3em; height: 1.3em; }  /* 首頁按鈕的金色線條小圖 */
-    .home-action-icon img { display: block; width: 1.5em; height: 1.5em; margin: -0.1em 0; }  /* 手繪水晶球 */
+    .home-action-icon img { display: block; width: 1.5em; height: 1.5em; margin: -0.1em 0; }  /* 首頁按鈕的手繪金圖 */
     .home-actions .home-action:hover {
       border-color: #f2d99a;
       background: linear-gradient(135deg, rgba(140,148,230,0.32), rgba(50,54,110,0.4));
@@ -282,7 +281,7 @@
           先深呼吸一下，把外面的匆忙，<span style="display:inline-block;">輕輕放下。</span><br>
           不管今天累不累、開不開心，<br>
           這裡都像一個暖暖的小窩，<span style="display:inline-block;">會好好接住你。</span><br>
-          準備好了，我們就慢慢開始吧 <span class="gi gi-moon" aria-hidden="true"></span>
+          準備好了，我們就慢慢開始吧 <img src="icons/deco-moon.webp" alt="" width="120" height="120" style="display:inline-block; width:1.25em; height:1.25em; vertical-align:-0.25em;">
         </p>
 
         <sc-if value="{{ hasAnyHome }}" hint-placeholder-val="{{ false }}">
@@ -308,16 +307,16 @@
 
         <div class="home-actions">
           <button type="button" class="home-action gold-frame" onClick="{{ drawOneLiner }}">
-            <span class="home-action-icon" aria-hidden="true">✦</span><span>本日小語</span>
+            <span class="home-action-icon" aria-hidden="true"><img src="icons/deco-star.webp" alt="" width="120" height="120"></span><span>本日小語</span>
           </button>
           <button type="button" class="home-action gold-frame" onClick="{{ drawHealing }}">
-            <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2d99a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V12"/><path d="M12 14C8.8 13.8 6.4 11.6 6 7.6C9.6 7.8 11.8 10 12 14Z"/><path d="M12 12C12.2 7.6 14.8 4.8 18.8 4.2C18.6 8.4 16 11.4 12 12Z"/></svg></span><span>療癒指引</span>
+            <span class="home-action-icon" aria-hidden="true"><img src="icons/deco-sprout.webp" alt="" width="120" height="120"></span><span>療癒指引</span>
           </button>
           <a class="home-action gold-frame home-action-primary" href="./draw/" onClick="{{ enterApp }}">
             <span class="home-action-icon" aria-hidden="true"><img src="icons/deco-crystal.webp" alt="" width="120" height="120"></span><span>開始抽牌</span>
           </a>
           <a class="home-action gold-frame" href="moonlight/">
-            <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2d99a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="4.2"/><path d="M11.2 12H21.5"/><path d="M17.8 12v3.4"/><path d="M21 12v2.6"/></svg></span><span>月光寶盒</span>
+            <span class="home-action-icon" aria-hidden="true"><img src="icons/deco-key.webp" alt="" width="120" height="120"></span><span>月光寶盒</span>
           </a>
         </div>
       </div>
