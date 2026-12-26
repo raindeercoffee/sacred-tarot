@@ -1,7 +1,8 @@
+@import url("../icons/latin-italic.css");
 :root { --bg:#0a0d1a; --gold:#d8b978; --gold-light:#f2d99a; --gold-deep:#c9a86a; --text:#efe6d0; --muted:#a8a08a; --line:rgba(201,168,106,0.32); }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { min-height: 100vh; color: var(--text); font-family: 'Noto Serif TC', 'Cormorant Garamond', serif; line-height: 1.95;
+body { min-height: 100vh; color: var(--text); font-family: 'En Italic Mix','Noto Serif TC', 'Cormorant Garamond', serif; line-height: 1.95;
   background: radial-gradient(ellipse 100% 60% at 50% -10%, #1a1e3a 0%, #0a0d1a 55%), var(--bg); overflow-x: hidden; }
 @keyframes twinkle { 0%,100% { opacity: 0.15; } 50% { opacity: 1; } }
 .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
@@ -17,7 +18,7 @@ body { min-height: 100vh; color: var(--text); font-family: 'Noto Serif TC', 'Cor
 .crumb { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.08em; margin: 0 0 26px; }
 .crumb a { color: var(--gold); text-underline-offset: 3px; }
 header { text-align: center; margin-bottom: 30px; }
-.kicker { display: block; color: var(--gold); font-family: 'Cormorant Garamond', serif; letter-spacing: 0.32em; font-size: 0.9rem; margin-bottom: 8px; }
+.kicker { display: block; color: var(--gold); font-family: 'En Italic','Cormorant Garamond', serif; letter-spacing: 0.32em; font-size: 0.9rem; margin-bottom: 8px; }
 h1 { margin: 0 0 14px; font-weight: 500; font-size: clamp(1.45rem, 5.6vw, 2rem); line-height: 1.5; color: var(--gold-light); letter-spacing: 0.06em; }
 .lead { color: #cfc4a8; font-weight: 300; margin: 0; }
 .meta { color: var(--muted); font-size: 0.8rem; letter-spacing: 0.08em; margin-top: 10px; }

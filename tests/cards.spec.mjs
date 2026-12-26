@@ -322,19 +322,47 @@ for (const [name, path, clicks, gold, thin] of [
   });
 }
 
-test('Copy link：按鈕縮短放中間，英文是像牌名的斜體手寫字', async ({ page }) => {
+test('Copy link：按鈕縮短放中間，英文是斜體', async ({ page }) => {
   await open(page, '');
   const r = await page.locator('.share-copy').evaluate(async b => {
-    await document.fonts.load("30px Corinthia", 'Copy link');
+    await document.fonts.load("30px 'En Italic'", 'Copylink');
     const x = b.getBoundingClientRect(), t = b.querySelector('.share-copy-text'), y = t.getBoundingClientRect();
-    return { w: x.width, h: x.height, off: Math.abs(x.left + x.width / 2 - document.documentElement.clientWidth / 2), font: document.fonts.check("30px Corinthia", 'Copy link') && getComputedStyle(t).fontFamily, inside: y.left > x.left && y.right < x.right, lines: t.getClientRects().length };
+    return { w: x.width, h: x.height, off: Math.abs(x.left + x.width / 2 - document.documentElement.clientWidth / 2), font: document.fonts.check("30px 'En Italic'", 'Copylink') && getComputedStyle(t).fontFamily, inside: y.left > x.left && y.right < x.right, lines: t.getClientRects().length };
   });
   expect(r.w, '按鈕要短短的').toBeLessThanOrEqual(220);
   expect(r.h, '手指要按得到').toBeGreaterThanOrEqual(44);
   expect(r.off, '要在正中間').toBeLessThan(2);
-  expect(r.font).toContain('Corinthia');
+  expect(r.font).toContain('En Italic');
   expect(r.inside && r.lines === 1, '字要在按鈕裡、排成一行').toBe(true);
 });
+
+// ── 全站的英文和數字都用同一款斜體（icons/latin-italic.css），中文不受影響 ──
+for (const [name, path, clicks] of [
+  ['首頁', '', []], ['塔羅', 'draw/tarot/', ['抽取塔羅牌']], ['盛一杯', 'draw/tarot/', ['抽取塔羅牌', '為 Riva 盛一杯']],
+  ['小木屋', 'draw/cabin/', ['分析狀況', '抽取能量牌']], ['月光寶盒', 'moonlight/', []], ['寶盒文章', 'moonlight/goodbye-2026-tarot/', []],
+]) {
+  test(`英文和數字都是斜體：${name}`, async ({ page }) => {
+    await page.goto(path, { waitUntil: 'load' });
+    await page.waitForTimeout(1200);
+    for (const c of clicks) { await clickText(page, c); await page.waitForTimeout(500); }
+    const r = await page.evaluate(async () => {
+      await document.fonts.load("20px 'En Italic'", 'A1'); await document.fonts.load("20px 'En Italic Mix'", 'A1');
+      const miss = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let count = 0;
+      while (walk.nextNode()) {
+        const t = walk.currentNode, e = t.parentElement;
+        if (!/[A-Za-z0-9]/.test(t.data) || e.closest('script,style,noscript,template') || !e.checkVisibility()) continue;
+        count++;
+        if (!/^["']?En Italic/.test(getComputedStyle(e).fontFamily)) miss.push(t.data.trim().slice(0, 30));
+      }
+      return { count, miss, loaded: document.fonts.check("20px 'En Italic'", 'A1') && document.fonts.check("20px 'En Italic Mix'", 'A1'), overflow: document.documentElement.scrollWidth - innerWidth };
+    });
+    expect(r.count).toBeGreaterThan(0);
+    expect(r.miss, '這些英文或數字沒有換成斜體').toEqual([]);
+    expect(r.loaded, '斜體字要載得到').toBe(true);
+    expect(r.overflow, '畫面左右不能被撐開').toBeLessThanOrEqual(0);
+  });
+}
 
 test('時間留在最上面，往下滑不會跟著跑', async ({ page }) => {
   await open(page, 'draw/iching/');
