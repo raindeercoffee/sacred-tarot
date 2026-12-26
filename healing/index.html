@@ -95,7 +95,7 @@
 <link rel="manifest" href="manifest.json?v=3">
 <meta name="theme-color" content="#0a0d1a">
 <link rel="stylesheet" href="icons/gold-icons.css">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+TC:wght@300;400;500;600&family=Corinthia&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
   :root { --home-section-gap: 44px; --home-button-radius: 18px; }
   x-dc { display: none !important; }
@@ -206,7 +206,11 @@
       padding-top: var(--home-section-gap);
       border-top: 1px solid rgba(201,168,106,0.16);
     }
-    .share-copy { width: 100%; border-radius: var(--home-button-radius); }
+    .share-copy { width: 216px; max-width: 100%; margin: 0 auto; }
+    .share-copy-text { font: 400 1.9rem/1 'Corinthia', 'Cormorant Garamond', cursive; letter-spacing: 0.03em; transform: translateY(-1px); }  /* 像塔羅牌上牌名的斜體手寫字 */
+    /* 大框和大按鈕的手繪金框，跟牌邊是同一條；四個角不變形。小按鈕維持細框。
+       要用 !important，因為行內的 border 會把 border-image 洗掉；圖沒載到時會看到原本的細框 */
+    .gold-frame { border-image: url("icons/gold-line.webp") 34 / 16px / 0 stretch !important; border-radius: 9px !important; }
     .coffee-select { display: block; width: 100%; box-sizing: border-box; padding: 10px 36px 10px 12px; -webkit-appearance: none; appearance: none; background: rgba(10,13,26,0.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' view%42ox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d8b978' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid rgba(216,185,120,0.55); border-radius: 2px; color: #f2d99a; font-family: 'Noto Serif TC', serif; font-size: 16px; letter-spacing: 0.06em; outline: none; cursor: pointer; }
     .coffee-select:focus-visible { border-color: #f2d99a; box-shadow: 0 0 0 2px rgba(242,217,154,0.25); }
     .coffee-select option { background: #14172a; color: #efe6d0; }
@@ -284,7 +288,7 @@
         </p>
 
         <sc-if value="{{ hasAnyHome }}" hint-placeholder-val="{{ false }}">
-          <div style="margin:0 auto 18px; max-width:520px; border:1px solid rgba(201,168,106,0.3); border-radius:4px; padding:26px 28px; background:linear-gradient(180deg, rgba(28,32,58,0.6), rgba(20,23,42,0.6)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08); text-align:center; animation:fadeUp 0.5s ease;">
+          <div class="gold-frame" style="margin:0 auto 18px; max-width:520px; border:1px solid rgba(201,168,106,0.3); border-radius:4px; padding:26px 28px; background:linear-gradient(180deg, rgba(28,32,58,0.6), rgba(20,23,42,0.6)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08); text-align:center; animation:fadeUp 0.5s ease;">
             <sc-if value="{{ hasQuote }}" hint-placeholder-val="{{ false }}">
               <div>
                 <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.64rem; color:#a8a08a; letter-spacing:0.3em; text-transform:uppercase; margin-bottom:12px;">・ 本日小語 ・</div>
@@ -305,16 +309,16 @@
         </sc-if>
 
         <div class="home-actions">
-          <button type="button" class="home-action" onClick="{{ drawOneLiner }}">
+          <button type="button" class="home-action gold-frame" onClick="{{ drawOneLiner }}">
             <span class="home-action-icon" aria-hidden="true">✦</span><span>本日小語</span>
           </button>
-          <button type="button" class="home-action" onClick="{{ drawHealing }}">
+          <button type="button" class="home-action gold-frame" onClick="{{ drawHealing }}">
             <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2d99a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V12"/><path d="M12 14C8.8 13.8 6.4 11.6 6 7.6C9.6 7.8 11.8 10 12 14Z"/><path d="M12 12C12.2 7.6 14.8 4.8 18.8 4.2C18.6 8.4 16 11.4 12 12Z"/></svg></span><span>療癒指引</span>
           </button>
-          <a class="home-action home-action-primary" href="./draw/" onClick="{{ enterApp }}">
+          <a class="home-action gold-frame home-action-primary" href="./draw/" onClick="{{ enterApp }}">
             <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2d99a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><path d="M7.2 17.4L5.8 21h12.4l-1.4-3.6"/><path d="M10 6.6v3.2M8.4 8.2h3.2"/></svg></span><span>開始抽牌</span>
           </a>
-          <a class="home-action" href="moonlight/">
+          <a class="home-action gold-frame" href="moonlight/">
             <span class="home-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#f2d99a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="4.2"/><path d="M11.2 12H21.5"/><path d="M17.8 12v3.4"/><path d="M21 12v2.6"/></svg></span><span>月光寶盒</span>
           </a>
         </div>
@@ -327,7 +331,7 @@
     <div style="font-family:'Noto Serif TC',serif; font-size:0.9rem; color:#c9b98a; letter-spacing:0.1em; text-align:center; line-height:1.7; margin:0 0 18px;">請先選一種占卜方式，開始今天的探索。</div>
     <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-bottom:40px;">
       <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="4">
-        <button class="reading-tab" onClick="{{ tab.onClick }}" aria-pressed="{{ tab.selected }}"
+        <button class="reading-tab gold-frame" onClick="{{ tab.onClick }}" aria-pressed="{{ tab.selected }}"
           style="min-width:0; min-height:104px; background:{{ tab.bg }}; border:1px solid {{ tab.border }}; color:{{ tab.color }}; padding:18px 12px; cursor:pointer; font-family:'Noto Serif TC',serif; font-size:0.9rem; letter-spacing:0.16em; border-radius:2px; transition:all 0.3s; box-shadow:{{ tab.shadow }};"
           style-hover="color:{{ tab.hoverColor }}; border-color:{{ tab.hoverBorder }};">
           {{ tab.label }}
@@ -339,7 +343,7 @@
     <!-- Panel: 元辰宮 -->
     <sc-if value="{{ isYCG }}" hint-placeholder-val="{{ false }}">
       <div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:22px; padding:18px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
+        <div class="gold-frame" style="display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:22px; padding:18px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
           <div style="font-family:'Noto Serif TC',serif; font-size:0.9rem; color:#c9b98a; letter-spacing:0.1em; text-align:center; line-height:1.7;">今天，你想要探索內心，還是分析狀況呢？</div>
           <div style="display:flex; gap:10px; justify-content:center;">
             <button onClick="{{ setYcgFlower }}" style="background:{{ ycgSysFlowerBg }}; border:1px solid {{ ycgSysFlowerBorder }}; color:{{ ycgSysFlowerColor }}; padding:9px 22px; cursor:pointer; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.92rem; border-radius:2px; letter-spacing:0.14em; transition:all 0.25s;">探索內心</button>
@@ -425,7 +429,7 @@
             </sc-for>
             </div>
 
-            <div style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08); animation:fadeUp 0.4s ease;">
+            <div class="gold-frame" style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08); animation:fadeUp 0.4s ease;">
               <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.02rem; color:#f2d99a; letter-spacing:0.22em; margin-bottom:16px; text-transform:uppercase;">✦ 小木屋能量總覽</div>
               <pre style="font-family:'Noto Serif TC',serif; font-size:0.92rem; color:#efe6d0; line-height:2.1; letter-spacing:0.05em; white-space:pre-wrap; margin:0 0 18px;">{{ ycgSummaryText }}</pre>
               <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px;">
@@ -446,12 +450,12 @@
     <!-- Panel: 塔羅 -->
     <sc-if value="{{ isTarot }}" hint-placeholder-val="{{ false }}">
       <div>
-        <div style="text-align:center; font-family:'Noto Serif TC',serif; font-size:0.94rem; color:#efe6d0; letter-spacing:0.16em; line-height:2; margin-bottom:36px; padding:22px 24px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
+        <div class="gold-frame" style="text-align:center; font-family:'Noto Serif TC',serif; font-size:0.94rem; color:#efe6d0; letter-spacing:0.16em; line-height:2; margin-bottom:36px; padding:22px 24px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
           靜心，心中默想問題，按下抽牌 <span aria-hidden="true" style="font-family:'Cormorant Garamond',serif; color:#d8b978; font-size:1.15em; letter-spacing:0;">☾</span>
           <div style="font-family:'Cormorant Garamond',serif; font-size:0.75rem; color:#a8a08a; letter-spacing:0.24em; margin-top:8px;">Still the mind. Ask. Draw.</div>
         </div>
 
-        <div style="display:flex; align-items:center; gap:18px; margin-bottom:28px; padding:16px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
+        <div class="gold-frame" style="display:flex; align-items:center; gap:18px; margin-bottom:28px; padding:16px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
           <label style="font-family:'Noto Serif TC',serif; font-size:0.86rem; color:#a8a08a; letter-spacing:0.14em;">抽牌數</label>
           <div style="display:flex; gap:10px; margin-left:auto;">
             <button onClick="{{ setTarotMode1 }}" style="background:{{ tarotMode1Bg }}; border:1px solid {{ tarotMode1Border }}; color:{{ tarotMode1Color }}; padding:8px 22px; cursor:pointer; font-family:'Noto Serif TC','Cormorant Garamond',serif; font-size:0.9rem; border-radius:2px; letter-spacing:0.14em; transition:all 0.25s;">1 張</button>
@@ -460,7 +464,7 @@
         </div>
 
         <sc-if value="{{ isTarot3 }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex; align-items:center; gap:18px; margin-bottom:28px; padding:16px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
+          <div class="gold-frame" style="display:flex; align-items:center; gap:18px; margin-bottom:28px; padding:16px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
             <label style="font-family:'Noto Serif TC',serif; font-size:0.86rem; color:#a8a08a; letter-spacing:0.14em;">牌陣</label>
             <div style="display:flex; gap:10px; margin-left:auto;">
               <button onClick="{{ setTarotSpreadTime }}" style="background:{{ spreadTimeBg }}; border:1px solid {{ spreadTimeBorder }}; color:{{ spreadTimeColor }}; padding:8px 22px; cursor:pointer; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.9rem; border-radius:2px; letter-spacing:0.14em; transition:all 0.25s;">時間</button>
@@ -518,7 +522,7 @@
               </sc-for>
             </div>
 
-            <div style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08);">
+            <div class="gold-frame" style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08);">
               <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.02rem; color:#f2d99a; letter-spacing:0.22em; margin-bottom:16px; text-transform:uppercase;">✦ 塔羅牌總覽</div>
               <pre style="font-family:'Noto Serif TC',serif; font-size:0.92rem; color:#efe6d0; line-height:2.1; letter-spacing:0.05em; white-space:pre-wrap; margin:0 0 18px;">{{ tarotSummaryText }}</pre>
               <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px;">
@@ -538,7 +542,7 @@
     <!-- Panel: 易經 -->
     <sc-if value="{{ isIChing }}" hint-placeholder-val="{{ false }}">
       <div>
-        <div style="text-align:center; font-family:'Noto Serif TC',serif; font-size:0.94rem; color:#efe6d0; letter-spacing:0.16em; line-height:2; margin-bottom:36px; padding:22px 24px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
+        <div class="gold-frame" style="text-align:center; font-family:'Noto Serif TC',serif; font-size:0.94rem; color:#efe6d0; letter-spacing:0.16em; line-height:2; margin-bottom:36px; padding:22px 24px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
           靜心，心中默想問題，按下占卜 <span aria-hidden="true" style="font-family:'Cormorant Garamond',serif; color:#d8b978; font-size:1.15em; letter-spacing:0;">☾</span>
           <div style="font-family:'Cormorant Garamond',serif; font-size:0.75rem; color:#a8a08a; letter-spacing:0.24em; margin-top:8px;">Still the mind. Ask. Cast.</div>
         </div>
@@ -567,7 +571,7 @@
                 </div>
               </sc-for>
             </div>
-            <div style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65));">
+            <div class="gold-frame" style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65));">
               <pre style="font-family:'Noto Serif TC',serif; font-size:0.92rem; color:#efe6d0; line-height:2.1; letter-spacing:0.05em; white-space:pre-wrap; margin:0 0 18px;">{{ ichingSummaryText }}</pre>
               <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px;">
                 <button onClick="{{ copyIching }}" style="width:100%; max-width:300px; box-sizing:border-box; background:transparent; border:1px solid rgba(201,168,106,0.3); color:#a8a08a; padding:11px 18px; cursor:pointer; font-family:'Noto Serif TC',serif; font-size:0.82rem; letter-spacing:0.14em; border-radius:2px; transition:all 0.25s;" style-hover="border-color:#d8b978; color:#f2d99a;">{{ ichingCopyLabel }}</button>
@@ -586,7 +590,7 @@
     <!-- Panel: 脈輪 -->
     <sc-if value="{{ isChakra }}" hint-placeholder-val="{{ false }}">
       <div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:22px; padding:18px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
+        <div class="gold-frame" style="display:flex; flex-direction:column; align-items:center; gap:14px; margin-bottom:22px; padding:18px 22px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; background:linear-gradient(180deg, rgba(28,32,58,0.55), rgba(20,23,42,0.55)); box-shadow:inset 0 1px 0 rgba(216,185,120,0.06);">
           <div style="font-family:'Noto Serif TC',serif; font-size:0.9rem; color:#c9b98a; letter-spacing:0.1em; text-align:center; line-height:1.7;">今天，你想要探索內心，還是分析狀況呢？</div>
           <div style="display:flex; gap:10px; justify-content:center;">
             <button onClick="{{ setChakraFlower }}" style="background:{{ chakraSysFlowerBg }}; border:1px solid {{ chakraSysFlowerBorder }}; color:{{ chakraSysFlowerColor }}; padding:9px 22px; cursor:pointer; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:0.92rem; border-radius:2px; letter-spacing:0.14em; transition:all 0.25s;">探索內心</button>
@@ -639,7 +643,7 @@
             </sc-for>
           </div>
           </div>
-          <div style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08);">
+          <div class="gold-frame" style="margin:22px 0 10px; border:1px solid rgba(201,168,106,0.28); border-radius:3px; padding:24px 26px; background:linear-gradient(180deg, rgba(28,32,58,0.65), rgba(20,23,42,0.65)); box-shadow:0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(216,185,120,0.08);">
             <div style="font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.02rem; color:#f2d99a; letter-spacing:0.22em; margin-bottom:16px; text-transform:uppercase;">✦ 脈輪能量總覽</div>
             <pre style="font-family:'Noto Serif TC',serif; font-size:0.92rem; color:#efe6d0; line-height:2.1; letter-spacing:0.05em; white-space:pre-wrap; margin:0 0 18px;">{{ chakraSummaryText }}</pre>
             <div style="display:flex; flex-direction:column; align-items:center; gap:10px; margin-top:16px;">
@@ -661,9 +665,9 @@
     <!-- 分享列（內容最下方，自然滑到底出現） -->
     <sc-if value="{{ showShare }}" hint-placeholder-val="{{ true }}">
     <div class="share-actions">
-      <button class="share-copy" onClick="{{ shareCopy }}" aria-label="複製網址並分享" style="display:flex; align-items:center; justify-content:center; gap:9px; min-height:50px; padding:0 14px; background:linear-gradient(135deg, rgba(216,185,120,0.20), rgba(139,105,20,0.13)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1rem; letter-spacing:0.14em; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,240,200,0.12);" style-hover="background:linear-gradient(135deg, rgba(216,185,120,0.32), rgba(139,105,20,0.2)); border-color:#f2d99a;">
+      <button class="share-copy gold-frame" onClick="{{ shareCopy }}" aria-label="複製網址並分享" style="display:flex; align-items:center; justify-content:center; gap:9px; min-height:50px; padding:0 14px; background:linear-gradient(135deg, rgba(216,185,120,0.20), rgba(139,105,20,0.13)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1rem; letter-spacing:0.14em; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,240,200,0.12);" style-hover="background:linear-gradient(135deg, rgba(216,185,120,0.32), rgba(139,105,20,0.2)); border-color:#f2d99a;">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f2d99a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
-        <span>Copy link</span>
+        <span class="share-copy-text">Copy link</span>
       </button>
     </div>
     </sc-if>

@@ -289,6 +289,53 @@ for (const [name, path, clicks, art, overlay] of [
   });
 }
 
+// ── 手繪金框：大框和大按鈕換金框，小按鈕維持細框（小麻糬 2026-12-26 逐一打勾決定的）──
+for (const [name, path, clicks, gold, thin] of [
+  ['首頁', '', [], ['本日小語', '療癒指引', '開始抽牌', '月光寶盒', 'Copy link'], ['關於本站', '怎麼抽', '有哪些牌', '適合誰', 'Q&A', '去走走']],
+  ['本日小語', 'quote/', [], ['・ 本日小語 ・', 'Copy link'], ['重抽', '存成圖片']],
+  ['小木屋', 'draw/cabin/', ['分析狀況', '抽取能量牌'], ['小木屋', '脈輪', '塔羅', '易經', '今天，你想要', '小木屋能量總覽', 'Copy link'], ['探索內心', '分析狀況', '複製文字', '複製文字＋指令', '為 Riva 盛一杯', '重新抽牌']],
+  ['塔羅', 'draw/tarot/', ['3 張', '抽取塔羅牌'], ['靜心', '抽牌數', '牌陣', '塔羅牌總覽', 'Copy link'], ['1 張', '3 張', '時間', '隨機', '複製文字']],
+  ['易經', 'draw/iching/', ['占卜'], ['靜心', '本卦', 'Copy link'], ['複製文字']],
+  ['脈輪', 'draw/chakra/', ['分析狀況', '抽取脈輪能量牌'], ['今天，你想要', '脈輪能量總覽', 'Copy link'], ['探索內心', '分析狀況', '複製文字']],
+]) {
+  test(`${name}：大框和大按鈕是手繪金框，小按鈕維持細框`, async ({ page }) => {
+    await open(page, path);
+    for (const c of clicks) await clickText(page, c);
+    await page.waitForTimeout(600);
+    const r = await page.evaluate(async () => {
+      const frames = [...document.querySelectorAll('.gold-frame')].filter(e => e.checkVisibility());
+      const src = getComputedStyle(frames[0]).borderImageSource;
+      const pic = new Image(); pic.src = src.slice(5, -2); await pic.decode();
+      return {
+        size: [pic.naturalWidth, pic.naturalHeight],
+        gold: frames.map(e => e.innerText.trim()),
+        broken: frames.filter(e => { const c = getComputedStyle(e); return c.borderImageSource !== src || c.borderTopStyle !== 'solid'; }).length,
+        thin: [...document.querySelectorAll('button:not(.gold-frame), summary')].filter(e => e.checkVisibility() && getComputedStyle(e).borderImageSource === 'none').map(e => e.innerText.trim()),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    expect(r.size, '金框圖要載得到').toEqual([578, 874]);
+    expect(r.broken, '每個金框都要畫得出來').toBe(0);
+    for (const g of gold) expect(r.gold.some(t => t.includes(g)), `${g} 要有金框`).toBe(true);
+    for (const s of thin) expect(r.thin.some(t => t.includes(s)), `${s} 要維持細框`).toBe(true);
+    expect(r.overflow, '畫面左右不能被撐開').toBeLessThanOrEqual(0);
+  });
+}
+
+test('Copy link：按鈕縮短放中間，英文是像牌名的斜體手寫字', async ({ page }) => {
+  await open(page, '');
+  const r = await page.locator('.share-copy').evaluate(async b => {
+    await document.fonts.load("30px Corinthia", 'Copy link');
+    const x = b.getBoundingClientRect(), t = b.querySelector('.share-copy-text'), y = t.getBoundingClientRect();
+    return { w: x.width, h: x.height, off: Math.abs(x.left + x.width / 2 - document.documentElement.clientWidth / 2), font: document.fonts.check("30px Corinthia", 'Copy link') && getComputedStyle(t).fontFamily, inside: y.left > x.left && y.right < x.right, lines: t.getClientRects().length };
+  });
+  expect(r.w, '按鈕要短短的').toBeLessThanOrEqual(220);
+  expect(r.h, '手指要按得到').toBeGreaterThanOrEqual(44);
+  expect(r.off, '要在正中間').toBeLessThan(2);
+  expect(r.font).toContain('Corinthia');
+  expect(r.inside && r.lines === 1, '字要在按鈕裡、排成一行').toBe(true);
+});
+
 test('時間留在最上面，往下滑不會跟著跑', async ({ page }) => {
   await open(page, 'draw/iching/');
   const top = () => page.locator('#live-clock').evaluate(e => e.getBoundingClientRect().top);
