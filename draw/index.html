@@ -354,6 +354,7 @@
         <sc-if value="{{ hasYcgSystem }}" hint-placeholder-val="{{ false }}">
         <!-- 選好「探索內心」或「分析狀況」就直接抽：12 個空間每次全部抽出（2026-12-22 小麻糬定） -->
         <button
+          class="gold-frame"
           onClick="{{ drawYCG }}"
           disabled="{{ ycgDrawDisabled }}"
           style="width:100%; padding:18px; background:linear-gradient(135deg, rgba(216,185,120,0.18), rgba(139,105,20,0.12)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.28em; cursor:pointer; border-radius:2px; transition:all 0.35s; margin-bottom:40px; opacity:{{ ycgDrawOpacity }}; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); text-transform:uppercase;"
@@ -474,6 +475,7 @@
         </sc-if>
 
         <button
+          class="gold-frame"
           onClick="{{ drawTarot }}"
           style="width:100%; padding:18px; background:linear-gradient(135deg, rgba(216,185,120,0.18), rgba(139,105,20,0.12)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.28em; cursor:pointer; border-radius:2px; transition:all 0.35s; margin-bottom:40px; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); text-transform:uppercase;"
           style-hover="background:linear-gradient(135deg, rgba(216,185,120,0.32), rgba(139,105,20,0.2)); border-color:#f2d99a; box-shadow:0 0 32px rgba(216,185,120,0.3), inset 0 1px 0 rgba(255,240,200,0.15);"
@@ -547,6 +549,7 @@
           <div style="font-family:'Cormorant Garamond',serif; font-size:0.75rem; color:#a8a08a; letter-spacing:0.24em; margin-top:8px;">Still the mind. Ask. Cast.</div>
         </div>
         <button
+          class="gold-frame"
           onClick="{{ divineIChing }}"
           style="width:100%; padding:18px; background:linear-gradient(135deg, rgba(216,185,120,0.18), rgba(139,105,20,0.12)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.28em; cursor:pointer; border-radius:2px; transition:all 0.35s; margin-bottom:40px; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); text-transform:uppercase;"
           style-hover="background:linear-gradient(135deg, rgba(216,185,120,0.32), rgba(139,105,20,0.2)); border-color:#f2d99a; box-shadow:0 0 32px rgba(216,185,120,0.3), inset 0 1px 0 rgba(255,240,200,0.15);"
@@ -600,6 +603,7 @@
 
         <sc-if value="{{ hasChakraSystem }}" hint-placeholder-val="{{ false }}">
         <button
+          class="gold-frame"
           onClick="{{ drawChakra }}"
           style="width:100%; padding:18px; background:linear-gradient(135deg, rgba(216,185,120,0.18), rgba(139,105,20,0.12)); border:1px solid #c9a86a; color:#f2d99a; font-family:'Cormorant Garamond','Noto Serif TC',serif; font-size:1.1rem; letter-spacing:0.28em; cursor:pointer; border-radius:2px; transition:all 0.35s; margin-bottom:40px; box-shadow:0 8px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,240,200,0.1); text-transform:uppercase;"
           style-hover="background:linear-gradient(135deg, rgba(216,185,120,0.32), rgba(139,105,20,0.2)); border-color:#f2d99a; box-shadow:0 0 32px rgba(216,185,120,0.3), inset 0 1px 0 rgba(255,240,200,0.15);"
