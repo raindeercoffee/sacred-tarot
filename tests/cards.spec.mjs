@@ -388,7 +388,7 @@ test('首頁：畫面不會左右撐開，四顆按鈕都是手繪金圖', async
 });
 
 test('標題上下的手繪金色裝飾：圖有載入、在正中間、沒有變形', async ({ page }) => {
-  for (const [path, names] of [['', ['star-moon-star', 'moon-line']], ['draw/tarot/', ['star-moon-star', 'moon-line']], ['moonlight/', ['moon-line']]]) {
+  for (const [path, names] of [['', ['star-moon-star', 'line']], ['draw/tarot/', ['star-moon-star', 'line']], ['moonlight/', ['moon-line']]]) {
     await open(page, path);
     for (const n of names) {
       const img = page.locator(`header img[src$="deco-${n}.webp"]`);
@@ -398,6 +398,14 @@ test('標題上下的手繪金色裝飾：圖有載入、在正中間、沒有�
       expect(Math.abs(r.mid)).toBeLessThan(2);
       expect(Math.abs(r.ratio / r.real - 1)).toBeLessThan(0.03);
     }
+    if (path === 'moonlight/') continue;
+    // 由上到下：月亮星星 → 神聖抽牌 → 一條金線 → 英文；標題下面不再放第二排月亮
+    const tops = await page.evaluate(() => {
+      const h = document.querySelector('.tarot-content header'), top = e => e.getBoundingClientRect().top;
+      return [h.querySelector('img[src$="deco-star-moon-star.webp"]'), h.querySelector('div'), h.querySelector('img[src$="deco-line.webp"]'), h.querySelector('h2')].map(top);
+    });
+    expect(tops, '標題的順序').toEqual([...tops].sort((a, b) => a - b));
+    await expect(page.locator('header img[src$="deco-moon-line.webp"]')).toHaveCount(0);
   }
 });
 
