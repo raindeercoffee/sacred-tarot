@@ -409,7 +409,7 @@ async function expectGoldIcons(page, scope = 'body') {
     const icons = [...root.querySelectorAll('.gi')].filter(e => e.checkVisibility());
     return { text: root.innerText, bad: icons.filter(e => {
       const cs = getComputedStyle(e), b = e.getBoundingClientRect();
-      return !cs.backgroundImage.startsWith('url("data:image/svg+xml') || b.width < 8 || Math.abs(b.width - b.height) > 0.6;
+      return !/^url\("(data:image\/svg\+xml|[^"]*\/icons\/deco-)/.test(cs.backgroundImage) || b.width < 8 || Math.abs(b.width - b.height) > 0.6;
     }).map(e => e.className), count: icons.length };
   }, scope);
   expect(r.text.match(COLOR_EMOJI)?.[0], '畫面上不能有彩色表情符號').toBeUndefined();

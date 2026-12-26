@@ -2,7 +2,7 @@
 
 > 這是 https://raindeercoffee.com/sacred-tarot/moonlight/ 的純文字版，內容和網頁一樣。最後更新：2026-12-25。
 
-寶盒裡收著塔羅、易經、花精和脈輪的 24 篇文章，每一篇都可以直接讀。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
+寶盒裡收著塔羅、易經、花精和脈輪的文章，每一篇都可以直接讀。由 Riva（太陽女祭司，Instagram：@sun_priestess_riva）主講。
 
 ## 塔羅
 
