@@ -21,8 +21,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function open(page, path) {
-  // 開網頁之前就先等牌的資料；開完才等會錯過它，每次白等 15 秒
-  const data = page.waitForResponse(r => r.url().includes('tarot-data.js'), { timeout: 15_000 }).catch(() => {});
+  // 開網頁之前就先等牌的資料；開完才等會錯過它，每次白等 15 秒（月光寶盒沒有牌，不用等）
+  const data = path.startsWith('moonlight/') ? null : page.waitForResponse(r => r.url().includes('tarot-data.js'), { timeout: 15_000 }).catch(() => {});
   await page.goto(path, { waitUntil: 'load' });
   await data;
   await page.evaluate(() => document.fonts.ready);
@@ -379,13 +379,28 @@ test('首頁：畫面不會左右撐開，按鈕圖示是金色線條小圖', as
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   const icons = await page.locator('.home-action-icon').evaluateAll(els => els.map(e => ({
-    svg: !!e.querySelector('svg'), text: e.textContent.trim(), w: Math.round(e.getBoundingClientRect().width),
+    svg: !!e.querySelector('svg'), img: !!e.querySelector('img')?.naturalWidth, text: e.textContent.trim(), w: Math.round(e.getBoundingClientRect().width),
   })));
   expect(icons.length).toBe(4);
   const emoji = /[\u{1F000}-\u{1FAFF}\u2600-\u26FF\u2700-\u27BF]/u;
   for (const i of icons) expect(emoji.test(i.text.replace('✦', '')), `首頁按鈕不能有表情符號：${i.text}`).toBe(false);
-  expect(icons.filter(i => i.svg).length, '療癒指引、開始抽牌、月光寶盒是線條小圖').toBe(3);
-  for (const i of icons.filter(i => i.svg)) expect(i.w).toBeGreaterThan(12);
+  expect(icons.filter(i => i.svg).length, '療癒指引、月光寶盒是線條小圖').toBe(2);
+  expect(icons.filter(i => i.img).length, '開始抽牌是手繪水晶球，圖有載入').toBe(1);
+  for (const i of icons.filter(i => i.svg || i.img)) expect(i.w).toBeGreaterThan(12);
+});
+
+test('標題上下的手繪金色裝飾：圖有載入、在正中間、沒有變形', async ({ page }) => {
+  for (const [path, names] of [['', ['star-moon-star', 'moon-line']], ['draw/tarot/', ['star-moon-star', 'moon-line']], ['moonlight/', ['moon-line']]]) {
+    await open(page, path);
+    for (const n of names) {
+      const img = page.locator(`header img[src$="deco-${n}.webp"]`);
+      await expect(img, `${path || '首頁'} ${n}`).toBeVisible();
+      await expect.poll(() => img.evaluate(e => e.naturalWidth)).toBeGreaterThan(0);
+      const r = await img.evaluate(e => { const b = e.getBoundingClientRect(); return { mid: b.left + b.width / 2 - document.documentElement.clientWidth / 2, ratio: b.width / b.height, real: e.naturalWidth / e.naturalHeight }; });
+      expect(Math.abs(r.mid)).toBeLessThan(2);
+      expect(Math.abs(r.ratio / r.real - 1)).toBeLessThan(0.03);
+    }
+  }
 });
 
 // ── 金色小圖：畫面上不能有彩色表情符號（每台裝置畫得不一樣），一律用 icons/gold-icons.css ──
